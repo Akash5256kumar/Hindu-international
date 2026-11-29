@@ -477,7 +477,7 @@
   var ICONS = window.TU_ICONS || {};
   $('tu-vrats').innerHTML = VRATS.map(function (v) {
     return '<li><button type="button" class="tu-vc tu-vc--' + v.key + '" data-vrat="' + v.key + '">' +
-      '<span class="tu-vc__icon">' + (ICONS[v.key] || '') + '</span>' +
+      '<span class="tu-vc__icon"><img src="assets/images/tithi/vr-' + v.key + '.png?v=2" width="190" height="144" alt=""></span>' +
       '<b class="tu-vc__name">' + esc(v.name) + '</b><span class="tu-vc__next">Next: ' + esc(fmt(nextOf(v.dates).date)) + '</span>' +
       '<i class="tu-vc__go">' + icon('t-arrow') + '</i></button></li>';
   }).join('');
