@@ -554,3 +554,55 @@
   .tu-vc__name { font-size: 1.08rem; }
   .tu-vc__next { font-size: .76rem; white-space: normal; }
 }
+
+/* ---- Popular Vrat & Tithi: match the reference (full-width, deep colours) ---- */
+.tu-vr__head { display: block; }
+.tu-vr__inner { max-width: none; padding: 0 clamp(14px, 1.7vw, 34px); }
+.tu-vr__cards { gap: clamp(10px, 1.05vw, 20px); }
+.tu-vc {
+  border-radius: 18px; border-width: 2px;
+  padding: clamp(18px, 1.6vw, 30px) 10px clamp(22px, 1.6vw, 30px);
+  background:
+    linear-gradient(160deg, rgba(255, 255, 255, .26) 0%, rgba(255, 255, 255, .06) 30%, rgba(255, 255, 255, 0) 55%),
+    radial-gradient(90% 45% at 50% 100%, rgba(var(--c3), .75) 0%, rgba(var(--c3), 0) 75%),
+    linear-gradient(180deg, rgba(var(--c1), .82) 0%, rgba(var(--c2), .72) 100%);
+  box-shadow: 0 0 6px var(--edge), 0 0 26px var(--glow), 0 0 60px -12px var(--glow),
+    inset 0 1px 0 rgba(255, 255, 255, .55), inset 0 0 22px rgba(255, 255, 255, .12);
+}
+.tu-vc__icon { height: clamp(92px, 7.4vw, 146px); }
+.tu-vc__name { font-size: clamp(1.15rem, 1.85vw, 2.15rem); margin-top: clamp(8px, .8vw, 16px); }
+.tu-vc__next { font-size: clamp(.84rem, 1.06vw, 1.28rem); margin-top: clamp(8px, .9vw, 16px); }
+.tu-vc__go { width: clamp(40px, 2.9vw, 56px); height: clamp(40px, 2.9vw, 56px); border-radius: 11px; margin-top: clamp(16px, 1.6vw, 30px); }
+
+.tu-vc--ekadashi  { --c1: 214, 38, 128; --c2: 168, 24, 104; --c3: 255, 70, 160;  --edge: #FF7CCB; --glow: rgba(255, 70, 170, .8); }
+.tu-vc--purnima   { --c1: 222, 120, 18; --c2: 196, 92, 14;  --c3: 255, 176, 40;  --edge: #FFCB52; --glow: rgba(255, 180, 40, .8); }
+.tu-vc--amavasya  { --c1: 34, 36, 120;  --c2: 26, 30, 96;   --c3: 60, 110, 255;  --edge: #6E95FF; --glow: rgba(70, 120, 255, .8); }
+.tu-vc--pradosh   { --c1: 214, 72, 18;  --c2: 196, 56, 14;  --c3: 255, 110, 30;  --edge: #FF9445; --glow: rgba(255, 110, 30, .8); }
+.tu-vc--sankashti { --c1: 178, 30, 160; --c2: 150, 20, 140; --c3: 255, 70, 220;  --edge: #FF74E6; --glow: rgba(255, 70, 220, .8); }
+.tu-vc--shivratri { --c1: 96, 36, 196;  --c2: 78, 26, 170;  --c3: 160, 90, 255;  --edge: #B985FF; --glow: rgba(160, 90, 255, .8); }
+.tu-vc--sankranti { --c1: 226, 118, 18; --c2: 200, 88, 14;  --c3: 255, 170, 30;  --edge: #FFC24D; --glow: rgba(255, 175, 30, .8); }
+
+@media (max-width: 1100px) {
+  .tu-vc__icon { height: 104px; }
+  .tu-vc__name { font-size: 1.4rem; }
+  .tu-vc__next { font-size: .92rem; }
+}
+@media (max-width: 680px) {
+  .tu-vc__icon { height: 80px; }
+  .tu-vc__name { font-size: 1.2rem; margin-top: 14px; }
+  .tu-vc__next { font-size: .82rem; }
+  .tu-vc__go { width: 42px; height: 42px; }
+}
+.tu-vc { padding-top: clamp(16px, 1.2vw, 24px); padding-bottom: clamp(18px, 1.3vw, 26px); }
+.tu-vc__icon { height: clamp(84px, 6.2vw, 120px); }
+.tu-vc__name { margin-top: clamp(6px, .5vw, 10px); min-height: 2.15em; }
+.tu-vc__next { margin-top: clamp(6px, .55vw, 10px); }
+.tu-vc__go { margin-top: clamp(14px, 1.1vw, 22px); }
+@media (max-width: 1100px) { .tu-vc__icon { height: 100px; } }
+@media (max-width: 680px) { .tu-vc__icon { height: 80px; } .tu-vc__name { margin-top: 14px; } }
+.tu-vc__icon { display: block; flex: none; }
+.tu-vc__icon svg { display: block; width: 100%; height: 100%; max-width: none; }
+.tu-vc__name { flex: none; margin-top: clamp(10px, .8vw, 14px); }
+.tu-vc__icon { height: clamp(96px, 7vw, 136px); }
+@media (max-width: 1100px) { .tu-vc__icon { height: 110px; } }
+@media (max-width: 680px) { .tu-vc__icon { height: 88px; } }
