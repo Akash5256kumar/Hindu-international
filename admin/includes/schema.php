@@ -811,6 +811,16 @@ return [
         ],
     ],
     [
+        'id' => 'tithi', 'title' => 'Tithi & Utsav', 'icon' => 'calendar',
+        'groups' => [
+            ['path' => 'tithi.vratSection', 'title' => 'Popular Vrat & Tithi — background', 'help' => 'The cards are see-through glass, so this image shows through them. Leave the image empty to use the built-in purple and saffron glow.', 'fields' => [
+                ['key' => 'bgImage', 'label' => 'Background image', 'type' => 'image', 'help' => 'Wide image, at least 1920 × 820 px (about 2.3 : 1). Deep purple / saffron tones work best; keep the centre fairly calm behind the cards.'],
+                ['key' => 'bgPosition', 'label' => 'Image position', 'type' => 'select', 'default' => 'center', 'options' => ['center' => 'Centre', 'top' => 'Top', 'bottom' => 'Bottom', 'left' => 'Left', 'right' => 'Right']],
+                ['key' => 'bgSize', 'label' => 'Image fit', 'type' => 'select', 'default' => 'cover', 'options' => ['cover' => 'Fill the whole section (edges may be cropped)', 'contain' => 'Show the whole image', 'auto' => 'Original size']],
+            ]],
+        ],
+    ],
+    [
         'id' => 'booking', 'title' => 'Service / Booking', 'icon' => 'form',
         'groups' => [
             ['path' => 'booking', 'title' => 'Booking page', 'fields' => [

@@ -703,6 +703,9 @@ final class ContentValidator
                     : [];
 
             case 'select':
+                if (($value === null || $value === '') && isset($f['default'])) {
+                    return (string) $f['default'];
+                }
                 $v = self::text($value, false, 40);
                 $options = array_map('strval', array_keys($f['options'] ?? []));
                 if (!in_array($v, $options, true)) {

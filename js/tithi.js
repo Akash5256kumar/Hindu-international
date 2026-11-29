@@ -474,11 +474,12 @@
   function vratByKey(k) { for (var i = 0; i < VRATS.length; i++) if (VRATS[i].key === k) return VRATS[i]; return null; }
 
   function renderVrats() {
+  var ICONS = window.TU_ICONS || {};
   $('tu-vrats').innerHTML = VRATS.map(function (v) {
-    return '<li><button type="button" class="tu-vrat" data-vrat="' + v.key + '">' +
-      '<img src="assets/images/tithi/' + v.icon + '" width="112" height="96" alt="">' +
-      '<b>' + esc(v.name) + '</b><span>Next: ' + esc(fmt(nextOf(v.dates).date)) + '</span>' +
-      '<i>' + icon('t-arrow') + '</i></button></li>';
+    return '<li><button type="button" class="tu-vc tu-vc--' + v.key + '" data-vrat="' + v.key + '">' +
+      '<span class="tu-vc__icon">' + (ICONS[v.key] || '') + '</span>' +
+      '<b class="tu-vc__name">' + esc(v.name) + '</b><span class="tu-vc__next">Next: ' + esc(fmt(nextOf(v.dates).date)) + '</span>' +
+      '<i class="tu-vc__go">' + icon('t-arrow') + '</i></button></li>';
   }).join('');
 
   $('tu-vlist').innerHTML = VRATS.map(function (v) {
@@ -559,6 +560,18 @@
       else track.scrollBy({ left: dir * step, behavior: 'smooth' });
     });
   });
+
+  /* Popular Vrat & Tithi background: uploaded in Admin → Tithi & Utsav */
+  (function () {
+    var c = ((window.SITE_CONTENT || {}).tithi || {}).vratSection || {};
+    var img = String(c.bgImage || '');
+    if (!/^(assets|uploads)\/[\w\-./]+$/.test(img) || img.indexOf('..') !== -1) return;
+    var sec = $('tu-vr');
+    sec.style.backgroundImage = 'url("' + img + '")';
+    sec.style.backgroundPosition = /^(center|top|bottom|left|right)$/.test(c.bgPosition) ? c.bgPosition : 'center';
+    sec.style.backgroundSize = /^(cover|contain|auto)$/.test(c.bgSize) ? c.bgSize : 'cover';
+    sec.classList.add('has-image');
+  })();
 
   initPlace();
 })();
