@@ -24,6 +24,7 @@ $pages = [
     ['/how-it-works', 'how-it-works.html', 'how'],
     ['/protect-our-faith', 'protect-our-faith.html', 'faith'],
     ['/services', 'services.html', null],
+    ['/tithi-utsav', 'tithi-utsav.html', null],
     ['/event', 'event.html', 'event'],
     ['/donate', 'donate.html', 'donate'],
     ['/booking', 'booking.html', 'booking'],

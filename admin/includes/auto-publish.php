@@ -70,6 +70,30 @@ if (!function_exists('utf8_substr')) {
  */
 function vps_auto_publish_patch(string $id): ?callable
 {
+    if ($id === 'tithi-20261129') {
+        /* New Tithi & Utsav page: add it to the header menu right after Services (once; the admin
+           can move, rename or hide it afterwards). */
+        return static function (array $d): array {
+            $nav = $d['site']['nav'] ?? null;
+            if (!is_array($nav) || count($nav) >= 10) {
+                return $d;
+            }
+            foreach ($nav as $item) {
+                if (is_array($item) && preg_match('~^/?tithi-utsav(.html)?$~', (string) ($item['link'] ?? ''))) {
+                    return $d;
+                }
+            }
+            $at = count($nav);
+            foreach ($nav as $i => $item) {
+                if (is_array($item) && preg_match('~^/?services(.html)?$~', (string) ($item['link'] ?? ''))) {
+                    $at = $i + 1;
+                }
+            }
+            array_splice($nav, $at, 0, [['show' => true, 'label' => 'Tithi & Utsav', 'link' => 'tithi-utsav']]);
+            $d['site']['nav'] = array_values($nav);
+            return $d;
+        };
+    }
     if ($id === 'eventoff-20261125') {
         /* No event yet: the placeholder event is hidden from the booking form, the Event page
            is kept out of Google and the footer link is switched off. Admin can turn all back on. */

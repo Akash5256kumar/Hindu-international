@@ -1041,6 +1041,11 @@
                              },
                              {
                                  "show":  true,
+                                 "label":  "Tithi & Utsav",
+                                 "link":  "tithi-utsav"
+                             },
+                             {
+                                 "show":  true,
                                  "label":  "Contact Us",
                                  "link":  "contact.html"
                              }

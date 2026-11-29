@@ -161,6 +161,7 @@
     { label: 'Protect Our Faith', link: 'protect-our-faith' },
     { label: 'Event Information', link: 'event' },
     { label: 'Services',          link: 'services' },
+    { label: 'Tithi & Utsav',     link: 'tithi-utsav' },
     { label: 'Contact Us',        link: 'contact-us' }
   ];
   var NAV = (Array.isArray(SITE.nav) && SITE.nav.length ? SITE.nav : NAV_DEFAULT)

@@ -227,3 +227,9 @@
   .blessing { position: relative; }
   .site-header { top: 0; }
 }
+
+/* Eight menu items (e.g. Event Information switched back on next to Tithi & Utsav): tighten so they still fit */
+@media (min-width: 1241px) and (max-width: 1600px) {
+  .nav__list:has(> li:nth-child(8)) { gap: 12px; }
+  .nav__list:has(> li:nth-child(8)) .nav__link { font-size: .8rem; }
+}
