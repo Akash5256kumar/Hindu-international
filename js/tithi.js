@@ -907,7 +907,8 @@
   /* Popular Vrat & Tithi background: uploaded in Admin → Tithi & Utsav */
   (function () {
     var c = ((window.SITE_CONTENT || {}).tithi || {}).vratSection || {};
-    var img = String(c.bgImage || '');
+    /* the approved background (Om, Swastik, Trishul, lotus, waves) until another is uploaded in the admin */
+    var img = String(c.bgImage || 'assets/images/tithi/vr-bg.jpg');
     if (!/^(assets|uploads)\/[\w\-./]+$/.test(img) || img.indexOf('..') !== -1) return;
     var sec = $('tu-vr');
     sec.style.backgroundImage = 'url("' + img + '")';

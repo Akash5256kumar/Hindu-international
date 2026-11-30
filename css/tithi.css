@@ -780,3 +780,6 @@
 .tu-modal .tu-pick__title { margin-bottom: 2px; }
 .tu-modal--pick .tu-pick__head b { display: none; }
 .tu-modal h3.tu-fp-h.is-focus { box-shadow: 0 0 0 2px #E85A0C; }
+
+/* With a background image, the image carries the Trishul ornament: keep the space, hide the drawn one */
+.tu-vr.has-image .tu-vr__trishul { visibility: hidden; }
