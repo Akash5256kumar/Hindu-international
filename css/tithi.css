@@ -689,3 +689,37 @@
   .tu-vp__foot .tu-btn { flex: 1 1 100%; }
   .tu-m-next { flex-direction: column; align-items: flex-start; }
 }
+
+/* ---------- Calendar: short names under the dates + this month's list ---------- */
+.tu-cal__grid { row-gap: 4px; }
+.tu-cal__day { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 2px; width: 100%; max-width: none; aspect-ratio: auto; min-height: 46px; padding: 2px 1px; border: 0; border-radius: 8px; background: none; font: inherit; color: inherit; }
+.tu-cal__day.has-ev:hover { transform: none; background: #FFF6EA; }
+.tu-cal__num { display: grid; place-items: center; width: 30px; height: 30px; border: 1.5px solid transparent; border-radius: 50%; font: 500 .86rem var(--font-sans); color: #1E1E1E; }
+.tu-cal__day.is-vrat, .tu-cal__day.is-fest, .tu-cal__day.is-tithi { background: none; border: 0; color: inherit; font-weight: inherit; }
+.tu-cal__day.is-vrat .tu-cal__num { background: #FBE3B8; }
+.tu-cal__day.is-tithi .tu-cal__num { border-color: #D99A35; }
+.tu-cal__day.is-fest .tu-cal__num { background: var(--saffron); color: #fff; font-weight: 700; }
+.tu-cal__day.is-today { box-shadow: none; }
+.tu-cal__day.is-today .tu-cal__num { box-shadow: 0 0 0 2px #fff, 0 0 0 3.5px #172A4A; font-weight: 700; }
+.tu-cal__lbl { display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .64rem; font-weight: 600; line-height: 1.15; color: #8E2F0C; letter-spacing: -.01em; }
+.tu-cal__lbl i { font-style: normal; color: #6B635B; }
+.tu-cal__list { margin: 10px 0 0; padding: 8px 0 0; border-top: 1px solid #F3E6D6; max-height: 150px; overflow-y: auto; }
+.tu-cal__list button { display: flex; gap: 10px; width: 100%; padding: 5px 4px; border: 0; border-radius: 8px; background: none; text-align: left; font: inherit; font-size: .8rem; color: #1E1E1E; cursor: pointer; }
+.tu-cal__list button:hover { background: #FFF6EA; }
+.tu-cal__list b { flex: none; width: 52px; color: #8E2F0C; font-weight: 700; }
+.tu-cal__list span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tu-cal__none { padding: 6px 4px; font-size: .8rem; color: #6B635B; }
+.tu-m-link { padding: 0; border: 0; background: none; font: inherit; color: #C94708; font-weight: 600; cursor: pointer; text-align: left; }
+@media (max-width: 680px) {
+  .tu-cal__lbl { display: none; }
+  .tu-cal__day { min-height: 0; }
+  .tu-cal__num { width: 36px; height: 36px; font-size: .92rem; }
+  .tu-cal__list { max-height: none; }
+  .tu-cal__list button { font-size: .86rem; padding: 8px 4px; }
+}
+.tu-cal__grid { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.tu-cal__lbl { white-space: normal; text-align: center; font-size: .6rem; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; word-break: break-word; }
+@media (max-width: 680px) { .tu-cal__lbl { display: none; } }
+.tu-cal__lbl { word-break: normal; overflow-wrap: normal; font-size: .58rem; letter-spacing: -.02em; }
+/* the month list under the calendar is for phones only; laptops show the names in the dates */
+@media (min-width: 681px) { .tu-cal__list { display: none; } }

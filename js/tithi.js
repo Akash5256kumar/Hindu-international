@@ -104,11 +104,21 @@
 
   /* All events by day, for the calendar */
   var BY_DAY = {};
-  function addEvent(date, name, kind) { (BY_DAY[date] = BY_DAY[date] || []).push({ name: name, kind: kind }); }
+  /* short name shown under the date in the calendar */
+  var SHORT = { ekadashi: 'Ekadashi', purnima: 'Purnima', amavasya: 'Amavasya', pradosh: 'Pradosh', sankashti: 'Sankashti', shivratri: 'Shivratri', sankranti: 'Sankranti' };
+  function addEvent(date, name, kind, short, ref) { (BY_DAY[date] = BY_DAY[date] || []).push({ name: name, kind: kind, short: short || name, ref: ref }); }
   function buildByDay() {
     BY_DAY = {};
-    VRATS.forEach(function (v) { v.dates.forEach(function (x) { addEvent(x.date, x.name, v.kind); }); });
-    FESTIVALS.forEach(function (f) { addEvent(f.date, f.name, 'fest'); });
+    FESTIVALS.forEach(function (f) { addEvent(f.date, f.name, 'fest', f.name, 'f:' + f.key); });
+    VRATS.forEach(function (v) { v.dates.forEach(function (x, i) {
+      addEvent(x.date, x.name, v.kind, x.special || (x.type === 'sankranti' && x.rashi === 'Makar' ? 'Makar Sankranti' : SHORT[v.key]), 'v:' + v.key + ':' + i);
+    }); });
+  }
+  /* one calendar/list entry as a clickable line: a vrat date opens its popup, a festival its guide */
+  function refAttr(x) {
+    if (!x.ref) return '';
+    var p = x.ref.split(':');
+    return p[0] === 'v' ? ' data-occ="' + p[1] + ':' + p[2] + '"' : ' data-open-festival="' + p[1] + '"';
   }
 
   /* ---------- Toast + modal ---------- */
@@ -383,6 +393,12 @@
     renderHighlight();
     computeVrats();
     buildByDay();
+    /* open the calendar on this month, or on next month when nothing is left in this one */
+    if (!calTouched) {
+      view = parse(TODAY.slice(0, 8) + '01');
+      var left = Object.keys(BY_DAY).some(function (k) { return k >= TODAY && k.slice(0, 7) === TODAY.slice(0, 7); });
+      if (!left) view.setMonth(view.getMonth() + 1);
+    }
     renderVrats();
     renderCarousel();
     renderCal();
@@ -593,22 +609,31 @@
       if (ev.length) cls += ' has-ev';
       if (key === TODAY) cls += ' is-today';
       var label = d + ' ' + MONTHS[m] + (ev.length ? ': ' + ev.map(function (x) { return x.name; }).join(', ') : '');
+      var lbl = ev.length ? '<span class="tu-cal__lbl">' + esc(ev[0].short) + (ev.length > 1 ? ' <i>+' + (ev.length - 1) + '</i>' : '') + '</span>' : '';
       html += ev.length
-        ? '<button type="button" class="' + cls + '" data-day="' + key + '" aria-label="' + esc(label) + '" title="' + esc(ev.map(function (x) { return x.name; }).join(', ')) + '">' + d + '</button>'
-        : '<span class="' + cls + '">' + d + '</span>';
+        ? '<button type="button" class="' + cls + '" data-day="' + key + '" aria-label="' + esc(label) + '" title="' + esc(ev.map(function (x) { return x.name; }).join(', ')) + '"><span class="tu-cal__num">' + d + '</span>' + lbl + '</button>'
+        : '<span class="' + cls + '"><span class="tu-cal__num">' + d + '</span></span>';
     }
     $('tu-cal-grid').innerHTML = html;
+    /* this month's vrats and festivals, as a short list under the calendar */
+    var rows = [];
+    for (var dd = 1; dd <= days; dd++) {
+      var k2 = iso(new Date(y, m, dd));
+      (BY_DAY[k2] || []).forEach(function (x) { if (k2 >= TODAY) rows.push('<li><button type="button"' + refAttr(x) + '><b>' + dd + ' ' + MON[m] + '</b><span>' + esc(x.name) + '</span></button></li>'); });
+    }
+    $('tu-cal-list').innerHTML = rows.length ? rows.join('') : '<li class="tu-cal__none">No more vrats this month</li>';
     $('tu-cal-prev').disabled = y === first.getFullYear() && m === first.getMonth();
     $('tu-cal-next').disabled = y === last.getFullYear() && m === last.getMonth();
   }
-  $('tu-cal-prev').addEventListener('click', function () { view.setMonth(view.getMonth() - 1); renderCal(); });
-  $('tu-cal-next').addEventListener('click', function () { view.setMonth(view.getMonth() + 1); renderCal(); });
+  var calTouched = false;
+  $('tu-cal-prev').addEventListener('click', function () { calTouched = true; view.setMonth(view.getMonth() - 1); renderCal(); });
+  $('tu-cal-next').addEventListener('click', function () { calTouched = true; view.setMonth(view.getMonth() + 1); renderCal(); });
   $('tu-cal-grid').addEventListener('click', function (e) {
     var b = e.target.closest('[data-day]');
     if (!b) return;
     var key = b.getAttribute('data-day');
     openModal('<h2 id="tu-modal-title">' + esc(fmtLong(key)) + '</h2><ul class="tu-m-list">' +
-      BY_DAY[key].map(function (x) { return '<li>' + esc(x.name) + '</li>'; }).join('') + '</ul>' +
+      BY_DAY[key].map(function (x) { return '<li>' + (x.ref ? '<button type="button" class="tu-m-link"' + refAttr(x) + '>' + esc(x.name) + ' →</button>' : esc(x.name)) + '</li>'; }).join('') + '</ul>' +
       '<div class="tu-m-btns"><button type="button" class="tu-btn tu-btn--line" data-dics="' + key + '">' + icon('t-bell') + 'Remind Me</button></div>' +
       '<p class="tu-m-note">' + esc(NOTE) + '</p>');
   });
