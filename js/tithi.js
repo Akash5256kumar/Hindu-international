@@ -27,29 +27,14 @@
   ];
   VRATS.forEach(function (v) { v.dates = []; });
 
-  var FESTIVALS = [
-    { key: 'vivah-panchami', name: 'Vivah Panchami', date: '2026-12-14' },
-    { key: 'gita-jayanti', name: 'Gita Jayanti', date: '2026-12-20' },
-    { key: 'makar-sankranti', name: 'Makar Sankranti', date: '2027-01-14', img: 'fest-makar.jpg', major: true },
+  /* Major festivals for the carousel and calendar. Makar Sankranti, Vasant Panchami and Maha Shivaratri are
+     worked out below; the rest come from js/panchang/festivals.js (computeFestivals) for the visitor's place. */
+  var FEST_BASE = [
+    { key: 'makar-sankranti', name: 'Makar Sankranti', date: '2027-01-15', img: 'fest-makar.jpg', major: true },
     { key: 'vasant-panchami', name: 'Vasant Panchami', date: '2027-02-11', img: 'fest-vasant.jpg', major: true },
-    { key: 'mahashivratri', name: 'Mahashivratri', date: '2027-03-06', img: 'fest-shivratri.jpg', major: true },
-    { key: 'holi', name: 'Holi', date: '2027-03-22', start: '2027-03-21', img: 'fest-holi.jpg', major: true },
-    { key: 'chaitra-navratri', name: 'Chaitra Navratri begins', date: '2027-04-07' },
-    { key: 'ram-navami', name: 'Ram Navami', date: '2027-04-15', img: 'fest-ramnavami.jpg', major: true },
-    { key: 'hanuman-jayanti', name: 'Hanuman Jayanti', date: '2027-04-20' },
-    { key: 'akshaya-tritiya', name: 'Akshaya Tritiya', date: '2027-05-09' },
-    { key: 'guru-purnima', name: 'Guru Purnima', date: '2027-07-18' },
-    { key: 'raksha-bandhan', name: 'Raksha Bandhan', date: '2027-08-17' },
-    { key: 'janmashtami', name: 'Janmashtami', date: '2027-08-25', img: 'fest-janmashtami.jpg', major: true },
-    { key: 'ganesh-chaturthi', name: 'Ganesh Chaturthi', date: '2027-09-04' },
-    { key: 'sharad-navratri', name: 'Sharad Navratri begins', date: '2027-10-01' },
-    { key: 'dussehra', name: 'Dussehra', date: '2027-10-10' },
-    { key: 'karwa-chauth', name: 'Karwa Chauth', date: '2027-10-18' },
-    { key: 'dhanteras', name: 'Dhanteras', date: '2027-10-27' },
-    { key: 'diwali', name: 'Diwali', date: '2027-10-29', img: 'fest-diwali.jpg', major: true },
-    { key: 'bhai-dooj', name: 'Bhai Dooj', date: '2027-10-31' },
-    { key: 'chhath-puja', name: 'Chhath Puja', date: '2027-11-04' }
+    { key: 'mahashivratri', name: 'Maha Shivaratri', date: '2027-03-06', img: 'fest-shivratri.jpg', major: true }
   ];
+  var FESTIVALS = FEST_BASE.slice();
 
   /* Highlighted festival (later: chosen in the admin panel) */
   var HIGHLIGHT = {
@@ -109,7 +94,10 @@
   function addEvent(date, name, kind, short, ref) { (BY_DAY[date] = BY_DAY[date] || []).push({ name: name, kind: kind, short: short || name, ref: ref }); }
   function buildByDay() {
     BY_DAY = {};
-    FESTIVALS.forEach(function (f) { addEvent(f.date, f.name, 'fest', f.name, 'f:' + f.key); });
+    FESTIVALS.forEach(function (f) {
+      addEvent(f.date, f.name, 'fest', f.name, 'f:' + f.key);
+      if (f.key === 'holi' && f.start) addEvent(f.start, 'Holika Dahan', 'fest', 'Holika Dahan', 'f:' + f.key);
+    });
     VRATS.forEach(function (v) { v.dates.forEach(function (x, i) {
       addEvent(x.date, x.name, v.kind, x.special || (x.type === 'sankranti' && x.rashi === 'Makar' ? 'Makar Sankranti' : SHORT[v.key]), 'v:' + v.key + ':' + i);
     }); });
@@ -478,6 +466,49 @@
     try { FCALC['vasant-panchami'] = calcVasant(); } catch (e) { FCALC['vasant-panchami'] = null; }
     try { FCALC.mahashivratri = calcShivratri(); } catch (e) { FCALC.mahashivratri = null; }
     FESTIVALS.forEach(function (f) { if (FCALC[f.key]) f.date = FCALC[f.key].date; });
+    var FL = null, C = window.TU_FESTIVALS || {};
+    try { FL = window.PanchangFestivals.list(PLACE, addDays(TODAY, -2), END); } catch (e) { FL = null; }
+    var list = FEST_BASE.slice();
+    if (FL) Object.keys(FL).forEach(function (k) {
+      var r = (FL[k] || []).filter(function (x) { return x.date >= TODAY; })[0];
+      if (!r || !C[k]) return;
+      list.push({ key: k, name: C[k].name, img: C[k].img || '', date: r.date, start: r.start && r.start !== r.date ? r.start : '', major: true, res: r, all: FL });
+    });
+    list.sort(function (a, b) { return (a.start || a.date) < (b.start || b.date) ? -1 : 1; });
+    FESTIVALS = list;
+  }
+
+  /* An engine value as text: Date, {start,end}, 'date:', 'text:', 'after:', 'datewin:day|start|end' */
+  function factVal(v, day) {
+    if (v == null || v === '—') return '—';
+    if (v instanceof Date) return T(v, day);
+    if (typeof v === 'string') {
+      if (v.indexOf('date:') === 0) return fmtLong(v.slice(5));
+      if (v.indexOf('text:') === 0) return v.slice(5);
+      if (v.indexOf('after:') === 0) return 'After ' + T(new Date(v.slice(6)), day);
+      if (v.indexOf('datewin:') === 0) {
+        var q = v.slice(8).split('|'), d = isoParts(q[0]);
+        return fmtLong(q[0]) + ', ' + T(new Date(q[1]), d) + (q[2] ? ' – ' + T(new Date(q[2]), d) : '');
+      }
+      return v;
+    }
+    if (v.start) return range(v, day);
+    return String(v);
+  }
+  function festDate(key) { for (var i = 0; i < FESTIVALS.length; i++) if (FESTIVALS[i].key === key) return FESTIVALS[i].date; return null; }
+  function relFor(f) {
+    var R = [];
+    if (f.key === 'holi' && f.start) R.push(['Holika Dahan', fmtLong(f.start) + ' (the evening before)']);
+    if (f.key === 'janmashtami') R.push(['Dahi Handi', fmtLong(addDays(f.date, 1)) + ' (Maharashtra)']);
+    if (f.key === 'diwali') {
+      ['dhanteras', 'govardhan', 'bhaidooj'].forEach(function (k) { var d = festDate(k); if (d) R.push([(window.TU_FESTIVALS[k] || {}).name, fmtLong(d)]); });
+      if (f.res.narak) R.splice(1, 0, ['Narak Chaturdashi', fmtLong(f.res.narak)]);
+    }
+    if (f.key === 'navratri' && f.res.extra && f.res.extra.shashthi) R.push(['Durga Puja (Bengal)', fmtLong(f.res.extra.shashthi) + ' to ' + fmtLong(f.res.extra.bijoya || f.res.extra.dussehra)]);
+    if (f.key === 'chhath' && f.start) R.push(['Four days of Chhath', fmtLong(f.start) + ' to ' + fmtLong(addDays(f.date, 1))]);
+    if (f.key === 'ganesh') { var gv = f.res.facts.filter(function (x) { return /Visarjan/.test(x[0]); })[0]; if (gv) R.push(['Ganesh Visarjan', fmtLong(gv[1].slice(5))]); }
+    if (f.key === 'newyear') R.push(['Chaitra Navratri', 'begins ' + fmtLong(f.date)]);
+    return R;
   }
 
   /* The approved festival popup */
@@ -486,7 +517,7 @@
     return '<h2 id="tu-modal-title">' + esc(f.name) + ' ' + parse(f.date).getFullYear() + '</h2>' +
       '<p class="tu-m-sub">' + esc(fmtLong(f.date)) + ' · timings for ' + esc(placeLabel(PLACE)) + '</p>' +
       '<div class="tu-fp-aka"><small>Also known as</small>' + info.aka.map(function (a) { return '<span>' + esc(a[0]) + ' <i>· ' + esc(a[1]) + '</i></span>'; }).join('') + '</div>' +
-      rel.map(function (r) { return '<p class="tu-fp-rel"><span>Related: <b>' + esc(r[0]) + '</b> – ' + esc(r[1]) + '</span></p>'; }).join('') +
+      (rel.length ? '<p class="tu-fp-rel"><span>' + (rel.length > 1 ? '<b class="tu-fp-relt">Related days</b>' : 'Related: ') + rel.map(function (r) { return (rel.length > 1 ? '<span class="tu-fp-reli">' : '') + '<b>' + esc(r[0]) + '</b> – ' + esc(r[1]) + (rel.length > 1 ? '</span>' : ''); }).join('') + '</span></p>' : '') +
       '<h3 class="tu-fp-h">Muhurat &amp; Timings</h3>' +
       '<dl class="tu-m-facts tu-fp-facts">' + facts.map(function (r) { return '<div' + (r[2] ? ' class="hl"' : '') + '><dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd></div>'; }).join('') + '</dl>' +
       '<h3 class="tu-fp-h">30-Second Guide</h3><div class="tu-fp-quick"><div class="do"><b>✓ Do</b>' + esc(c.quick.yes.join(' · ')) + '</div><div class="no"><b>✕ Avoid</b>' + esc(c.quick.no.join(' · ')) + '</div></div>' +
@@ -514,6 +545,12 @@
         { quick: { yes: HIGHLIGHT.quick.do, no: HIGHLIGHT.quick.avoid }, vidhi: HIGHLIGHT.vidhi, samagri: HIGHLIGHT.samagri, katha: HIGHLIGHT.katha, significance: HIGHLIGHT.significance });
     }
     if (info && FCALC[f.key]) { setFestModal(info); return festHtml(f, info, FCALC[f.key].facts, info); }
+    var C = (window.TU_FESTIVALS || {})[f.key];
+    if (C && f.res) {
+      var inf = { tint: C.tint, aka: C.aka, rel: function () { return relFor(f); } };
+      setFestModal(inf);
+      return festHtml(f, inf, f.res.facts.map(function (r) { return [r[0], factVal(r[1], isoParts(f.date)), r[2]]; }), C);
+    }
     setFestModal(null);
     return '<h2 id="tu-modal-title">' + esc(f.name) + ' ' + parse(f.date).getFullYear() + '</h2>' +
       '<p class="tu-m-sub">' + esc(f.start ? fmtLong(f.start) + ' – ' + fmtLong(f.date) : fmtLong(f.date)) + '</p>' +
@@ -732,9 +769,10 @@
   var track = $('tu-car');
   function renderCarousel() {
   track.innerHTML = FESTIVALS.filter(function (f) { return f.major; }).map(function (f) {
-    var when = f.start ? parse(f.start).getDate() + ' – ' + fmt(f.date) : fmt(f.date);
+    var when = f.start ? ('0' + parse(f.start).getDate()).slice(-2) + (f.start.slice(5, 7) !== f.date.slice(5, 7) ? ' ' + MON[parse(f.start).getMonth()] : '') + ' – ' + fmt(f.date) : fmt(f.date);
     return '<li><button type="button" class="tu-fest" data-open-festival="' + f.key + '">' +
-      '<img src="assets/images/tithi/' + f.img + '" width="290" height="138" alt="" loading="lazy">' +
+      (f.img ? '<img src="assets/images/tithi/' + f.img + '" width="290" height="138" alt="" loading="lazy">'
+        : '<span class="tu-fest__ph" style="background:linear-gradient(135deg,' + ((window.TU_FESTIVALS || {})[f.key] || {}).a + ',' + ((window.TU_FESTIVALS || {})[f.key] || {}).b + ')"></span>') +
       '<b>' + esc(f.name) + '</b><span>' + esc(when) + '</span></button></li>';
   }).join('');
   }
