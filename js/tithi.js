@@ -298,8 +298,8 @@
      Sankranti moment = the Sun entering sidereal Makara. If it falls after sunset the festival is
      observed the next day (Drik Panchang rule); Punya Kaal runs to sunset and Maha Punya Kaal is
      the first sixth of the day (checked against Drik Panchang for New Delhi, 2027). */
-  function computeHighlight() {
-    var moment = P.solveFor('sunRashi', 9, new Date(Date.UTC(2027, 0, 5)));
+  function makarFrom(from) {
+    var moment = P.solveFor('sunRashi', 9, from);
     var ld = P.localDate(moment, PLACE.tz);
     var d0 = P.day(ld.y, ld.m, ld.d, PLACE), obs = d0;
     if (d0.sunset && moment >= d0.sunset) {
@@ -312,20 +312,55 @@
       punya = { start: start, end: obs.sunset };
       maha = { start: start, end: new Date(Math.min(start.getTime() + (obs.sunset - obs.sunrise) / 6, obs.sunset.getTime())) };
     }
-    HL = { moment: moment, day: obs, iso: isoOf(obs.date), punya: punya, maha: maha,
+    return { moment: moment, day: obs, iso: isoOf(obs.date), punya: punya, maha: maha,
       tithi: obs.purnimanta.name + ' ' + obs.tithi[0].name };
+  }
+  function computeHighlight() {
+    var t = TODAY.split('-');
+    HL = makarFrom(new Date(Date.UTC(+t[0], +t[1] - 1, +t[2] - 3)));
+    if (HL.iso < TODAY) HL = makarFrom(new Date(HL.moment.getTime() + 300 * 86400000));
     HIGHLIGHT.date = HL.iso;
-    FESTIVALS.forEach(function (f) { if (f.key === HIGHLIGHT.key) f.date = HL.iso; });
+    FESTIVALS.forEach(function (f) { if (f.key === 'makar-sankranti') f.date = HL.iso; });
+  }
+
+  /* ---------- The highlighted festival: the next one to come, worked out for the visitor's place ----------
+     Moves on by itself the day after each festival. Admin → Tithi & Utsav can pin one festival instead. */
+  var HLF = 'makar-sankranti';
+  function pickHighlight() {
+    var pin = ((((window.SITE_CONTENT || {}).tithi || {}).highlight || {}).festival) || 'auto', f = null;
+    var up = FESTIVALS.filter(function (x) { return x.major && x.date >= TODAY; });
+    if (pin !== 'auto') f = up.filter(function (x) { return x.key === pin; })[0] || null;
+    return f || up[0] || FESTIVALS[0];
   }
   function renderHighlight() {
-    var d = HL.day.date;
-    $('tu-hl-name').textContent = HIGHLIGHT.name;
-    $('tu-hl-date').textContent = fmtLong(HL.iso);
-    $('tu-hl-desc').textContent = HIGHLIGHT.desc;
-    $('tu-hl-tithi').textContent = HL.tithi;
-    $('tu-hl-muhurat').innerHTML = HL.punya ? esc(range(HL.punya, d)) + '<small>Punya Kaal</small>' : '—';
-    $('tu-hl-sunrise').textContent = T(HL.day.sunrise, d);
-    $('tu-hl-sunset').textContent = T(HL.day.sunset, d);
+    var f = pickHighlight(), C = (window.TU_FESTIVALS || {})[f.key] || {}, day = isoParts(f.date);
+    HLF = f.key;
+    var desc, label = 'Puja Muhurat', val = '—', sun = window.PanchangVrats.sunOn(PLACE, f.date), facts = null;
+    if (f.key === 'makar-sankranti') {
+      desc = HIGHLIGHT.desc; label = 'Punya Kaal'; val = HL.punya ? range(HL.punya, HL.day.date) : '—';
+    } else {
+      if (FCALC[f.key]) { facts = FCALC[f.key].facts; desc = FEST_INFO[f.key].significance; }
+      else if (f.res) { facts = f.res.facts.map(function (r) { return [r[0], factVal(r[1], day), r[2]]; }); desc = C.significance; }
+      var hl = facts && (facts.filter(function (r) { return r[2]; })[0] || facts[0]);
+      if (hl) { label = hl[0]; val = hl[1]; }
+    }
+    var pd = P.day(day.y, day.m, day.d, PLACE);
+    $('tu-hl-name').textContent = f.name;
+    $('tu-hl-date').textContent = fmtLong(f.date);
+    $('tu-hl-desc').textContent = desc || '';
+    $('tu-hl-tithi').textContent = pd.purnimanta.name + ' ' + pd.tithi[0].name;
+    $('tu-hl-muhurat').innerHTML = esc(val) + '<small>' + esc(label) + '</small>';
+    $('tu-hl-sunrise').textContent = T(sun.rise, day);
+    $('tu-hl-sunset').textContent = T(sun.set, day);
+    var tag = document.querySelector('.tu-hl__tag');
+    if (tag) tag.textContent = f.date === TODAY ? 'Today’s Festival' : 'Upcoming Festival';
+    /* picture: Makar keeps its kalash art; others use their photo, or their colours until a photo is added */
+    var art = document.querySelector('.tu-hl__art'), img = art && art.querySelector('img');
+    if (img) {
+      if (f.key === 'makar-sankranti') { img.hidden = false; img.src = 'assets/images/tithi/kalash-kite.jpg'; art.style.background = ''; }
+      else if (f.img) { img.hidden = false; img.src = 'assets/images/tithi/' + f.img; img.alt = f.name; art.style.background = ''; }
+      else { img.hidden = true; art.style.background = 'linear-gradient(135deg,' + (C.a || '#F08A1C') + ',' + (C.b || '#8A2E0A') + ')'; }
+    }
   }
 
   /* ---------- Today's Panchang ---------- */
@@ -371,16 +406,18 @@
       '<p class="tu-m-note">Calculated for your location by the Drik (modern astronomical) method with Lahiri Ayanamsa, as followed by Drik Panchang. The Panchang day runs from sunrise to sunrise.</p>');
   });
 
+  /* testing only, on the local preview server: ?asof=2027-01-16 shows the page as on that date */
+  var ASOF = location.hostname === '127.0.0.1' ? (location.search.match(/asof=(\d{4})-(\d\d)-(\d\d)/) || null) : null;
   function renderForPlace() {
-    var ld = P.localDate(new Date(), PLACE.tz);
+    var ld = ASOF ? { y: +ASOF[1], m: +ASOF[2], d: +ASOF[3] } : P.localDate(new Date(), PLACE.tz);
     TODAY = isoOf(ld);
     $('tu-today').textContent = fmtLong(TODAY);
     TODAY_P = P.day(ld.y, ld.m, ld.d, PLACE);
     renderPanchang();
     computeHighlight();
-    renderHighlight();
     computeVrats();
     computeFestivals();
+    renderHighlight();
     buildByDay();
     /* open the calendar on this month, or on next month when nothing is left in this one */
     if (!calTouched) {
@@ -536,7 +573,7 @@
 
   function festivalHtml(f) {
     var info = FEST_INFO[f.key];
-    if (f.key === HIGHLIGHT.key && HL && info) {
+    if (f.key === 'makar-sankranti' && HL && info) {
       var d = HL.day.date;
       setFestModal(info);
       return festHtml(f, info, [
@@ -559,7 +596,7 @@
       '<a class="tu-btn tu-btn--fill" href="services">Book a Puja' + icon('t-arrow') + '</a></div>';
   }
   function festByKey(key) {
-    if (key === 'hl') key = HIGHLIGHT.key;
+    if (key === 'hl') key = HLF;
     for (var i = 0; i < FESTIVALS.length; i++) if (FESTIVALS[i].key === key) return FESTIVALS[i];
     return { key: HIGHLIGHT.key, name: HIGHLIGHT.name, date: HIGHLIGHT.date };
   }
