@@ -392,6 +392,7 @@
     computeHighlight();
     renderHighlight();
     computeVrats();
+    computeFestivals();
     buildByDay();
     /* open the calendar on this month, or on next month when nothing is left in this one */
     if (!calTouched) {
@@ -405,36 +406,120 @@
     markCountry();
   }
 
-  function festivalHtml(f, focus) {
-    var h = f.key === HIGHLIGHT.key ? HIGHLIGHT : null;
-    var html = '<h2 id="tu-modal-title">' + esc(f.name) + ' ' + parse(f.date).getFullYear() + '</h2>' +
-      '<p class="tu-m-sub">' + esc(f.start ? fmtLong(f.start) + ' – ' + fmtLong(f.date) : fmtLong(f.date)) +
-      (h ? ' · timings for ' + esc(placeLabel(PLACE)) : '') + '</p>';
-    if (h && HL) {
-      var d = HL.day.date;
-      html += '<dl class="tu-m-facts">' +
-        '<div><dt>Sankranti Moment</dt><dd>' + esc(T(HL.moment, d)) + '</dd></div>' +
-        '<div><dt>Punya Kaal</dt><dd>' + esc(range(HL.punya, d)) + '</dd></div>' +
-        '<div><dt>Maha Punya Kaal</dt><dd>' + esc(range(HL.maha, d)) + '</dd></div>' +
-        '<div><dt>Tithi</dt><dd>' + esc(HL.tithi) + '</dd></div>' +
-        '<div><dt>Sunrise / Sunset</dt><dd>' + esc(T(HL.day.sunrise, d) + ' / ' + T(HL.day.sunset, d)) + '</dd></div></dl>';
-      var sections = {
-        quick: '<h3>30-second guide</h3><p><b>Do:</b> ' + esc(h.quick.do.join(' · ')) + '</p><p><b>Avoid:</b> ' + esc(h.quick.avoid.join(' · ')) + '</p>',
-        vidhi: '<h3>Puja Vidhi</h3><ol>' + h.vidhi.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol>',
-        samagri: '<h3>Puja Samagri checklist</h3>' + h.samagri.map(function (s) { return '<label class="tu-check"><input type="checkbox"> ' + esc(s) + '</label>'; }).join(''),
-        katha: '<h3>Katha</h3><p>' + esc(h.katha) + '</p>',
-        significance: '<h3>Significance</h3><p>' + esc(h.significance) + '</p>'
-      };
-      var order = ['quick', 'vidhi', 'samagri', 'katha', 'significance'];
-      if (focus && sections[focus]) order = [focus].concat(order.filter(function (k) { return k !== focus; }));
-      html += order.map(function (k) { return sections[k]; }).join('');
-    } else {
-      html += '<p>The full guide for ' + esc(f.name) + ' with tithi timings, puja muhurat, vidhi and samagri will be added here before the festival.</p>';
+  /* ---------- Festival popups (approved design: the Makar Sankranti popup, tinted, with "Also known as") ----------
+     Only festivals whose rules are worked out for every place are listed here; the others keep the
+     short "guide being prepared" note until their rules are added and matched with Drik Panchang. */
+  var FEST_INFO = {
+    'makar-sankranti': { tint: ['#FFE6BF', '#FFF6E8'],
+      aka: [['Pongal', 'Tamil Nadu'], ['Uttarayan', 'Gujarat, Rajasthan'], ['Maghi', 'Punjab, Haryana'], ['Magh Bihu', 'Assam'],
+        ['Khichdi', 'Uttar Pradesh, Bihar'], ['Poush Sankranti', 'West Bengal'], ['Makara Sankranthi', 'Karnataka, Andhra Pradesh, Telangana']],
+      rel: function (iso) { return [['Lohri', fmtLong(addDays(iso, -1)) + ' (the evening before)']]; } },
+    'vasant-panchami': { tint: ['#FFF0B8', '#FFFAE6'],
+      aka: [['Saraswati Puja', 'West Bengal, Odisha, Assam, Bihar'], ['Shri Panchami', 'North India'], ['Basant', 'Punjab'], ['Vidyarambham', 'South India']],
+      quick: { yes: ['Wear yellow; offer yellow flowers and sweets', 'Keep books and instruments before Maa Saraswati', 'Begin learning or new work — the whole day is auspicious (Abujha)'], no: ['Studying or writing during the puja, as books are offered to the Devi'] },
+      vidhi: ['Bathe and wear yellow or white clothes.', 'Place Maa Saraswati’s idol or picture on a yellow cloth.', 'Offer yellow flowers, akshat, haldi, kesar, sweets and a diya.', 'Place books, pens and instruments before her and chant the Saraswati Vandana.', 'Do the aarti and share the prasad.'],
+      samagri: ['Saraswati idol or picture', 'Yellow cloth and yellow flowers', 'Haldi, kesar, akshat', 'Yellow sweets (boondi, kesari bhaat)', 'Books, pens, musical instrument', 'Diya and incense'],
+      katha: 'Brahma Ji created the world but found it silent. He sprinkled water from his kamandal and Devi Saraswati appeared with a veena; her music gave speech and sound to every being. This day is celebrated as her appearance.',
+      significance: 'Vasant Panchami welcomes spring and is the day of Maa Saraswati, goddess of knowledge, music and art. Small children are often given their first lesson (Vidyarambham) on this day.' },
+    'mahashivratri': { tint: ['#E9DDFF', '#F8F4FF'],
+      aka: [['Shivaratri', 'All India'], ['Mahashivaratri', 'South India (Magha Krishna Chaturdashi, the same night)']],
+      quick: { yes: ['Fast and keep a night vigil', 'Abhishek in all four prahars, or at least in the Nishita Kaal', 'Offer bel patra and chant Om Namah Shivaya', 'Break the fast in the Parana time'], no: ['Grains during the fast', 'Ketaki flowers and tulsi in Shiva puja'] },
+      vidhi: ['Fast from sunrise and visit a Shiva temple if you can.', 'At night do abhishek in each prahar with water, milk, curd, honey and ghee.', 'Offer bel patra, dhatura, bhasma, chandan and white flowers.', 'Chant Om Namah Shivaya and stay awake in bhajan through the night.', 'Next morning break the fast within the Parana time.'],
+      samagri: ['Shivling', 'Bel patra', 'Milk, curd, honey, ghee', 'Dhatura and white flowers', 'Bhasma and chandan', 'Ganga jal', 'Diya and incense'],
+      katha: 'On this night Lord Shiva married Devi Parvati, and on this night he appeared as an endless pillar of light (Jyotirlinga) before Brahma and Vishnu. A hunter who unknowingly kept the vigil and dropped bel leaves on a Shivling was freed from his sins.',
+      significance: 'The greatest night of Lord Shiva. Fasting, night-long worship and chanting are believed to bring self-control, peace and his grace.' }
+  };
+  var FCALC = {};
+
+  /* Vasant Panchami: Magha Shukla Panchami prevailing in the forenoon (Purvahna); puja from sunrise to midday
+     (Drik 2027 New Delhi: 07:03 AM – 12:36 PM, Madhyahna moment 12:36 PM) */
+  function calcVasant() {
+    var from = P.localMidnight(+TODAY.slice(0, 4), +TODAY.slice(5, 7), +TODAY.slice(8, 10) - 2, PLACE.tz);
+    var segs = P.segments('tithi', from, new Date(from.getTime() + 400 * 86400000), function (i) { return i; });
+    for (var i = 0; i < segs.length; i++) {
+      var s = segs[i];
+      if (s.index !== 4) continue;
+      var o = P.localDate(s.start, PLACE.tz);
+      if (P.day(o.y, o.m, o.d, PLACE).amanta.index !== 10) continue;
+      for (var k = -1; k < 2; k++) {
+        var dd = addDays(isoOf(o), k), sun = window.PanchangVrats.sunOn(PLACE, dd);
+        if (!sun.len) continue;
+        var mid = new Date(sun.rise.getTime() + sun.len / 2);
+        if (s.start < mid && s.end > sun.rise) {
+          if (dd < TODAY) break;
+          var day = isoParts(dd);
+          return { date: dd, facts: [
+            ['Saraswati Puja Muhurat', T(new Date(Math.max(sun.rise, s.start)), day) + ' – ' + T(new Date(Math.min(mid, s.end)), day), 1],
+            ['Madhyahna Moment', T(mid, day)],
+            ['Panchami Begins', T(s.start, day)], ['Panchami Ends', T(s.end, day)],
+            ['Sunrise', T(sun.rise, day)], ['Sunset', T(sun.set, day)]] };
+        }
+      }
     }
-    html += '<div class="tu-m-btns"><button type="button" class="tu-btn tu-btn--line" data-ics="' + esc(f.key) + '">' + icon('t-bell') + 'Remind Me</button>' +
-      '<a class="tu-btn tu-btn--fill" href="services">Book a Puja' + icon('t-arrow') + '</a></div>' +
-      (h ? '' : '<p class="tu-m-note">' + esc(NOTE) + '</p>');
-    return html;
+    return null;
+  }
+  /* Maha Shivaratri: the Phalguna (Purnimanta) Masik Shivaratri; the night in four prahars from sunset to
+     sunrise; Parana next morning from sunrise until Chaturdashi ends (matched with Drik 2027 New Delhi) */
+  function calcShivratri() {
+    var v = vratByKey('shivratri'), it = null;
+    for (var i = 0; i < v.dates.length; i++) if (v.dates[i].special === 'Maha Shivaratri') { it = v.dates[i]; break; }
+    if (!it) return null;
+    var sun = window.PanchangVrats.sunOn(PLACE, it.date), day = isoParts(it.date);
+    if (!sun.night) return null;
+    var q = sun.night / 4, F = [['Nishita Kaal Puja', range(it.nishita, day), 1]];
+    for (var p = 0; p < 4; p++) F.push(['Ratri Prahar ' + (p + 1), T(new Date(sun.set.getTime() + q * p), day) + ' – ' + T(new Date(sun.set.getTime() + q * (p + 1)), day)]);
+    var pe = it.tithi.end > sun.next ? it.tithi.end : new Date(sun.next.getTime() + sun.len / 2);
+    F.push(['Parana (next morning)', T(sun.next, day) + ' – ' + T(pe, day)]);
+    F.push(['Chaturdashi Begins', T(it.tithi.start, day)], ['Chaturdashi Ends', T(it.tithi.end, day)]);
+    return { date: it.date, facts: F };
+  }
+  function computeFestivals() {
+    FCALC = {};
+    try { FCALC['vasant-panchami'] = calcVasant(); } catch (e) { FCALC['vasant-panchami'] = null; }
+    try { FCALC.mahashivratri = calcShivratri(); } catch (e) { FCALC.mahashivratri = null; }
+    FESTIVALS.forEach(function (f) { if (FCALC[f.key]) f.date = FCALC[f.key].date; });
+  }
+
+  /* The approved festival popup */
+  function festHtml(f, info, facts, c) {
+    var rel = info.rel ? info.rel(f.date) : [];
+    return '<h2 id="tu-modal-title">' + esc(f.name) + ' ' + parse(f.date).getFullYear() + '</h2>' +
+      '<p class="tu-m-sub">' + esc(fmtLong(f.date)) + ' · timings for ' + esc(placeLabel(PLACE)) + '</p>' +
+      '<div class="tu-fp-aka"><small>Also known as</small>' + info.aka.map(function (a) { return '<span>' + esc(a[0]) + ' <i>· ' + esc(a[1]) + '</i></span>'; }).join('') + '</div>' +
+      rel.map(function (r) { return '<p class="tu-fp-rel"><span>Related: <b>' + esc(r[0]) + '</b> – ' + esc(r[1]) + '</span></p>'; }).join('') +
+      '<h3 class="tu-fp-h">Muhurat &amp; Timings</h3>' +
+      '<dl class="tu-m-facts tu-fp-facts">' + facts.map(function (r) { return '<div' + (r[2] ? ' class="hl"' : '') + '><dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd></div>'; }).join('') + '</dl>' +
+      '<h3 class="tu-fp-h">30-Second Guide</h3><div class="tu-fp-quick"><div class="do"><b>✓ Do</b>' + esc(c.quick.yes.join(' · ')) + '</div><div class="no"><b>✕ Avoid</b>' + esc(c.quick.no.join(' · ')) + '</div></div>' +
+      '<h3 class="tu-fp-h">Puja Vidhi (Rituals)</h3><ol class="tu-fp-vidhi">' + c.vidhi.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol>' +
+      '<h3 class="tu-fp-h">Puja Samagri Checklist</h3>' + c.samagri.map(function (s) { return '<label class="tu-check"><input type="checkbox"> ' + esc(s) + '</label>'; }).join('') +
+      '<h3 class="tu-fp-h">Katha</h3><p>' + esc(c.katha) + '</p>' +
+      '<h3 class="tu-fp-h">Significance</h3><p>' + esc(c.significance) + '</p>' +
+      '<div class="tu-m-btns"><button type="button" class="tu-btn tu-btn--line" data-ics="' + esc(f.key) + '">' + icon('t-bell') + 'Remind Me</button>' +
+      '<a class="tu-btn tu-btn--fill" href="services">Book a Puja' + icon('t-arrow') + '</a></div>';
+  }
+  function setFestModal(info) {
+    modal.classList.remove('tu-modal--vp');
+    if (info) { modal.classList.add('tu-modal--fest'); modal.style.setProperty('--t1', info.tint[0]); modal.style.setProperty('--t2', info.tint[1]); }
+    else modal.classList.remove('tu-modal--fest');
+  }
+
+  function festivalHtml(f) {
+    var info = FEST_INFO[f.key];
+    if (f.key === HIGHLIGHT.key && HL && info) {
+      var d = HL.day.date;
+      setFestModal(info);
+      return festHtml(f, info, [
+        ['Sankranti Moment', T(HL.moment, d)], ['Punya Kaal', range(HL.punya, d), 1], ['Maha Punya Kaal', range(HL.maha, d)],
+        ['Tithi', HL.tithi], ['Sunrise', T(HL.day.sunrise, d)], ['Sunset', T(HL.day.sunset, d)]],
+        { quick: { yes: HIGHLIGHT.quick.do, no: HIGHLIGHT.quick.avoid }, vidhi: HIGHLIGHT.vidhi, samagri: HIGHLIGHT.samagri, katha: HIGHLIGHT.katha, significance: HIGHLIGHT.significance });
+    }
+    if (info && FCALC[f.key]) { setFestModal(info); return festHtml(f, info, FCALC[f.key].facts, info); }
+    setFestModal(null);
+    return '<h2 id="tu-modal-title">' + esc(f.name) + ' ' + parse(f.date).getFullYear() + '</h2>' +
+      '<p class="tu-m-sub">' + esc(f.start ? fmtLong(f.start) + ' – ' + fmtLong(f.date) : fmtLong(f.date)) + '</p>' +
+      '<p>The full guide for ' + esc(f.name) + ', with its muhurat worked out for your location, is being prepared.</p>' +
+      '<div class="tu-m-btns"><button type="button" class="tu-btn tu-btn--line" data-ics="' + esc(f.key) + '">' + icon('t-bell') + 'Remind Me</button>' +
+      '<a class="tu-btn tu-btn--fill" href="services">Book a Puja' + icon('t-arrow') + '</a></div>';
   }
   function festByKey(key) {
     if (key === 'hl') key = HIGHLIGHT.key;
@@ -446,7 +531,7 @@
     var t = e.target.closest('[data-open-festival],[data-remind],[data-guide],[data-ics]');
     if (!t) return;
     if (t.hasAttribute('data-open-festival')) openModal(festivalHtml(festByKey(t.getAttribute('data-open-festival'))));
-    else if (t.hasAttribute('data-guide')) openModal(festivalHtml(festByKey('hl'), t.getAttribute('data-guide')));
+    else if (t.hasAttribute('data-guide')) openModal(festivalHtml(festByKey('hl')));
     else {
       var f = festByKey(t.getAttribute('data-remind') || t.getAttribute('data-ics'));
       ics(f.name, f.start || f.date, f.name + ' – Hindu.International Tithi & Utsav');
@@ -572,10 +657,11 @@
 
   document.addEventListener('click', function (e) {
     var b = e.target.closest('[data-vrat]');
-    if (b) { modal.classList.remove('tu-modal--vp'); openModal(vratHtml(vratByKey(b.getAttribute('data-vrat')))); return; }
+    if (b) { modal.classList.remove('tu-modal--vp', 'tu-modal--fest'); openModal(vratHtml(vratByKey(b.getAttribute('data-vrat')))); return; }
     var o = e.target.closest('[data-occ]');
     if (o) {
       var kk = o.getAttribute('data-occ').split(':');
+      modal.classList.remove('tu-modal--fest');
       modal.classList.add('tu-modal--vp');
       openModal(occHtml(kk[0], +kk[1]));
       return;
@@ -589,7 +675,7 @@
     if (e.target.closest('[data-oics]') && OCC) { ics(OCC.item.name, OCC.item.date, OCC.item.name + ' – ' + placeLabel(PLACE)); return; }
     if (e.target.closest('[data-vp-loc]')) { closeModal(); openPop(); }
   });
-  modal.addEventListener('close', function () { modal.classList.remove('tu-modal--vp'); });
+  modal.addEventListener('close', function () { modal.classList.remove('tu-modal--vp', 'tu-modal--fest'); });
 
   /* ---------- Monthly calendar ---------- */
   var first = parse(START), last = parse(END);

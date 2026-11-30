@@ -723,3 +723,33 @@
 .tu-cal__lbl { word-break: normal; overflow-wrap: normal; font-size: .58rem; letter-spacing: -.02em; }
 /* the month list under the calendar is for phones only; laptops show the names in the dates */
 @media (min-width: 681px) { .tu-cal__list { display: none; } }
+
+/* =====================================================================
+   Festival popup (approved): same layout as before, tinted, with
+   "Also known as", a clear "Related" note and bold section headings
+   ===================================================================== */
+.tu-modal.tu-modal--fest { width: min(680px, calc(100% - 24px)); background: linear-gradient(180deg, var(--t1, #FFE6BF) 0, var(--t2, #FFF6E8) 260px, #FFFBF5 520px); }
+.tu-modal--fest .tu-modal__close { background: rgba(255, 255, 255, .85); }
+.tu-fp-aka { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin: 8px 0 0; }
+.tu-fp-aka small { margin-right: 2px; font-size: .66rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #8E2F0C; }
+.tu-fp-aka span { padding: 2px 8px; border-radius: 999px; background: rgba(255, 255, 255, .8); border: 1px solid #F0DCC4; font-size: .72rem; font-weight: 600; color: #1E1E1E; line-height: 1.5; }
+.tu-fp-aka span i { font-style: normal; font-weight: 400; color: #6B635B; }
+.tu-modal .tu-fp-rel { display: flex; align-items: center; gap: 10px; margin: 12px 0 0; padding: 10px 14px; border-radius: 12px; background: #FFF1E2; border: 1.5px solid #E85A0C; font-size: .92rem; font-weight: 600; color: #4A1B0C; }
+.tu-fp-rel::before { content: '!'; flex: none; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #E85A0C; color: #fff; font-weight: 800; font-size: .8rem; }
+.tu-fp-rel b { color: #C94708; font-weight: 800; }
+.tu-modal h3.tu-fp-h { display: flex; align-items: center; margin: 22px 0 10px; padding: 8px 12px; border-radius: 10px; background: linear-gradient(90deg, #FFE3C8, rgba(255, 227, 200, 0)); border-left: 5px solid #E85A0C; font: 800 1.12rem var(--font-serif); color: #4A1B0C; font-variant-numeric: lining-nums; }
+.tu-fp-facts { margin-top: 0; padding: 12px; border-radius: 16px; background: #fff; border: 1.5px solid #F0C9A0; box-shadow: 0 6px 18px rgba(122, 72, 24, .08); }
+.tu-fp-facts div { background: #FFFBF5; }
+.tu-fp-facts div.hl { background: linear-gradient(135deg, #E85A0C, #C94708); border-color: #C94708; }
+.tu-fp-facts div.hl dt { color: #FFE2C4; }
+.tu-fp-facts div.hl dd { color: #fff; font-size: 1.05rem; }
+.tu-fp-facts dd { font-size: .98rem; }
+.tu-fp-quick { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.tu-fp-quick div { padding: 12px 14px; border-radius: 12px; font-size: .92rem; line-height: 1.55; }
+.tu-fp-quick .do { background: #EEF8EC; border: 1px solid #BFE3B8; }
+.tu-fp-quick .no { background: #FDEDEC; border: 1px solid #F2C2BE; }
+.tu-fp-quick b { display: block; margin-bottom: 4px; font-size: .95rem; }
+.tu-modal ol.tu-fp-vidhi { padding: 14px 16px 14px 34px; border-radius: 14px; background: #fff; border: 1.5px solid #F0C9A0; }
+.tu-fp-vidhi li { margin: 6px 0; font-size: .95rem; }
+.tu-fp-vidhi li::marker { font-weight: 800; color: #C94708; }
+@media (max-width: 640px) { .tu-fp-quick { grid-template-columns: 1fr; } }
