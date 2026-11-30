@@ -79,14 +79,24 @@
   function ayanamsa(date) { return AYAN_REF + precession(julianCenturies(date)) - precession(AYAN_REF_T); }
 
   /* Tropical longitudes, true equinox of date (apparent) */
-  function sunTrue(date) { return A.SunPosition(date).elon; }
-  function moonTrue(date) { return A.EclipticGeoMoon(date).lon; }
+  /* JPL correction tables (js/panchang/corr.js) lift the Sun and Moon to Swiss-Ephemeris precision */
+  function corr(arr, start, step, date) {
+    if (!arr) return 0;
+    var x = (date.getTime() - start) / step;
+    if (x < 0 || x >= arr.length - 1) return 0;
+    var i = Math.floor(x), f = x - i;
+    return (arr[i] * (1 - f) + arr[i + 1] * f) / 360000;
+  }
+  function C() { return root.PANCHANG_CORR || {}; }
+  function sunTrue(date) { var c = C(); return A.SunPosition(date).elon + corr(c.sun, c.sunStart, c.sunStep, date); }
+  function moonTrue(date) { var c = C(); return A.EclipticGeoMoon(date).lon + corr(c.moon, c.moonStart, c.moonStep, date); }
   function nutationLon(date) { return A.e_tilt(A.MakeTime(date)).dpsi / 3600; }
   /* Sidereal (nirayana) longitudes: true (apparent) longitude minus the mean Lahiri ayanamsa, as Drik Panchang
      does (checked against its Sankranti moments and nakshatra end times) */
   var MOON_BIAS = 0;   /* arc-seconds added to the Moon (calibration hook; see tests) */
-  function sunSid(date) { return norm(sunTrue(date) - ayanamsa(date)); }
-  function moonSid(date) { return norm(moonTrue(date) + MOON_BIAS / 3600 - ayanamsa(date)); }
+  var NUT_K = 0;   /* share of nutation in the ayanamsa (0 = mean Lahiri, as fitted to Drik) */
+  function sunSid(date) { return norm(sunTrue(date) - ayanamsa(date) - NUT_K * nutationLon(date)); }
+  function moonSid(date) { return norm(moonTrue(date) + MOON_BIAS / 3600 - ayanamsa(date) - NUT_K * nutationLon(date)); }
   function elong(date) { return norm(moonTrue(date) + MOON_BIAS / 3600 - sunTrue(date)); }
 
   /* The five "limbs", as continuous counters */
@@ -169,6 +179,13 @@
     try { var r = A.SearchRiseSet(body, obs, dir, from, days); return r ? r.date : null; } catch (e) { return null; }
   }
 
+  /* Sunrise/sunset as Drik Panchang gives them: the Sun's centre 0.8285° below the true horizon
+     (refraction + semidiameter), fitted on 82 Drik sunrise/sunset times for New Delhi, 81 to the minute */
+  var SUN_ALT = -0.8285;
+  function sunEvent(obs, dir, from, days) {
+    try { var r = A.SearchAltitude(A.Body.Sun, obs, dir, from, days, SUN_ALT); return r ? r.date : null; } catch (e) { return null; }
+  }
+
   /* Moonrise/moonset as Drik Panchang gives them: the Moon's centre on the true horizon, seen from the place
      (topocentric), without refraction — matched on 12 Drik times */
   function moonEvent(obs, dir, from, days) {
@@ -184,11 +201,11 @@
     var tz = place.tz, obs = new A.Observer(place.lat, place.lon, place.elev || 0);
     var midnight = localMidnight(y, m, d, tz);
     var nextMidnight = localMidnight(y, m, d + 1, tz);
-    var sunrise = riseSet(A.Body.Sun, obs, +1, midnight, 1);
+    var sunrise = sunEvent(obs, +1, midnight, 1);
     if (sunrise && sunrise >= nextMidnight) sunrise = null;
-    var sunset = riseSet(A.Body.Sun, obs, -1, sunrise || midnight, 1);
-    var nextSunrise = riseSet(A.Body.Sun, obs, +1, new Date((sunrise || midnight).getTime() + 60 * MIN), 2);
-    var prevSunset = riseSet(A.Body.Sun, obs, -1, new Date((sunrise || midnight).getTime() - 30 * 3600000), 1.2);
+    var sunset = sunEvent(obs, -1, sunrise || midnight, 1);
+    var nextSunrise = sunEvent(obs, +1, new Date((sunrise || midnight).getTime() + 60 * MIN), 2);
+    var prevSunset = sunEvent(obs, -1, new Date((sunrise || midnight).getTime() - 30 * 3600000), 1.2);
     var moonrise = moonEvent(obs, +1, midnight, 1);
     var moonset = moonEvent(obs, -1, midnight, 1);
     if (moonrise && moonrise >= nextMidnight) moonrise = null;
@@ -286,8 +303,9 @@
     day: day, fmt: fmt, localMidnight: localMidnight, localDate: localDate, tzOffset: tzOffset,
     solveFor: solveFor, segments: segments, sunSid: sunSid, moonSid: moonSid, elong: elong, ayanamsa: ayanamsa,
     names: { TITHI: TITHI, NAKSHATRA: NAKSHATRA, YOGA: YOGA, RASHI: RASHI, MASA: MASA, SAMVATSARA: SAMVATSARA },
-    tithiName: tithiName, moonEvent: moonEvent, riseSet: riseSet,
+    tithiName: tithiName, moonEvent: moonEvent, riseSet: riseSet, sunEvent: sunEvent,
     setMoonBias: function (v) { MOON_BIAS = v; },
-    setDeltaTFactor: function (v) { DT_FACTOR = v; }
+    setDeltaTFactor: function (v) { DT_FACTOR = v; },
+    setNutK: function (v) { NUT_K = v; }
   };
 })(typeof window !== 'undefined' ? window : globalThis);

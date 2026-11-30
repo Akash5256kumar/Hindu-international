@@ -39,9 +39,9 @@
     var k = key(o);
     if (this.cache[k]) return this.cache[k];
     var A = root.Astronomy, mid = P.localMidnight(o.y, o.m, o.d, this.place.tz);
-    var rise = P.riseSet(A.Body.Sun, this.obs, +1, mid, 1);
-    var set = rise && P.riseSet(A.Body.Sun, this.obs, -1, rise, 1);
-    var next = rise && P.riseSet(A.Body.Sun, this.obs, +1, new Date(rise.getTime() + HOUR), 2);
+    var rise = P.sunEvent(this.obs, +1, mid, 1);
+    var set = rise && P.sunEvent(this.obs, -1, rise, 1);
+    var next = rise && P.sunEvent(this.obs, +1, new Date(rise.getTime() + HOUR), 2);
     var r = { day: o, rise: rise, set: set, next: next, mid: mid };
     if (rise && set && next) {
       r.len = set - rise; r.night = next - set;
