@@ -758,3 +758,25 @@
 .tu-fest__ph { display: block; width: 100%; aspect-ratio: 2.1; }
 .tu-fp-relt { display: block; margin-bottom: 4px; color: #4A1B0C !important; }
 .tu-fp-reli { display: block; padding: 2px 0; }
+
+/* ---------- Guide picker (Puja Vidhi / Samagri / Katha / Significance / 30-second guide / Reminders) ---------- */
+.tu-local__feats { grid-template-columns: 1fr 1fr; }
+.tu-guide.is-on { border-color: var(--saffron); box-shadow: 0 0 0 2px rgba(232, 90, 12, .25); }
+.tu-gpick { position: relative; margin-top: 14px; padding: 16px; border-radius: 16px; background: #fff; border: 1.5px solid #F0C9A0; box-shadow: var(--shadow); text-align: left; }
+.tu-pick__x { position: absolute; top: 8px; right: 10px; width: 34px; height: 34px; border: 0; border-radius: 50%; background: #FFF0E0; color: #C94708; font-size: 1.4rem; line-height: 1; cursor: pointer; }
+.tu-pick__head b { display: block; font: 800 1.1rem var(--font-serif); color: #4A1B0C; }
+.tu-pick__head span { font-size: .84rem; color: #6B635B; }
+.tu-pick__q { width: 100%; height: 42px; margin: 10px 0; padding: 0 14px; border: 1.5px solid #E6D5BE; border-radius: 12px; background: #FFFCF8; font: 500 .92rem var(--font-sans); }
+.tu-pick__q:focus { outline: 2px solid var(--saffron); outline-offset: 1px; border-color: transparent; }
+.tu-pick__groups { max-height: 320px; overflow-y: auto; padding-right: 4px; }
+.tu-pick__groups h4 { position: sticky; top: 0; z-index: 1; margin: 8px 0 6px; padding: 4px 0; background: #fff; font: 700 .78rem var(--font-sans); letter-spacing: .06em; text-transform: uppercase; color: #8E2F0C; }
+.tu-pick__groups ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 6px; }
+.tu-pick__groups button { display: block; width: 100%; height: 100%; padding: 8px 10px; border: 1px solid #F0DCC4; border-radius: 10px; background: #FFFBF5; text-align: left; font: inherit; cursor: pointer; }
+.tu-pick__groups button:hover, .tu-pick__groups button:focus-visible { border-color: var(--saffron); background: #FFF1E2; }
+.tu-pick__groups button b { display: block; font-size: .86rem; color: #1E1E1E; }
+.tu-pick__groups button small { display: block; margin-top: 2px; font-size: .74rem; color: #6B635B; line-height: 1.3; }
+.tu-modal--pick .tu-pick__groups { max-height: 55vh; }
+.tu-modal--pick .tu-pick__groups h4 { background: #FFFBF5; }
+.tu-modal .tu-pick__title { margin-bottom: 2px; }
+.tu-modal--pick .tu-pick__head b { display: none; }
+.tu-modal h3.tu-fp-h.is-focus { box-shadow: 0 0 0 2px #E85A0C; }

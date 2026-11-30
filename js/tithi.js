@@ -565,10 +565,9 @@
   }
 
   document.addEventListener('click', function (e) {
-    var t = e.target.closest('[data-open-festival],[data-remind],[data-guide],[data-ics]');
+    var t = e.target.closest('[data-open-festival],[data-remind],[data-ics]');
     if (!t) return;
     if (t.hasAttribute('data-open-festival')) openModal(festivalHtml(festByKey(t.getAttribute('data-open-festival'))));
-    else if (t.hasAttribute('data-guide')) openModal(festivalHtml(festByKey('hl')));
     else {
       var f = festByKey(t.getAttribute('data-remind') || t.getAttribute('data-ics'));
       ics(f.name, f.start || f.date, f.name + ' – Hindu.International Tithi & Utsav');
@@ -713,6 +712,86 @@
     if (e.target.closest('[data-vp-loc]')) { closeModal(); openPop(); }
   });
   modal.addEventListener('close', function () { modal.classList.remove('tu-modal--vp', 'tu-modal--fest'); });
+
+  /* ---------- Guide picker: Puja Vidhi / Samagri / Katha / Significance / 30-second guide / Reminders ----------
+     Click a guide → choose any vrat or festival → its popup opens on that part.
+     The list opens in a small window (approved layout). */
+  var GD = 'B';
+  var GUIDE_TITLE = { vidhi: 'Puja Vidhi', samagri: 'Puja Samagri', katha: 'Vrat Katha', significance: 'Festival Significance', quick: 'All 30-Second Festival Guides', remind: 'Festival Reminders' };
+  var FP_HEAD = { quick: '30-Second Guide', vidhi: 'Puja Vidhi', samagri: 'Puja Samagri', katha: 'Katha', significance: 'Significance' };
+  function pickGroups() {
+    var G = [];
+    var ek = vratByKey('ekadashi');
+    if (ek && ek.dates.length) G.push({ title: 'Ekadashi', items: ek.dates.map(function (x, i) { return { label: x.name, sub: fmt(x.date), act: 'o:ekadashi:' + i }; }) });
+    var monthly = [];
+    VRATS.forEach(function (v) {
+      if (v.key === 'ekadashi') return;
+      var n = nextOf(v.dates); if (!n) return;
+      monthly.push({ label: v.name, sub: 'Next: ' + n.name + ', ' + fmt(n.date), act: 'o:' + v.key + ':' + v.dates.indexOf(n) });
+    });
+    G.push({ title: 'Monthly Vrat & Tithi', items: monthly });
+    G.push({ title: 'Festivals', items: FESTIVALS.filter(function (f) { return f.major; }).map(function (f) { return { label: f.name, sub: fmt(f.date), act: 'f:' + f.key }; }) });
+    return G;
+  }
+  function pickHtml(kind) {
+    return '<div class="tu-pick__head"><b>' + esc(GUIDE_TITLE[kind]) + '</b><span>Choose a vrat or festival</span></div>' +
+      '<input class="tu-pick__q" type="search" placeholder="Search, e.g. Ekadashi, Diwali, Durga Puja" aria-label="Search vrat or festival">' +
+      '<div class="tu-pick__groups">' + pickGroups().map(function (g) {
+        return '<section><h4>' + esc(g.title) + '</h4><ul>' + g.items.map(function (it) {
+          return '<li><button type="button" data-pick="' + it.act + '" data-kind="' + kind + '" data-text="' + esc((it.label + ' ' + it.sub + ' ' + g.title).toLowerCase()) + '"><b>' + esc(it.label) + '</b><small>' + esc(it.sub) + '</small></button></li>';
+        }).join('') + '</ul></section>';
+      }).join('') + '</div>';
+  }
+  var pickPanel = $('tu-gpick');
+  function openPicker(kind) {
+    if (GD === 'B') {
+      modal.classList.remove('tu-modal--vp', 'tu-modal--fest');
+      modal.classList.add('tu-modal--pick');
+      openModal('<h2 id="tu-modal-title" class="tu-pick__title">' + esc(GUIDE_TITLE[kind]) + '</h2>' + pickHtml(kind));
+      var q = modalBody.querySelector('.tu-pick__q'); if (q) q.focus();
+      return;
+    }
+    if (!pickPanel.hidden && pickPanel.getAttribute('data-kind') === kind) { pickPanel.hidden = true; return; }
+    pickPanel.innerHTML = '<button type="button" class="tu-pick__x" aria-label="Close">&times;</button>' + pickHtml(kind);
+    pickPanel.setAttribute('data-kind', kind);
+    pickPanel.hidden = false;
+    document.querySelectorAll('[data-guide]').forEach(function (b) { b.classList.toggle('is-on', b.getAttribute('data-guide') === kind); });
+    pickPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+  /* open the chosen vrat/festival on the chosen part */
+  function openPicked(act, kind) {
+    var p = act.split(':');
+    modal.classList.remove('tu-modal--pick');
+    if (kind === 'remind') {
+      if (p[0] === 'o') { var it = occ(p[1], +p[2]); ics(it.name, it.date, it.name + ' – ' + placeLabel(PLACE)); }
+      else { var fr = festByKey(p[1]); ics(fr.name, fr.start || fr.date, fr.name + ' – Hindu.International'); }
+      return;
+    }
+    if (p[0] === 'o') {
+      modal.classList.remove('tu-modal--fest'); modal.classList.add('tu-modal--vp');
+      openModal(occHtml(p[1], +p[2]));
+      var tab = modalBody.querySelector('[data-vp-tab="' + kind + '"]'); if (tab) tab.click();
+      var tabs = modalBody.querySelector('.tu-vp__tabs'); if (tabs && kind !== 'quick') setTimeout(function () { tabs.scrollIntoView({ block: 'start' }); }, 30);
+    } else {
+      openModal(festivalHtml(festByKey(p[1])));
+      var h = [].filter.call(modalBody.querySelectorAll('h3.tu-fp-h'), function (x) { return x.textContent.indexOf(FP_HEAD[kind]) === 0; })[0];
+      if (h) { h.classList.add('is-focus'); setTimeout(function () { h.scrollIntoView({ block: 'start' }); }, 30); }
+    }
+  }
+  document.addEventListener('click', function (e) {
+    var g = e.target.closest('[data-guide]');
+    if (g) { e.stopPropagation(); openPicker(g.getAttribute('data-guide')); return; }
+    var pk = e.target.closest('[data-pick]');
+    if (pk) { if (GD === 'A') pickPanel.hidden = true; openPicked(pk.getAttribute('data-pick'), pk.getAttribute('data-kind')); return; }
+    if (e.target.closest('.tu-pick__x')) { pickPanel.hidden = true; document.querySelectorAll('[data-guide]').forEach(function (b) { b.classList.remove('is-on'); }); }
+  }, true);
+  document.addEventListener('input', function (e) {
+    if (!e.target.classList.contains('tu-pick__q')) return;
+    var q = e.target.value.trim().toLowerCase(), box = e.target.parentNode;
+    box.querySelectorAll('[data-pick]').forEach(function (b) { b.parentNode.hidden = q && b.getAttribute('data-text').indexOf(q) < 0; });
+    box.querySelectorAll('.tu-pick__groups section').forEach(function (s) { s.hidden = !s.querySelector('li:not([hidden])'); });
+  });
+  modal.addEventListener('close', function () { modal.classList.remove('tu-modal--pick'); });
 
   /* ---------- Monthly calendar ---------- */
   var first = parse(START), last = parse(END);
