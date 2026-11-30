@@ -1,52 +1,31 @@
 /* =====================================================================
    TITHI & UTSAV page (tithi-utsav.html)
-   All dates, timings and texts live in TU_DATA below, so they can later
-   come from the admin panel (or a verified Panchang file) without
-   touching the layout code.
-   NOTE: the dates here are a working preview (worked out from new/full
-   moon days) and must be checked against the Panchang before launch.
+   Vrat dates and timings are calculated for the visitor's place by
+   js/panchang/vrats.js (Drik Panchang rules); popup texts come from
+   js/vrat-content.js.
    ===================================================================== */
 (function () {
   'use strict';
 
   /* ---------- Data ---------- */
-  var NEW_MOON = ['2026-11-09', '2026-12-09', '2027-01-07', '2027-02-06', '2027-03-08', '2027-04-06', '2027-05-06', '2027-06-04',
-    '2027-07-04', '2027-08-02', '2027-08-31', '2027-09-30', '2027-10-29', '2027-11-28', '2027-12-27'];
-  var FULL_MOON = ['2026-11-24', '2026-12-24', '2027-01-22', '2027-02-20', '2027-03-22', '2027-04-20', '2027-05-20', '2027-06-19',
-    '2027-07-18', '2027-08-17', '2027-09-15', '2027-10-15', '2027-11-14', '2027-12-13'];
-  var SANKRANTI = [['2026-12-16', 'Dhanu Sankranti'], ['2027-01-14', 'Makar Sankranti'], ['2027-02-13', 'Kumbha Sankranti'],
-    ['2027-03-15', 'Meena Sankranti'], ['2027-04-14', 'Mesha Sankranti'], ['2027-05-15', 'Vrishabha Sankranti'],
-    ['2027-06-15', 'Mithuna Sankranti'], ['2027-07-16', 'Karka Sankranti'], ['2027-08-17', 'Simha Sankranti'],
-    ['2027-09-17', 'Kanya Sankranti'], ['2027-10-17', 'Tula Sankranti'], ['2027-11-16', 'Vrishchika Sankranti'],
-    ['2027-12-16', 'Dhanu Sankranti']];
-
-  function shift(list, days, label) {
-    return list.map(function (d) { return { date: addDays(d, days), label: label }; });
-  }
-
+  /* The seven vrat groups; their dates are filled in for the visitor's place (computeVrats) */
   var VRATS = [
     { key: 'ekadashi', name: 'Ekadashi', icon: 'ic-ekadashi.jpg', kind: 'vrat',
-      about: 'Ekadashi is the eleventh tithi of each lunar fortnight, dedicated to Lord Vishnu. Devotees fast from sunrise and break the fast (parana) the next morning.',
-      dates: shift(NEW_MOON, 11, 'Shukla Paksha').concat(shift(FULL_MOON, 10, 'Krishna Paksha')) },
+      about: 'Ekadashi is the eleventh tithi of each lunar fortnight, dedicated to Lord Vishnu. Devotees fast from sunrise and break the fast (Parana) the next morning.' },
     { key: 'purnima', name: 'Purnima', icon: 'ic-purnima.jpg', kind: 'tithi',
-      about: 'Purnima is the full moon day. It is considered auspicious for Satyanarayan Puja, charity and a holy bath.',
-      dates: shift(FULL_MOON, 0, 'Full Moon') },
+      about: 'Purnima is the full moon day, auspicious for Satyanarayan Puja, a holy bath and charity. The fast may fall a day before Purnima.' },
     { key: 'amavasya', name: 'Amavasya', icon: 'ic-amavasya.jpg', kind: 'tithi',
-      about: 'Amavasya is the new moon day, observed for tarpan and prayers to the ancestors (Pitru).',
-      dates: shift(NEW_MOON, 0, 'New Moon') },
+      about: 'Amavasya is the new moon day, observed with tarpan and prayers for the ancestors (Pitrs).' },
     { key: 'pradosh', name: 'Pradosh Vrat', icon: 'ic-pradosh.jpg', kind: 'vrat',
-      about: 'Pradosh Vrat falls on Trayodashi of each fortnight. Lord Shiva is worshipped in the evening twilight (Pradosh Kaal).',
-      dates: shift(NEW_MOON, 12, 'Shukla Trayodashi').concat(shift(FULL_MOON, 12, 'Krishna Trayodashi')) },
+      about: 'Pradosh Vrat falls on both Trayodashis of the month. Lord Shiva is worshipped in the evening twilight (Pradosh Kaal).' },
     { key: 'sankashti', name: 'Sankashti Chaturthi', icon: 'ic-sankashti.jpg', kind: 'vrat',
-      about: 'Sankashti Chaturthi is the Krishna Paksha Chaturthi dedicated to Lord Ganesha. The fast is broken after moonrise.',
-      dates: shift(FULL_MOON, 3, 'Krishna Chaturthi') },
+      about: 'Sankashti Chaturthi is the Krishna Paksha Chaturthi of Lord Ganesha. The fast is broken after moonrise.' },
     { key: 'shivratri', name: 'Masik Shivratri', icon: 'ic-shivratri.jpg', kind: 'vrat',
-      about: 'Masik Shivratri is the monthly night of Lord Shiva, observed on Krishna Paksha Chaturdashi.',
-      dates: shift(NEW_MOON, -1, 'Krishna Chaturdashi') },
+      about: 'Masik Shivratri is the monthly night of Lord Shiva on Krishna Paksha Chaturdashi, worshipped in the Nishita Kaal (midnight).' },
     { key: 'sankranti', name: 'Sankranti', icon: 'ic-sankranti.jpg', kind: 'tithi',
-      about: 'Sankranti is the day the Sun moves into a new zodiac sign. Snan, daan and Surya puja are observed.',
-      dates: SANKRANTI.map(function (s) { return { date: s[0], label: s[1] }; }) }
+      about: 'Sankranti is the day the Sun moves into a new zodiac sign. Snan, daan and Surya puja are done in the Punya Kaal.' }
   ];
+  VRATS.forEach(function (v) { v.dates = []; });
 
   var FESTIVALS = [
     { key: 'vivah-panchami', name: 'Vivah Panchami', date: '2026-12-14' },
@@ -96,7 +75,7 @@
     significance: 'Makar Sankranti marks the start of Uttarayan, the Sun\'s northward journey, when days begin to grow longer. It is a time of harvest thanksgiving, charity and new beginnings, celebrated as Pongal, Lohri, Bihu and Uttarayan across India.'
   };
 
-  var NOTE = 'Vrat and festival dates in these lists are a preview; they will soon be calculated for your location the same way as Today\'s Panchang.';
+  var NOTE = 'The full guide for this festival, with its muhurat worked out for your location, is being prepared.';
 
   /* ---------- Helpers ---------- */
   var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
@@ -112,16 +91,14 @@
   function fmtLong(isoDate) { var d = parse(isoDate); return WD[d.getDay()] + ', ' + d.getDate() + ' ' + MON[d.getMonth()] + ' ' + d.getFullYear(); }
   function icon(id, cls) { return '<svg' + (cls ? ' class="' + cls + '"' : '') + ' aria-hidden="true"><use href="#' + id + '"/></svg>'; }
 
-  var START = '2026-12-01', END = '2027-12-31';
+  /* Range shown: this month and the next twelve (moves forward on its own every month) */
   var TODAY = iso(new Date());
-
-  VRATS.forEach(function (v) {
-    v.dates = v.dates.filter(function (x) { return x.date >= '2026-11-29' && x.date <= END; })
-      .sort(function (a, b) { return a.date < b.date ? -1 : 1; });
-  });
+  var START = TODAY.slice(0, 8) + '01';
+  var END = (function () { var d = parse(START); return iso(new Date(d.getFullYear() + 1, d.getMonth() + 1, 0)); })();
+  var YEARS = START.slice(0, 4) + ' – ' + END.slice(0, 4);
   function nextOf(list) {
     for (var i = 0; i < list.length; i++) if (list[i].date >= TODAY) return list[i];
-    return list[list.length - 1];
+    return list[list.length - 1] || null;
   }
 
   /* All events by day, for the calendar */
@@ -129,7 +106,7 @@
   function addEvent(date, name, kind) { (BY_DAY[date] = BY_DAY[date] || []).push({ name: name, kind: kind }); }
   function buildByDay() {
     BY_DAY = {};
-    VRATS.forEach(function (v) { v.dates.forEach(function (x) { addEvent(x.date, v.name + (x.label && v.key !== 'sankranti' ? ' (' + x.label + ')' : v.key === 'sankranti' ? ' – ' + x.label : ''), v.kind); }); });
+    VRATS.forEach(function (v) { v.dates.forEach(function (x) { addEvent(x.date, x.name, v.kind); }); });
     FESTIVALS.forEach(function (f) { addEvent(f.date, f.name, 'fest'); });
   }
 
@@ -403,6 +380,7 @@
     renderPanchang();
     computeHighlight();
     renderHighlight();
+    computeVrats();
     buildByDay();
     renderVrats();
     renderCarousel();
@@ -458,44 +436,136 @@
     }
   });
 
-  /* ---------- Popular Vrat & Tithi + Vrat lists ---------- */
-  function vratHtml(v) {
-    var n = nextOf(v.dates);
-    var items = v.dates.filter(function (x) { return x.date >= START || x.date >= TODAY; });
-    return '<h2 id="tu-modal-title">' + esc(v.name) + ' 2026 – 2027 Dates</h2>' +
-      '<p class="tu-m-sub">' + esc(v.about) + '</p>' +
-      '<p><b>Next ' + esc(v.name) + ':</b> ' + esc(fmtLong(n.date)) + (n.label ? ' (' + esc(n.label) + ')' : '') + '</p>' +
-      '<ul class="tu-m-dates">' + items.map(function (x) {
-        return '<li' + (x === n ? ' class="is-next"' : '') + '>' + esc(fmtLong(x.date)) + '<small>' + esc(x.label || '') + '</small></li>';
-      }).join('') + '</ul>' +
-      '<div class="tu-m-btns"><button type="button" class="tu-btn tu-btn--line" data-vics="' + v.key + '">' + icon('t-bell') + 'Remind Me (next ' + esc(v.name) + ')</button></div>' +
-      '<p class="tu-m-note">' + esc(NOTE) + '</p>';
+  /* ---------- Vrat dates for the visitor's place (Drik rules: js/panchang/vrats.js) ---------- */
+  function computeVrats() {
+    var L = null;
+    try { L = window.PanchangVrats.list(PLACE, START, END); } catch (e) { L = null; }
+    VRATS.forEach(function (v) { v.dates = L && L[v.key] ? L[v.key] : []; });
   }
   function vratByKey(k) { for (var i = 0; i < VRATS.length; i++) if (VRATS[i].key === k) return VRATS[i]; return null; }
+  function occ(key, i) { var v = vratByKey(key); return v && v.dates[i]; }
+  function isoParts(isoDate) { var p = isoDate.split('-'); return { y: +p[0], m: +p[1], d: +p[2] }; }
+
+  /* List of all dates of one vrat; every date opens its own popup */
+  function vratHtml(v) {
+    var n = nextOf(v.dates), ni = v.dates.indexOf(n);
+    return '<h2 id="tu-modal-title">' + esc(v.name) + ' ' + YEARS + ' Dates</h2>' +
+      '<p class="tu-m-sub">' + esc(v.about) + ' Dates for ' + esc(placeLabel(PLACE)) + '.</p>' +
+      (n ? '<div class="tu-m-next"><div><small>Next ' + esc(v.name) + '</small><b>' + esc(n.name) + '</b><span>' + esc(fmtLong(n.date)) + '</span></div>' +
+        '<button type="button" class="tu-btn tu-btn--fill tu-btn--sm" data-occ="' + v.key + ':' + ni + '">View Details' + icon('t-arrow') + '</button></div>' : '') +
+      '<ul class="tu-m-dates">' + v.dates.map(function (x, i) {
+        return '<li' + (x === n ? ' class="is-next"' : '') + (x.date < TODAY ? ' data-past' : '') + '><button type="button" data-occ="' + v.key + ':' + i + '">' +
+          esc(fmtLong(x.date)) + '<small>' + esc(x.name) + '</small><i>View details ' + icon('t-arrow') + '</i></button></li>';
+      }).join('') + '</ul>';
+  }
+
+  /* ---------- One vrat date: the Classic popup ---------- */
+  var TITHI_OF = { ekadashi: 'Ekadashi', pradosh: 'Trayodashi', sankashti: 'Chaturthi', shivratri: 'Chaturdashi', purnima: 'Purnima', amavasya: 'Amavasya' };
+  function occFacts(item) {
+    var day = isoParts(item.date), sun = window.PanchangVrats.sunOn(PLACE, item.date), F = [];
+    var tn = TITHI_OF[item.type];
+    function f(label, val, hl) { F.push([label, val, hl]); }
+    function at(t) { return T(t, day); }
+    if (item.type === 'ekadashi') {
+      f('Ekadashi Tithi Begins', at(item.tithi.start)); f('Ekadashi Tithi Ends', at(item.tithi.end));
+      if (item.parana) f('Parana (break the fast)', fmtLong(item.parana.day.y + '-' + ('0' + item.parana.day.m).slice(-2) + '-' + ('0' + item.parana.day.d).slice(-2)) + ', ' + T(item.parana.start, item.parana.day) + ' – ' + T(item.parana.end, item.parana.day), 1);
+      if (item.parana && item.parana.hariVasara) f('Hari Vasara Ends', T(item.parana.hariVasara, item.parana.day));
+      if (item.parana && item.parana.dwadashiEnd) f('Dwadashi Ends (Parana day)', T(item.parana.dwadashiEnd, item.parana.day));
+      if (item.gauna) f('Gauna Ekadashi', fmtLong(item.gauna.date) + (item.gauna.parana ? '; Parana ' + T(item.gauna.parana.start, item.gauna.parana.day) + ' – ' + T(item.gauna.parana.end, item.gauna.parana.day) : ''));
+      if (item.vaishnava) f('Vaishnava Ekadashi', fmtLong(item.vaishnava.date) + (item.vaishnava.parana ? '; Parana ' + T(item.vaishnava.parana.start, item.vaishnava.parana.day) + ' – ' + T(item.vaishnava.parana.end, item.vaishnava.parana.day) : ''));
+    } else if (item.type === 'pradosh') {
+      f('Pradosh Puja Muhurat', range(item.muhurat, day), 1);
+      f('Trayodashi Begins', at(item.tithi.start)); f('Trayodashi Ends', at(item.tithi.end));
+    } else if (item.type === 'sankashti') {
+      f('Moonrise (break the fast)', item.moonrise ? at(item.moonrise) : 'No moonrise', 1);
+      f('Chaturthi Begins', at(item.tithi.start)); f('Chaturthi Ends', at(item.tithi.end));
+    } else if (item.type === 'shivratri') {
+      f('Nishita Kaal Puja', range(item.nishita, day), 1);
+      f('Chaturdashi Begins', at(item.tithi.start)); f('Chaturdashi Ends', at(item.tithi.end));
+    } else if (item.type === 'purnima') {
+      f('Purnima Tithi Begins', at(item.tithi.start)); f('Purnima Tithi Ends', at(item.tithi.end));
+      f('Moonrise (Purnima Vrat)', item.moonrise ? at(item.moonrise) : '—', 1);
+      if (item.purnimaDate !== item.date) f('Purnima Day (snan-daan)', fmtLong(item.purnimaDate));
+    } else if (item.type === 'amavasya') {
+      f('Amavasya Tithi Begins', at(item.tithi.start), 1); f('Amavasya Tithi Ends', at(item.tithi.end));
+      if (item.darsha) f('Darsha Amavasya', fmtLong(item.darsha));
+    } else if (item.type === 'sankranti') {
+      f('Sankranti Moment', at(item.moment), 1);
+      f('Punya Kaal', item.punya ? range(item.punya, day) : '—'); f('Maha Punya Kaal', item.maha ? range(item.maha, day) : '—');
+    }
+    f('Sunrise', sun.rise ? at(sun.rise) : '—'); f('Sunset', sun.set ? at(sun.set) : '—');
+    return { facts: F, tithi: tn };
+  }
+
+  var OCC = null;
+  var VP_TABS = [['quick', '30-Second Guide'], ['vidhi', 'Puja Vidhi'], ['samagri', 'Samagri'], ['katha', 'Vrat Katha'], ['significance', 'Significance']];
+  function vpSection(c, k) {
+    function ul(a) { return '<ul class="tu-vp__dots">' + a.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>'; }
+    if (k === 'quick') return '<h4>Do</h4>' + ul(c.quick.yes) + '<h4>Avoid</h4>' + ul(c.quick.no);
+    if (k === 'vidhi') return '<ol>' + c.vidhi.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol>';
+    if (k === 'samagri') return c.samagri.map(function (x) { return '<label class="tu-check"><input type="checkbox"> ' + esc(x) + '</label>'; }).join('');
+    return '<p>' + esc(c[k]) + '</p>';
+  }
+  function occHtml(key, i) {
+    var item = occ(key, i), c = window.TU_VRAT_CONTENT.forItem(item), x = occFacts(item);
+    OCC = { item: item, content: c, key: key, i: i };
+    var sub = item.type === 'sankranti' ? 'Sun enters ' + item.rashi + ' · ' + c.deity
+      : item.month + ', ' + item.paksha + ' Paksha ' + x.tithi + ' · ' + c.deity;
+    var extra = item.type === 'amavasya' && item.weekdayName ? ' · ' + item.weekdayName : item.type === 'sankashti' && item.angarki ? ' · Angarki Chaturthi' : '';
+    return '<div class="tu-vp tu-vp--' + key + '">' +
+      '<div class="tu-vp__hero"><img src="assets/images/tithi/vr-' + key + '.png?v=2" width="190" height="144" alt="">' +
+        '<div><span class="tu-vp__kind">' + esc(c.kind) + '</span><h2 class="tu-vp__name" id="tu-modal-title">' + esc(item.name) + '</h2>' +
+        '<p class="tu-vp__date">' + esc(fmtLong(item.date)) + '</p><p class="tu-vp__sub">' + esc(sub + extra) + '</p></div></div>' +
+      '<div class="tu-vp__loc"><span>Timings for <b>' + esc(placeLabel(PLACE)) + '</b> (' + esc(PLACE.tz.replace(/_/g, ' ')) + ')</span>' +
+        '<button type="button" data-vp-loc>Change location</button></div>' +
+      '<dl class="tu-vp__facts">' + x.facts.map(function (r) { return '<div' + (r[2] ? ' class="hl"' : '') + '><dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd></div>'; }).join('') + '</dl>' +
+      '<div class="tu-vp__tabs" role="tablist">' + VP_TABS.map(function (t, n) {
+        return '<button type="button" role="tab" data-vp-tab="' + t[0] + '" aria-selected="' + (n ? 'false' : 'true') + '">' + t[1] + '</button>';
+      }).join('') + '</div>' +
+      '<div class="tu-vp__panel" role="tabpanel">' + vpSection(c, 'quick') + '</div>' +
+      '<div class="tu-vp__foot"><button type="button" class="tu-btn tu-btn--line" data-oics>' + icon('t-bell') + 'Remind Me</button>' +
+        '<a class="tu-btn tu-btn--fill" href="services">Book This Puja in Your Name' + icon('t-arrow') + '</a></div>' +
+      '<p class="tu-vp__note">Calculated for your location by the Drik Panchang method (Lahiri Ayanamsa, sunrise to sunrise). Smarta dates; Vaishnava dates are shown where they differ.</p>' +
+    '</div>';
+  }
 
   function renderVrats() {
-  var ICONS = window.TU_ICONS || {};
-  $('tu-vrats').innerHTML = VRATS.map(function (v) {
-    return '<li><button type="button" class="tu-vc tu-vc--' + v.key + '" data-vrat="' + v.key + '">' +
-      '<span class="tu-vc__icon"><img src="assets/images/tithi/vr-' + v.key + '.png?v=2" width="190" height="144" alt=""></span>' +
-      '<b class="tu-vc__name">' + esc(v.name) + '</b><span class="tu-vc__next">Next: ' + esc(fmt(nextOf(v.dates).date)) + '</span>' +
-      '<i class="tu-vc__go">' + icon('t-arrow') + '</i></button></li>';
-  }).join('');
-
-  $('tu-vlist').innerHTML = VRATS.map(function (v) {
-    return '<li><button type="button" data-vrat="' + v.key + '">' +
-      '<img src="assets/images/tithi/' + v.icon + '" width="112" height="96" alt="">' +
-      '<b>' + esc(v.name) + ' 2026 – 2027</b><small>Next: ' + esc(fmt(nextOf(v.dates).date)) + '</small>' +
-      icon('t-arrow') + '</button></li>';
-  }).join('');
+    $('tu-vrats').innerHTML = VRATS.map(function (v) {
+      var n = nextOf(v.dates);
+      return '<li><button type="button" class="tu-vc tu-vc--' + v.key + '" data-vrat="' + v.key + '">' +
+        '<span class="tu-vc__icon"><img src="assets/images/tithi/vr-' + v.key + '.png?v=2" width="190" height="144" alt=""></span>' +
+        '<b class="tu-vc__name">' + esc(v.name) + '</b><span class="tu-vc__next">Next: ' + (n ? esc(fmt(n.date)) : '—') + '</span>' +
+        '<i class="tu-vc__go">' + icon('t-arrow') + '</i></button></li>';
+    }).join('');
+    $('tu-vlist').innerHTML = VRATS.map(function (v) {
+      var n = nextOf(v.dates);
+      return '<li><button type="button" data-vrat="' + v.key + '">' +
+        '<img src="assets/images/tithi/' + v.icon + '" width="112" height="96" alt="">' +
+        '<b>' + esc(v.name) + ' ' + YEARS + '</b><small>Next: ' + (n ? esc(fmt(n.date)) : '—') + '</small>' +
+        icon('t-arrow') + '</button></li>';
+    }).join('');
   }
 
   document.addEventListener('click', function (e) {
     var b = e.target.closest('[data-vrat]');
-    if (b) { openModal(vratHtml(vratByKey(b.getAttribute('data-vrat')))); return; }
-    var r = e.target.closest('[data-vics]');
-    if (r) { var v = vratByKey(r.getAttribute('data-vics')); var n = nextOf(v.dates); ics(v.name, n.date, v.name + (n.label ? ' (' + n.label + ')' : '')); }
+    if (b) { modal.classList.remove('tu-modal--vp'); openModal(vratHtml(vratByKey(b.getAttribute('data-vrat')))); return; }
+    var o = e.target.closest('[data-occ]');
+    if (o) {
+      var kk = o.getAttribute('data-occ').split(':');
+      modal.classList.add('tu-modal--vp');
+      openModal(occHtml(kk[0], +kk[1]));
+      return;
+    }
+    var t = e.target.closest('[data-vp-tab]');
+    if (t && OCC) {
+      t.parentNode.querySelectorAll('[data-vp-tab]').forEach(function (x) { x.setAttribute('aria-selected', x === t ? 'true' : 'false'); });
+      t.parentNode.nextElementSibling.innerHTML = vpSection(OCC.content, t.getAttribute('data-vp-tab'));
+      return;
+    }
+    if (e.target.closest('[data-oics]') && OCC) { ics(OCC.item.name, OCC.item.date, OCC.item.name + ' – ' + placeLabel(PLACE)); return; }
+    if (e.target.closest('[data-vp-loc]')) { closeModal(); openPop(); }
   });
+  modal.addEventListener('close', function () { modal.classList.remove('tu-modal--vp'); });
 
   /* ---------- Monthly calendar ---------- */
   var first = parse(START), last = parse(END);

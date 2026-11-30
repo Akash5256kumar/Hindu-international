@@ -123,7 +123,7 @@
     var L = LIMBS[limb], out = [], t = start, idx = Math.floor(L.f(start)) % L.n, segStart = null, guard = 0;
     segStart = solveFor(limb, idx, new Date(start.getTime() - 3 * DAY));
     if (segStart > start) segStart = solveFor(limb, idx, new Date(start.getTime() - 40 * DAY));
-    while (t < end && guard++ < 20) {
+    while (t < end && guard++ < 2000) {
       var next = (idx + 1) % L.n;
       var segEnd = solveFor(limb, next, t);
       out.push({ index: idx, name: namer(idx), start: segStart, end: segEnd });
