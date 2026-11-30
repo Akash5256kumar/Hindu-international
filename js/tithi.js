@@ -94,7 +94,8 @@
   /* Range shown: this month and the next twelve (moves forward on its own every month) */
   var TODAY = iso(new Date());
   var START = TODAY.slice(0, 8) + '01';
-  var END = (function () { var d = parse(START); return iso(new Date(d.getFullYear() + 1, d.getMonth() + 1, 0)); })();
+  /* to the end of the month thirteen months on (Nov 2026 → Dec 2027); moves forward on its own */
+  var END = (function () { var d = parse(START); return iso(new Date(d.getFullYear() + 1, d.getMonth() + 2, 0)); })();
   var YEARS = START.slice(0, 4) + ' – ' + END.slice(0, 4);
   function nextOf(list) {
     for (var i = 0; i < list.length; i++) if (list[i].date >= TODAY) return list[i];
@@ -439,8 +440,14 @@
   /* ---------- Vrat dates for the visitor's place (Drik rules: js/panchang/vrats.js) ---------- */
   function computeVrats() {
     var L = null;
-    try { L = window.PanchangVrats.list(PLACE, START, END); } catch (e) { L = null; }
-    VRATS.forEach(function (v) { v.dates = L && L[v.key] ? L[v.key] : []; });
+    try { L = window.PanchangVrats.list(PLACE, addDays(TODAY, -2), END); } catch (e) { L = null; }
+    /* Only vrats still to come. An Ekadashi stays until its Parana time is over, so people can see when to break the fast. */
+    var now = new Date();
+    VRATS.forEach(function (v) {
+      v.dates = (L && L[v.key] ? L[v.key] : []).filter(function (x) {
+        return x.date >= TODAY || (x.type === 'ekadashi' && x.parana && x.parana.end > now);
+      });
+    });
   }
   function vratByKey(k) { for (var i = 0; i < VRATS.length; i++) if (VRATS[i].key === k) return VRATS[i]; return null; }
   function occ(key, i) { var v = vratByKey(key); return v && v.dates[i]; }
@@ -449,12 +456,13 @@
   /* List of all dates of one vrat; every date opens its own popup */
   function vratHtml(v) {
     var n = nextOf(v.dates), ni = v.dates.indexOf(n);
-    return '<h2 id="tu-modal-title">' + esc(v.name) + ' ' + YEARS + ' Dates</h2>' +
+    var span = v.dates.length ? v.dates[0].date.slice(0, 4) + (v.dates[v.dates.length - 1].date.slice(0, 4) !== v.dates[0].date.slice(0, 4) ? ' – ' + v.dates[v.dates.length - 1].date.slice(0, 4) : '') : YEARS;
+    return '<h2 id="tu-modal-title">' + esc(v.name) + ' ' + span + ' Dates</h2>' +
       '<p class="tu-m-sub">' + esc(v.about) + ' Dates for ' + esc(placeLabel(PLACE)) + '.</p>' +
       (n ? '<div class="tu-m-next"><div><small>Next ' + esc(v.name) + '</small><b>' + esc(n.name) + '</b><span>' + esc(fmtLong(n.date)) + '</span></div>' +
         '<button type="button" class="tu-btn tu-btn--fill tu-btn--sm" data-occ="' + v.key + ':' + ni + '">View Details' + icon('t-arrow') + '</button></div>' : '') +
       '<ul class="tu-m-dates">' + v.dates.map(function (x, i) {
-        return '<li' + (x === n ? ' class="is-next"' : '') + (x.date < TODAY ? ' data-past' : '') + '><button type="button" data-occ="' + v.key + ':' + i + '">' +
+        return '<li' + (x === n ? ' class="is-next"' : '') + '><button type="button" data-occ="' + v.key + ':' + i + '">' +
           esc(fmtLong(x.date)) + '<small>' + esc(x.name) + '</small><i>View details ' + icon('t-arrow') + '</i></button></li>';
       }).join('') + '</ul>';
   }
