@@ -974,3 +974,6 @@
   .tu-three > .tu-panel:nth-child(3) { order: 2; }
   .tu-three > .tu-panel:nth-child(1) { order: 3; }
 }
+
+/* Major Festivals title: no thin gold lines beside it */
+.tu-fs__orn { display: none; }
