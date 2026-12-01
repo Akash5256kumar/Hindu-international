@@ -982,3 +982,19 @@
 .tu-vr.has-image { background-image: var(--vr-bg); }
 @media (max-width: 680px) { .tu-vr.has-image { background-image: var(--vr-bg-m, var(--vr-bg)); background-position: center top !important; background-size: 100% 100% !important; } }
 @media (max-width: 680px) { .tu-vr.has-image { padding-top: 118px; } }
+
+/* Major Festivals: bigger cards (Demo B) — 4 on laptop, larger photo */
+@media (min-width: 1001px) { .tu-fs .tu-car { --n: 4 !important; } }
+@media (min-width: 781px) and (max-width: 1000px) { .tu-fs .tu-car { --n: 3 !important; } }
+.tu-fs .tu-fc { aspect-ratio: 4 / 4.4; grid-template-rows: 68% 1fr; border-radius: 14px; }
+.tu-fs .tu-fc__name { font-size: 8.4cqw; }
+.tu-fs .tu-fc__date { font-size: 5.2cqw; }
+@media (max-width: 780px) { .tu-fs .tu-fc__name { font-size: 9.6cqw; } .tu-fs .tu-fc__date { font-size: 6.4cqw; } }
+
+/* Puja CTA: one full background picture from the admin (laptop + phone); the whole band is clickable */
+.tu-cta.has-bg { background: #2A1E30 var(--cta-bg) center / cover no-repeat; }
+@media (max-width: 680px) { .tu-cta.has-bg { background-image: var(--cta-bg-m, var(--cta-bg)); } }
+.tu-cta.has-bg .tu-cta__temple, .tu-cta.has-bg .tu-cta__diya { display: none; }
+.tu-cta.has-bg .tu-cta__inner { padding-left: clamp(24px, 8vw, 160px); padding-right: clamp(24px, 8vw, 160px); }
+.tu-cta .tu-btn { position: static; }
+.tu-cta .tu-btn::after { content: ""; position: absolute; inset: 0; z-index: 1; }

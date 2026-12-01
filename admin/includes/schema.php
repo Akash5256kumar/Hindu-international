@@ -858,6 +858,10 @@ return [
                 ['key' => 'chhath', 'label' => 'Chhath Puja', 'type' => 'image'],
                 ['key' => 'devdeepawali', 'label' => 'Dev Deepawali', 'type' => 'image'],
             ]],
+            ['path' => 'tithi.ctaSection', 'title' => 'Book a Puja band (above the footer) — background', 'help' => 'One full picture behind the whole band; the band is clickable and opens Services. Keep the middle calm and darker; the heading and button sit there. Leave empty to keep the current temple and diya.', 'fields' => [
+                ['key' => 'bgImage', 'label' => 'Laptop background', 'type' => 'image'],
+                ['key' => 'bgImageMobile', 'label' => 'Phone background', 'type' => 'image'],
+            ]],
             ['path' => 'tithi.vratSection', 'title' => 'Popular Vrat & Tithi — background', 'help' => 'The cards are see-through glass, so this image shows through them. Leave the image empty to use the built-in purple and saffron glow.', 'fields' => [
                 ['key' => 'bgImage', 'label' => 'Laptop background', 'type' => 'image', 'help' => 'Wide image, at least 1920 × 820 px (about 2.3 : 1). Deep purple / saffron tones work best; keep the centre fairly calm behind the cards.'],
                 ['key' => 'bgImageMobile', 'label' => 'Phone background', 'type' => 'image', 'help' => 'Tall image, 1080 × 3700 px. Decoration at the top and bottom, plain colour in the middle (the cards sit there). Empty = the laptop background is used.'],

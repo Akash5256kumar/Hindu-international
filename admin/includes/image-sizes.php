@@ -63,6 +63,8 @@ return [
     'tithi.festSection.bgImage'     => ['3000 × 1100 px', '≈ 2.7 : 1', 'Laptop. Behind the festival cards.'],
     'tithi.festSection.bgImageMobile' => ['1080 × 1100 px', '≈ 1 : 1', 'Phone. Keep the important parts in the middle.'],
     'tithi.festImages.*'            => ['800 × 600 px', '4 : 3', 'Festival card picture.'],
+    'tithi.ctaSection.bgImage'      => ['3000 × 400 px', '7.5 : 1', 'Laptop. Wide strip; keep decorations at the left and right, the middle calm.'],
+    'tithi.ctaSection.bgImageMobile' => ['1080 × 1000 px', '≈ 1 : 1', 'Phone. Keep the middle calm; the heading and button sit there.'],
     'tithi.vratSection.bgImage'     => ['1920 × 820 px', '≈ 2.3 : 1', 'Laptop. Behind the 7 glass cards.'],
     'tithi.vratSection.bgImageMobile' => ['1080 × 3700 px', '≈ 1 : 3.4', 'Phone. Decoration top and bottom, plain middle.'],
     'howPage.closing.lotusImage'    => ['210 × 120 px', '7 : 4', 'PNG with a transparent background.'],

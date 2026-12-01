@@ -953,5 +953,18 @@
     sec.classList.add('has-image');
   })();
 
+  /* Puja CTA band: one full background picture from Admin → Tithi & Utsav (laptop + phone) */
+  (function () {
+    var c = ((window.SITE_CONTENT || {}).tithi || {}).ctaSection || {};
+    var ok = function (p) { return /^(assets|uploads)\/[\w\-./]+$/.test(p) && p.indexOf('..') === -1; };
+    var img = String(c.bgImage || '').trim(), imgM = String(c.bgImageMobile || '').trim();
+    var sec = document.querySelector('.tu-cta');
+    if (!sec || !(ok(img) || ok(imgM))) return;
+    var abs = function (p) { return 'url("' + new URL(p, location.href).href + '")'; };
+    sec.style.setProperty('--cta-bg', abs(ok(img) ? img : imgM));
+    if (ok(imgM)) sec.style.setProperty('--cta-bg-m', abs(imgM));
+    sec.classList.add('has-bg');
+  })();
+
   initPlace();
 })();
