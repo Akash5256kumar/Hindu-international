@@ -955,3 +955,22 @@
   #main > .tu-sec--two { order: 8; }
   #main > .tu-cta { order: 9; }
 }
+
+/* Laptop order (approved Demo L1): Banner → Popular Vrat →
+   [ Today's Panchang | Monthly Calendar | Vrat Lists ] → Upcoming Festival →
+   Major Festivals → Guides → Celebrate */
+@media (min-width: 901px) {
+  #main { display: flex; flex-direction: column; }
+  #main > * { order: 20; }
+  #main > .tu-hero { order: 1; }
+  #main > .tu-vr { order: 2; }
+  #main > .tu-sec--three { order: 3; }
+  #main > .tu-sec--hl { order: 4; }
+  #main > .tu-fs { order: 5; }
+  #main > .tu-sec--two { order: 6; }
+  #main > .tu-cta { order: 7; }
+  .tu-three { grid-template-columns: 1fr 1fr 1fr; }
+  .tu-three > .tu-panel:nth-child(2) { order: 1; }
+  .tu-three > .tu-panel:nth-child(3) { order: 2; }
+  .tu-three > .tu-panel:nth-child(1) { order: 3; }
+}
