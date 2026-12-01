@@ -108,7 +108,7 @@ window.TU_FESTIVALS = {
     katha: 'Lord Krishna subdued the serpent Kaliya in the Yamuna; the Nagas are worshipped as protectors of the earth.',
     significance: 'Worship of the Nagas for protection and the removal of Kaal Sarp dosha.' },
 
-  rakhi: { name: 'Raksha Bandhan', tint: ['#FFD9EC', '#FFF3F9'], a: '#E8448F', b: '#9C1A5E',
+  rakhi: { name: 'Raksha Bandhan', img: 'fest-rakhi.jpg', tint: ['#FFD9EC', '#FFF3F9'], a: '#E8448F', b: '#9C1A5E',
     aka: [['Rakhi', 'All India'], ['Narali Purnima', 'Maharashtra, Goa'], ['Jhulan Purnima', 'West Bengal, Odisha'], ['Avani Avittam', 'Tamil Nadu, Kerala']],
     quick: { yes: ['Tie the rakhi in the muhurat, outside Bhadra', 'Apply tilak and share sweets', 'Brothers give a gift and promise protection'], no: ['Tying rakhi during Bhadra'] },
     vidhi: ['Prepare a thali with roli, akshat, diya, sweets and the rakhi.', 'Sister applies tilak and ties the rakhi in the muhurat.', 'Do aarti and feed sweets.', 'Brother gives a gift and his blessing.'],
