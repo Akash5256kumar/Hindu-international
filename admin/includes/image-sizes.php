@@ -58,6 +58,7 @@ return [
     'howPage.closing.rightImage'    => ['920 × 690 px', '4 : 3', ''],
 
     // Tithi & Utsav
+    'tithi.festSection.bgImage'     => ['1920 × 640 px', '3 : 1', 'Behind the festival cards. Phones show a middle crop.'],
     'tithi.vratSection.bgImage'     => ['1920 × 820 px', '≈ 2.3 : 1', 'Behind the 7 glass cards. Phones show a tall crop from the middle.'],
     'howPage.closing.lotusImage'    => ['210 × 120 px', '7 : 4', 'PNG with a transparent background.'],
 

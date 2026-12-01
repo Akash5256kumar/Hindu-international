@@ -886,10 +886,11 @@
   function renderCarousel() {
   track.innerHTML = FESTIVALS.filter(function (f) { return f.major; }).map(function (f) {
     var when = f.start ? ('0' + parse(f.start).getDate()).slice(-2) + (f.start.slice(5, 7) !== f.date.slice(5, 7) ? ' ' + MON[parse(f.start).getMonth()] : '') + ' – ' + fmt(f.date) : fmt(f.date);
-    return '<li><button type="button" class="tu-fest" data-open-festival="' + f.key + '">' +
-      (f.img ? '<img src="assets/images/tithi/' + f.img + '" width="290" height="138" alt="" loading="lazy">'
-        : '<span class="tu-fest__ph" style="background:linear-gradient(135deg,' + ((window.TU_FESTIVALS || {})[f.key] || {}).a + ',' + ((window.TU_FESTIVALS || {})[f.key] || {}).b + ')"></span>') +
-      '<b>' + esc(f.name) + '</b><span>' + esc(when) + '</span></button></li>';
+    var C = (window.TU_FESTIVALS || {})[f.key] || {};
+    return '<li><button type="button" class="tu-fc" data-open-festival="' + f.key + '">' +
+      '<span class="tu-fc__img">' + (f.img ? '<img src="assets/images/tithi/' + f.img + '" width="400" height="240" alt="" loading="lazy">'
+        : '<span class="tu-fc__ph" style="background:linear-gradient(135deg,' + (C.a || '#F08A1C') + ',' + (C.b || '#8A2E0A') + ')"></span>') + '</span>' +
+      '<span class="tu-fc__body"><b class="tu-fc__name">' + esc(f.name) + '</b><i class="tu-fc__div" aria-hidden="true"></i><span class="tu-fc__date">' + esc(when) + '</span></span></button></li>';
   }).join('');
   }
   document.querySelectorAll('[data-car]').forEach(function (b) {
@@ -903,6 +904,18 @@
       else track.scrollBy({ left: dir * step, behavior: 'smooth' });
     });
   });
+
+  /* Major Hindu Festivals background: uploaded in Admin → Tithi & Utsav (built-in dark glow until then) */
+  (function () {
+    var c = ((window.SITE_CONTENT || {}).tithi || {}).festSection || {};
+    var img = String(c.bgImage || '');
+    if (!/^(assets|uploads)\/[\w\-./]+$/.test(img) || img.indexOf('..') !== -1) return;
+    var sec = $('tu-fs');
+    sec.style.backgroundImage = 'url("' + img + '")';
+    sec.style.backgroundPosition = /^(center|top|bottom|left|right)$/.test(c.bgPosition) ? c.bgPosition : 'center';
+    sec.style.backgroundSize = /^(cover|contain|auto)$/.test(c.bgSize) ? c.bgSize : 'cover';
+    sec.classList.add('has-image');
+  })();
 
   /* Popular Vrat & Tithi background: uploaded in Admin → Tithi & Utsav */
   (function () {
