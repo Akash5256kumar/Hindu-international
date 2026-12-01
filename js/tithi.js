@@ -358,7 +358,7 @@
     var art = document.querySelector('.tu-hl__art'), img = art && art.querySelector('img');
     if (img) {
       if (f.key === 'makar-sankranti') { img.hidden = false; img.src = 'assets/images/tithi/kalash-kite.jpg'; art.style.background = ''; }
-      else if (f.img) { img.hidden = false; img.src = 'assets/images/tithi/' + f.img; img.alt = f.name; art.style.background = ''; }
+      else if (festImg(f)) { img.hidden = false; img.src = festImg(f); img.alt = f.name; art.style.background = ''; }
       else { img.hidden = true; art.style.background = 'linear-gradient(135deg,' + (C.a || '#F08A1C') + ',' + (C.b || '#8A2E0A') + ')'; }
     }
   }
@@ -881,6 +881,12 @@
     if (b) { var k = b.getAttribute('data-dics'); ics(BY_DAY[k].map(function (x) { return x.name; }).join(' / '), k, ''); }
   });
 
+  /* Festival photo: Admin → Tithi & Utsav → Festival card pictures wins; otherwise the built-in file */
+  function festImg(f) {
+    var A = ((window.SITE_CONTENT || {}).tithi || {}).festImages || {}, a = String(A[f.key] || '').trim();
+    if (a && /^(assets|uploads)\/[\w\-./]+$/.test(a) && a.indexOf('..') === -1) return a;
+    return f.img ? 'assets/images/tithi/' + f.img + '?v=2' : '';
+  }
   /* ---------- Major festivals carousel ---------- */
   var track = $('tu-car');
   function renderCarousel() {
@@ -888,7 +894,7 @@
     var when = f.start ? ('0' + parse(f.start).getDate()).slice(-2) + (f.start.slice(5, 7) !== f.date.slice(5, 7) ? ' ' + MON[parse(f.start).getMonth()] : '') + ' – ' + fmt(f.date) : fmt(f.date);
     var C = (window.TU_FESTIVALS || {})[f.key] || {};
     return '<li><button type="button" class="tu-fc" data-open-festival="' + f.key + '">' +
-      '<span class="tu-fc__img">' + (f.img ? '<img src="assets/images/tithi/' + f.img + '" width="400" height="240" alt="" loading="lazy">'
+      '<span class="tu-fc__img">' + (festImg(f) ? '<img src="' + esc(festImg(f)) + '" width="400" height="240" alt="" loading="lazy">'
         : '<span class="tu-fc__ph" style="background:linear-gradient(135deg,' + (C.a || '#F08A1C') + ',' + (C.b || '#8A2E0A') + ')"></span>') + '</span>' +
       '<span class="tu-fc__body"><b class="tu-fc__name">' + esc(f.name) + '</b><i class="tu-fc__div" aria-hidden="true"></i><span class="tu-fc__date">' + esc(when) + '</span></span></button></li>';
   }).join('');
@@ -908,9 +914,9 @@
   /* Major Hindu Festivals background: uploaded in Admin → Tithi & Utsav (built-in dark glow until then) */
   (function () {
     var c = ((window.SITE_CONTENT || {}).tithi || {}).festSection || {};
-    var ok = function (p) { return /^(assets|uploads)\/[\w\-./]+$/.test(p) && p.indexOf('..') === -1; };
+    var ok = function (p) { return /^(assets|uploads)\/[\w\-./]+(\?v=\d+)?$/.test(p) && p.indexOf('..') === -1; };
     /* the uploaded laptop and phone pictures until others are chosen in the admin */
-    var img = String(c.bgImage || 'assets/images/tithi/fs-bg.jpg'), imgM = String(c.bgImageMobile || (c.bgImage ? '' : 'assets/images/tithi/fs-bg-m.jpg'));
+    var img = String(c.bgImage || 'assets/images/tithi/fs-bg.jpg?v=2'), imgM = String(c.bgImageMobile || (c.bgImage ? '' : 'assets/images/tithi/fs-bg-m.jpg?v=2'));
     if (!ok(img)) return;
     var sec = $('tu-fs');
     /* full address: a url() inside a CSS variable would otherwise be read from the css/ folder */
