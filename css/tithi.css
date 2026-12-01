@@ -934,3 +934,24 @@
 .tu-fs.has-image { background-image: var(--fs-bg); background-color: #120D0A; }
 @media (max-width: 680px) { .tu-fs.has-image { background-image: var(--fs-bg-m, var(--fs-bg)); } }
 .tu-fs.has-image .tu-fs__lotus { visibility: hidden; }
+
+/* =====================================================================
+   Phone order (approved Demo C): Banner → Popular Vrat → Today's Panchang →
+   Monthly Calendar → Vrat Lists → Upcoming Festival → Major Festivals →
+   Guides → Celebrate. Laptop keeps its own order.
+   ===================================================================== */
+@media (max-width: 900px) {
+  #main { display: flex; flex-direction: column; }
+  #main > * { order: 20; }
+  #main > .tu-hero { order: 1; }
+  #main > .tu-vr { order: 2; }
+  #main > .tu-sec--three, .tu-sec--three > .tu-three { display: contents; }
+  .tu-three > .tu-panel { margin: 9px var(--gutter); }
+  .tu-three > .tu-panel:nth-child(2) { order: 3; margin-top: 24px; }
+  .tu-three > .tu-panel:nth-child(3) { order: 4; }
+  .tu-three > .tu-panel:nth-child(1) { order: 5; margin-bottom: 18px; }
+  #main > .tu-sec--hl { order: 6; padding-top: 18px; }
+  #main > .tu-fs { order: 7; }
+  #main > .tu-sec--two { order: 8; }
+  #main > .tu-cta { order: 9; }
+}
