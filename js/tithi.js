@@ -908,13 +908,27 @@
   /* Major Hindu Festivals background: uploaded in Admin → Tithi & Utsav (built-in dark glow until then) */
   (function () {
     var c = ((window.SITE_CONTENT || {}).tithi || {}).festSection || {};
-    var img = String(c.bgImage || '');
-    if (!/^(assets|uploads)\/[\w\-./]+$/.test(img) || img.indexOf('..') !== -1) return;
+    var ok = function (p) { return /^(assets|uploads)\/[\w\-./]+$/.test(p) && p.indexOf('..') === -1; };
+    /* the uploaded laptop and phone pictures until others are chosen in the admin */
+    var img = String(c.bgImage || 'assets/images/tithi/fs-bg.jpg'), imgM = String(c.bgImageMobile || (c.bgImage ? '' : 'assets/images/tithi/fs-bg-m.jpg'));
+    if (!ok(img)) return;
     var sec = $('tu-fs');
-    sec.style.backgroundImage = 'url("' + img + '")';
+    /* full address: a url() inside a CSS variable would otherwise be read from the css/ folder */
+    var abs = function (p) { return new URL(p, location.href).href; };
+    sec.style.setProperty('--fs-bg', 'url("' + abs(img) + '")');
+    if (imgM && ok(imgM)) sec.style.setProperty('--fs-bg-m', 'url("' + abs(imgM) + '")');
     sec.style.backgroundPosition = /^(center|top|bottom|left|right)$/.test(c.bgPosition) ? c.bgPosition : 'center';
     sec.style.backgroundSize = /^(cover|contain|auto)$/.test(c.bgSize) ? c.bgSize : 'cover';
     sec.classList.add('has-image');
+  })();
+
+  /* Top banner pictures: Admin → Tithi & Utsav (laptop and phone) */
+  (function () {
+    var c = ((window.SITE_CONTENT || {}).tithi || {}).hero || {};
+    var ok = function (p) { return /^(assets|uploads)\/[\w\-./]+$/.test(p) && p.indexOf('..') === -1; };
+    var d = String(c.image || ''), m = String(c.imageMobile || '');
+    if (d && ok(d)) { $('tu-hero-img').src = d; if (!m) $('tu-hero-m').srcset = d; }
+    if (m && ok(m)) $('tu-hero-m').srcset = m;
   })();
 
   /* Popular Vrat & Tithi background: uploaded in Admin → Tithi & Utsav */

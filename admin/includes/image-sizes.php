@@ -58,7 +58,10 @@ return [
     'howPage.closing.rightImage'    => ['920 × 690 px', '4 : 3', ''],
 
     // Tithi & Utsav
-    'tithi.festSection.bgImage'     => ['1920 × 640 px', '3 : 1', 'Behind the festival cards. Phones show a middle crop.'],
+    'tithi.hero.image'              => ['1600 × 700 px', '16 : 7', 'Laptop banner. Keep the left side plain; the heading sits there.'],
+    'tithi.hero.imageMobile'        => ['1080 × 540 px', '2 : 1', 'Phone banner, shown under the heading.'],
+    'tithi.festSection.bgImage'     => ['1600 × 533 px', '3 : 1', 'Laptop. Behind the festival cards.'],
+    'tithi.festSection.bgImageMobile' => ['1080 × 1100 px', '≈ 1 : 1', 'Phone. Keep the important parts in the middle.'],
     'tithi.vratSection.bgImage'     => ['1920 × 820 px', '≈ 2.3 : 1', 'Behind the 7 glass cards. Phones show a tall crop from the middle.'],
     'howPage.closing.lotusImage'    => ['210 × 120 px', '7 : 4', 'PNG with a transparent background.'],
 

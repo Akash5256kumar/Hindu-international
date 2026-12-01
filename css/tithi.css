@@ -920,3 +920,17 @@
    look is made with colour layers instead (same appearance on these backgrounds), so nothing can slip. */
 .tu-fc, .tu-vc { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; will-change: auto; transform: none; }
 .tu-fc:hover, .tu-vc:hover { transform: translateY(-5px); }
+
+/* =====================================================================
+   Uploaded banner + Major Festivals background (laptop and phone pictures)
+   ===================================================================== */
+.tu-hero__pic { display: contents; }
+@media (min-width: 681px) {
+  .tu-hero__art { width: 100%; object-position: right center; -webkit-mask-image: none; mask-image: none; }
+}
+@media (min-width: 681px) and (max-width: 900px) {
+  .tu-hero__art { width: 100%; opacity: .55; }
+}
+.tu-fs.has-image { background-image: var(--fs-bg); background-color: #120D0A; }
+@media (max-width: 680px) { .tu-fs.has-image { background-image: var(--fs-bg-m, var(--fs-bg)); } }
+.tu-fs.has-image .tu-fs__lotus { visibility: hidden; }
