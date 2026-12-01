@@ -935,10 +935,13 @@
   (function () {
     var c = ((window.SITE_CONTENT || {}).tithi || {}).vratSection || {};
     /* the approved background (Om, Swastik, Trishul, lotus, waves) until another is uploaded in the admin */
-    var img = String(c.bgImage || 'assets/images/tithi/vr-bg.jpg');
-    if (!/^(assets|uploads)\/[\w\-./]+$/.test(img) || img.indexOf('..') !== -1) return;
+    var ok = function (p) { return /^(assets|uploads)\/[\w\-./]+$/.test(p) && p.indexOf('..') === -1; };
+    var abs = function (p) { return new URL(p, location.href).href; };
+    var img = String(c.bgImage || 'assets/images/tithi/vr-bg.jpg'), imgM = String(c.bgImageMobile || (c.bgImage ? '' : 'assets/images/tithi/vr-bg-m.jpg'));
+    if (!ok(img)) return;
     var sec = $('tu-vr');
-    sec.style.backgroundImage = 'url("' + img + '")';
+    sec.style.setProperty('--vr-bg', 'url("' + abs(img) + '")');
+    if (imgM && ok(imgM)) sec.style.setProperty('--vr-bg-m', 'url("' + abs(imgM) + '")');
     sec.style.backgroundPosition = /^(center|top|bottom|left|right)$/.test(c.bgPosition) ? c.bgPosition : 'center';
     sec.style.backgroundSize = /^(cover|contain|auto)$/.test(c.bgSize) ? c.bgSize : 'cover';
     sec.classList.add('has-image');

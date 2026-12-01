@@ -977,3 +977,8 @@
 
 /* Major Festivals title: no thin gold lines beside it */
 .tu-fs__orn { display: none; }
+
+/* Popular Vrat background: laptop and phone pictures */
+.tu-vr.has-image { background-image: var(--vr-bg); }
+@media (max-width: 680px) { .tu-vr.has-image { background-image: var(--vr-bg-m, var(--vr-bg)); background-position: center top !important; background-size: 100% 100% !important; } }
+@media (max-width: 680px) { .tu-vr.has-image { padding-top: 118px; } }

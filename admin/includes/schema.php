@@ -827,7 +827,8 @@ return [
                 ['key' => 'bgSize', 'label' => 'Image fit', 'type' => 'select', 'default' => 'cover', 'options' => ['cover' => 'Fill the whole section (edges may be cropped)', 'contain' => 'Show the whole image', 'auto' => 'Original size']],
             ]],
             ['path' => 'tithi.vratSection', 'title' => 'Popular Vrat & Tithi — background', 'help' => 'The cards are see-through glass, so this image shows through them. Leave the image empty to use the built-in purple and saffron glow.', 'fields' => [
-                ['key' => 'bgImage', 'label' => 'Background image', 'type' => 'image', 'help' => 'Wide image, at least 1920 × 820 px (about 2.3 : 1). Deep purple / saffron tones work best; keep the centre fairly calm behind the cards.'],
+                ['key' => 'bgImage', 'label' => 'Laptop background', 'type' => 'image', 'help' => 'Wide image, at least 1920 × 820 px (about 2.3 : 1). Deep purple / saffron tones work best; keep the centre fairly calm behind the cards.'],
+                ['key' => 'bgImageMobile', 'label' => 'Phone background', 'type' => 'image', 'help' => 'Tall image, 1080 × 3700 px. Decoration at the top and bottom, plain colour in the middle (the cards sit there). Empty = the laptop background is used.'],
                 ['key' => 'bgPosition', 'label' => 'Image position', 'type' => 'select', 'default' => 'center', 'options' => ['center' => 'Centre', 'top' => 'Top', 'bottom' => 'Bottom', 'left' => 'Left', 'right' => 'Right']],
                 ['key' => 'bgSize', 'label' => 'Image fit', 'type' => 'select', 'default' => 'cover', 'options' => ['cover' => 'Fill the whole section (edges may be cropped)', 'contain' => 'Show the whole image', 'auto' => 'Original size']],
             ]],
