@@ -914,3 +914,9 @@
 .tu-fc__img, .tu-fc__img img { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
 .tu-fc:focus, .tu-vc:focus { outline: none; }
 .tu-fc:focus-visible, .tu-vc:focus-visible { outline: 2px solid #FFE2A6; outline-offset: 3px; }
+
+/* PERMANENT FIX for the thin seam line on glass cards: browsers draw a "backdrop-filter" blur on its own
+   layer, which can slip by a pixel when the card lifts or the carousel stops between pixels. The frosted
+   look is made with colour layers instead (same appearance on these backgrounds), so nothing can slip. */
+.tu-fc, .tu-vc { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; will-change: auto; transform: none; }
+.tu-fc:hover, .tu-vc:hover { transform: translateY(-5px); }
