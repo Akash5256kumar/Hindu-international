@@ -885,7 +885,7 @@
   function festImg(f) {
     var A = ((window.SITE_CONTENT || {}).tithi || {}).festImages || {}, a = String(A[f.key] || '').trim();
     if (a && /^(assets|uploads)\/[\w\-./]+$/.test(a) && a.indexOf('..') === -1) return a;
-    return f.img ? 'assets/images/tithi/' + f.img + '?v=2' : '';
+    return f.img ? 'assets/images/tithi/' + f.img + '?v=3' : '';
   }
   /* ---------- Major festivals carousel ---------- */
   var track = $('tu-car');
