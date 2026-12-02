@@ -843,6 +843,9 @@ return [
                 ['key' => 'borderWidth', 'label' => 'Border thickness', 'type' => 'select', 'options' => $vpBorders],
                 ['key' => 'radius', 'label' => 'Corner roundness', 'type' => 'select', 'options' => $vpRadius],
                 ['key' => 'sectionGap', 'label' => 'Space between section boxes', 'type' => 'select', 'options' => $vpGaps],
+                ['key' => 'bellImage', 'label' => 'Decoration — bell (top-left of the banner)', 'type' => 'image', 'help' => 'All seven pages. 120 × 240 px, upright, transparent PNG or cream background. Laptop and tablet only (hidden on phones). Empty = the current bell.'],
+                ['key' => 'lotusLeft', 'label' => 'Decoration — lotus, left corner', 'type' => 'image', 'help' => 'All seven pages: bottom-left of the banner and of the FAQ. 300 × 300 px, transparent PNG or cream background. Laptop and phone. Empty = the current lotus.'],
+                ['key' => 'lotusRight', 'label' => 'Decoration — lotus, right corner', 'type' => 'image', 'help' => 'All seven pages: bottom-right of the FAQ. 300 × 300 px, transparent PNG or cream background. Laptop and phone. Empty = the current lotus.'],
             ]],
             ['path' => 'vratPages', 'title' => 'Tithi & Vrat pages', 'help' => 'Each page has its own address, e.g. hindu.international/ekadashi. Every section is edited on its own; a section left empty is not shown. The dates and timings in “Upcoming” are worked out for the visitor’s city by the website’s Panchang; type a value in a row only to show your own text instead.', 'fields' => [
                 ['key' => 'knownDefaults', 'label' => 'Default pages already seen', 'type' => 'hidden'],
@@ -855,7 +858,8 @@ return [
 
                     ['key' => 'heroTitle', 'label' => 'Top banner — heading', 'type' => 'textarea', 'rows' => 3, 'max' => 160, 'help' => 'Press Enter to start a new line.'],
                     ['key' => 'heroText', 'label' => 'Top banner — introduction', 'type' => 'textarea', 'rows' => 4, 'max' => 600],
-                    ['key' => 'heroImage', 'label' => 'Top banner — picture', 'type' => 'image', 'help' => 'Wide picture, about 2.1 : 1 (e.g. 1600 × 760 px). It sits on the right and fades into the page on its left.'],
+                    ['key' => 'heroImage', 'label' => 'Top banner — laptop picture', 'type' => 'image', 'help' => 'Laptop, desktop and tablet: 1800 × 700 px (JPG, under 400 KB). It fills the right 60% of the banner and fades into the page on its left, so keep the deity or main subject in the right two-thirds and the left side plain.'],
+                    ['key' => 'heroImageMobile', 'label' => 'Top banner — phone picture (optional)', 'type' => 'image', 'help' => 'Phone: 1080 × 600 px (JPG, under 250 KB). Shown full width above the heading; keep the subject in the middle. Empty = the laptop picture.'],
                     ['key' => 'heroImageAlt', 'label' => 'Top banner — picture description', 'type' => 'text', 'max' => 200],
                     ['key' => 'heroFocus', 'label' => 'Top banner — picture position', 'type' => 'select', 'options' => ['' => 'Centre', 'left' => 'Left', 'right' => 'Right', 'top' => 'Top', 'bottom' => 'Bottom']],
 
@@ -867,11 +871,11 @@ return [
                         ['key' => 'value', 'label' => 'Your own value (optional)', 'type' => 'text', 'max' => 120, 'help' => 'Leave empty to show the Panchang value for the visitor’s city.'],
                     ]],
                     ['key' => 'upcomingNote', 'label' => '1. Upcoming — note', 'type' => 'textarea', 'rows' => 2, 'max' => 300],
-                    ['key' => 'upcomingImage', 'label' => '1. Upcoming — picture', 'type' => 'image'],
+                    ['key' => 'upcomingImage', 'label' => '1. Upcoming — picture', 'type' => 'image', 'help' => 'Laptop and phone (same picture): 300 × 500 px, upright (e.g. a diya). PNG with a transparent background, or a cream/white background. Shown 120 px wide on laptop and 74 px on phone, beside the timings table.'],
 
                     ['key' => 'aboutTitle', 'label' => '2. Second box — heading', 'type' => 'text', 'max' => 80],
                     ['key' => 'aboutText', 'label' => '2. Second box — text', 'type' => 'paragraphs', 'rows' => 7, 'max' => 2500, 'help' => 'Leave an empty line between paragraphs.'],
-                    ['key' => 'aboutImage', 'label' => '2. Second box — picture', 'type' => 'image'],
+                    ['key' => 'aboutImage', 'label' => '2. Second box — picture', 'type' => 'image', 'help' => 'Laptop and phone (same picture): 800 × 400 px (2 : 1). PNG with a transparent background, or a cream/white background. Shown centred under the text, up to 300 px wide.'],
 
                     ['key' => 'vidhiTitle', 'label' => '3. Puja Vidhi — heading', 'type' => 'text', 'max' => 80],
                     ['key' => 'vidhiIntro', 'label' => '3. Puja Vidhi — line under the heading', 'type' => 'text', 'max' => 200],
@@ -894,7 +898,7 @@ return [
                     ['key' => 'samagriList', 'label' => '5. Puja Samagri — items', 'type' => 'list', 'min' => 0, 'max' => 25, 'itemLabel' => 'Item', 'titleField' => 'text', 'fields' => [
                         ['key' => 'text', 'label' => 'Item', 'type' => 'text', 'max' => 120, 'required' => true],
                     ]],
-                    ['key' => 'samagriImage', 'label' => '5. Puja Samagri — picture', 'type' => 'image'],
+                    ['key' => 'samagriImage', 'label' => '5. Puja Samagri — picture', 'type' => 'image', 'help' => 'Laptop and phone (same picture): 400 × 400 px square (e.g. a kalash). PNG with a transparent background, or a cream/white background. Sits in the bottom-right corner of the box, about 130 px wide.'],
 
                     ['key' => 'kathaTitle', 'label' => '6. Vrat Katha — heading', 'type' => 'text', 'max' => 80],
                     ['key' => 'kathaText', 'label' => '6. Vrat Katha — text', 'type' => 'paragraphs', 'rows' => 8, 'max' => 4000, 'help' => 'Leave an empty line between paragraphs.'],

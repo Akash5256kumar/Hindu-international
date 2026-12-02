@@ -31,6 +31,7 @@
   border-bottom: 1px solid rgba(232, 118, 30, .18);
 }
 .vp-hero__media { position: absolute; top: 0; right: 0; bottom: 0; width: 60%; z-index: 0; }
+.vp-hero__media picture { display: block; width: 100%; height: 100%; }
 .vp-hero__media img {
   width: 100%; height: 100%; object-fit: cover; object-position: center;
   -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, .5) 16%, #000 36%);
@@ -43,13 +44,13 @@
 .vp-hero__bell {
   position: absolute; left: 14px; top: 0; width: 46px; height: 92px; z-index: 0;
   -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 55%, transparent 100%); mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 55%, transparent 100%);
-  background: url("../assets/images/vrat/deco-bell.jpg") center top / contain no-repeat;
+  background: var(--vp-bell, url("../assets/images/vrat/deco-bell.jpg")) center top / contain no-repeat;
   mix-blend-mode: multiply; opacity: .95;
 }
 .vp-hero__lotus {
   position: absolute; left: -6px; bottom: -6px; width: 92px; height: 96px; z-index: 0;
   -webkit-mask-image: radial-gradient(ellipse 60% 60% at 40% 60%, #000 55%, transparent 100%); mask-image: radial-gradient(ellipse 60% 60% at 40% 60%, #000 55%, transparent 100%);
-  background: url("../assets/images/vrat/deco-lotus-left.jpg") left bottom / contain no-repeat;
+  background: var(--vp-lotus-l, url("../assets/images/vrat/deco-lotus-left.jpg")) left bottom / contain no-repeat;
   mix-blend-mode: multiply;
 }
 .vp-hero__inner { position: relative; z-index: 1; min-height: 330px; display: flex; align-items: center; padding-top: 34px; padding-bottom: 34px; }
@@ -194,8 +195,8 @@
 .vp-faq__a { padding: 0 22px 14px; line-height: var(--vp-lh, 1.55); color: var(--vp-t-color, #3A2F27); }
 .vp-faq__a p { margin: 0 0 6px; }
 .vp-faq__lotus { position: absolute; bottom: 0; width: 120px; height: 126px; z-index: 0; mix-blend-mode: multiply; pointer-events: none; }
-.vp-faq__lotus--left { left: 0; background: url("../assets/images/vrat/deco-lotus-left.jpg") left bottom / contain no-repeat; }
-.vp-faq__lotus--right { right: 0; background: url("../assets/images/vrat/deco-lotus-right.jpg") right bottom / contain no-repeat; }
+.vp-faq__lotus--left { left: 0; background: var(--vp-lotus-l, url("../assets/images/vrat/deco-lotus-left.jpg")) left bottom / contain no-repeat; }
+.vp-faq__lotus--right { right: 0; background: var(--vp-lotus-r, url("../assets/images/vrat/deco-lotus-right.jpg")) right bottom / contain no-repeat; }
 
 .vp-missing { padding: 60px 16px; text-align: center; }
 .vp-missing p { margin-top: 12px; }

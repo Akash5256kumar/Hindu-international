@@ -95,6 +95,9 @@
     set('--vp-radius', px(s.radius));
     set('--vp-pad', px(s.padding));
     set('--vp-gap', px(s.sectionGap));
+    [['bellImage', '--vp-bell'], ['lotusLeft', '--vp-lotus-l'], ['lotusRight', '--vp-lotus-r']].forEach(function (d) {
+      if (isMedia(s[d[0]])) set(d[1], 'url("/' + s[d[0]] + '")');
+    });
   }
 
   /* ---------- Panchang: the next date of this vrat at the visitor's place ---------- */
@@ -180,7 +183,18 @@
     box.className = 'vp-hero vp-tone--' + (v.tone === 'navy' ? 'navy' : 'maroon');
     var media = el('div', 'vp-hero__media' + (v.heroFocus ? ' is-' + str(v.heroFocus) : ''));
     var img = image(v.heroImage, v.heroImageAlt);
-    if (img) { img.loading = 'eager'; img.setAttribute('fetchpriority', 'high'); media.appendChild(img); }
+    if (img) {
+      img.loading = 'eager';
+      img.setAttribute('fetchpriority', 'high');
+      if (isMedia(v.heroImageMobile)) {          /* own picture for phones */
+        var pic = el('picture'), src = el('source');
+        src.media = '(max-width: 680px)';
+        src.srcset = v.heroImageMobile;
+        pic.appendChild(src);
+        pic.appendChild(img);
+        media.appendChild(pic);
+      } else media.appendChild(img);
+    }
     box.appendChild(media);
     var bell = el('span', 'vp-hero__bell'); bell.setAttribute('aria-hidden', 'true');
     var lot = el('span', 'vp-hero__lotus'); lot.setAttribute('aria-hidden', 'true');
