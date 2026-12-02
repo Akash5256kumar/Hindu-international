@@ -160,6 +160,10 @@
         return r < 0 ? '' : RASHI[(r + 11) % 12] + ' to ' + RASHI[r];
       case 'punyaKaal': return range(item.punya);
       case 'mahaPunyaKaal': return range(item.maha);
+      case 'moonriseLabel': return item.moonrise ? 'Moonrise: ' + t(item.moonrise) : '';
+      case 'aparahna':
+        var sa = window.PanchangVrats.sunOn(place, item.date);
+        return sa && sa.len ? 'Aparahna Kaal: ' + t(sa.part(3)) + ' – ' + t(sa.part(4)) : '';
       case 'sunrise':
       case 'sunset':
         var sun = window.PanchangVrats.sunOn(place, item.date);
@@ -193,7 +197,7 @@
   }
 
   /* ---------- Your location + date (demo designs: ?demo=1, 2 or 3) ---------- */
-  var DEMO = (location.search.match(/[?&]demo=([123])\b/) || [])[1] || '';
+  var DEMO = (location.search.match(/[?&]demo=([123])\b/) || [])[1] || '3';   /* 3 = the approved design */
   var PICK = { place: null, from: '' };   /* from: '' = today */
   var BROWSER_TZ = (function () { try { var z = Intl.DateTimeFormat().resolvedOptions().timeZone || 'Asia/Kolkata'; return z === 'Asia/Calcutta' ? 'Asia/Kolkata' : z; } catch (e) { return 'Asia/Kolkata'; } })();
   function getJSON(url) { return fetch(url, { headers: { Accept: 'application/json' } }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); }

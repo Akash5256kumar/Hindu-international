@@ -244,11 +244,11 @@
 }
 
 /* ---------- FAQ corners: lotus pictures melt into the page (no box around them) ---------- */
-.vp-faq { padding-bottom: 84px; }
+.vp-faq { padding-bottom: 56px; }
 .vp-faq__lotus {
-  width: 110px; height: 106px;
-  -webkit-mask-image: radial-gradient(ellipse 70% 70% at 50% 60%, #000 50%, transparent 100%);
-          mask-image: radial-gradient(ellipse 70% 70% at 50% 60%, #000 50%, transparent 100%);
+  width: 104px; height: 100px; mix-blend-mode: multiply;
+  -webkit-mask-image: radial-gradient(circle at 50% 58%, #000 32%, transparent 52%);
+          mask-image: radial-gradient(circle at 50% 58%, #000 32%, transparent 52%);
 }
 .vp-faq__lotus--left { background-position: left bottom; }
 .vp-faq__lotus--right { background-position: right bottom; }
