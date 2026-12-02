@@ -420,6 +420,7 @@ document.addEventListener('DOMContentLoaded', function () {
     }
     if (field.required && !v) return MESSAGES.required;
     if (v && field.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) return MESSAGES.email;
+    if (v && field.type === 'tel' && window.vpsPhoneError) return window.vpsPhoneError(v);
     if (v && field.type === 'tel') {
       var digits = v.replace(/\D/g, '');
       if (!/^[+\d\s()-]+$/.test(v) || digits.length < 7 || digits.length > 15) return MESSAGES.phone;
@@ -492,6 +493,7 @@ document.addEventListener('DOMContentLoaded', function () {
         .then(function () {
           submit.disabled = false;
           submit.innerHTML = submitHTML;
+          if (window.vpsFormGuard) window.vpsFormGuard.refresh(form);   // each maths question works once
         });
     });
   });

@@ -114,7 +114,11 @@ document.addEventListener('DOMContentLoaded', function () {
 
     var phone = form.querySelector('#d-phone');
     var digits = phone.value.replace(/\D/g, '');
-    ok = setError(phone, /^[+\d\s()-]+$/.test(phone.value.trim()) && digits.length >= 7 && digits.length <= 15 ? '' : 'Please enter a valid phone number.') && ok;
+    ok = setError(phone, window.vpsPhoneError ? window.vpsPhoneError(phone.value)
+      : /^[+\d\s()-]+$/.test(phone.value.trim()) && digits.length >= 7 && digits.length <= 15 ? '' : 'Please enter a valid phone number.') && ok;
+
+    var captcha = form.querySelector('input[name="captcha"]');
+    if (captcha) ok = setError(captcha, /^\d{1,2}$/.test(captcha.value.trim()) ? '' : 'Please answer the question.') && ok;
     return ok;
   }
 
@@ -157,6 +161,7 @@ document.addEventListener('DOMContentLoaded', function () {
       .then(function () {
         submit.disabled = false;
         submit.innerHTML = submitHTML;
+        if (window.vpsFormGuard) window.vpsFormGuard.refresh(form);   // each maths question works once
       });
   });
 

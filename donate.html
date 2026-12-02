@@ -125,6 +125,13 @@
               <input class="input" type="tel" id="d-phone" name="phone" placeholder="Enter your phone number" autocomplete="tel" inputmode="tel" required aria-describedby="d-phone-error">
               <span class="field__error" id="d-phone-error" aria-live="polite"></span>
             </div>
+            <!-- Spam protection: token + maths question come from forms/guard.php (js/form-guard.js) -->
+            <input type="hidden" name="csrf_token" value="">
+            <div class="field">
+              <label for="d-captcha">Security Question: <span data-captcha-question>…</span> <span class="req" aria-hidden="true">*</span></label>
+              <input class="input" type="text" id="d-captcha" name="captcha" placeholder="Your answer" inputmode="numeric" autocomplete="off" maxlength="2" required aria-describedby="d-captcha-error">
+              <span class="field__error" id="d-captcha-error" aria-live="polite"></span>
+            </div>
 
             <fieldset class="r-methods">
               <legend data-bind="donate.form.methodsLabel">Payment Method</legend>
@@ -196,7 +203,8 @@
   </main>
 
   <div id="site-footer"></div>
-  <script src="js/script.js?v=eventoff-20261125"></script>
-  <script src="js/donate.js?v=speed-20261022"></script>
+  <script src="js/form-guard.js?v=guard-20261202"></script>
+  <script src="js/script.js?v=guard-20261202"></script>
+  <script src="js/donate.js?v=guard-20261202"></script>
 </body>
 </html>

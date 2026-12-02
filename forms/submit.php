@@ -23,6 +23,7 @@ try {
     }
     require $configPath;
     require __DIR__ . '/../admin/includes/polyfills.php';
+    require __DIR__ . '/protect.php';
 } catch (Throwable $e) {
     http_response_code(500);
     echo json_encode(['ok' => false, 'message' => 'Form setup is incomplete. Please contact us directly by email.']);
@@ -56,14 +57,45 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     respond(false, 'Method not allowed.', 405);
 }
 
+/* ---------- Spam protection (forms/protect.php, forms/guard.php) ---------- */
+
+// Size limit: all text fields together (the photograph is not counted).
+$size = 0;
+foreach ($_POST as $value) {
+    $size += is_string($value) ? mb_strlen($value) : 12001;
+}
+if ($size > 12000) {
+    respond(false, 'Your message is too long.', 413);
+}
+
+session_start();
+$now = time();
+
+// Security token given by forms/guard.php.
+$token = isset($_POST['csrf_token']) ? (string) $_POST['csrf_token'] : '';
+if ($token === '' || empty($_SESSION['vps_csrf']) || !hash_equals((string) $_SESSION['vps_csrf'], $token)) {
+    respond(false, 'Refresh the page and try again.', 403);
+}
+
 // Honeypot: real visitors never fill this hidden field.
-if (!empty($_POST['website'])) {
-    respond(true);
+if (isset($_POST['website']) && trim((string) $_POST['website']) !== '') {
+    respond(false, 'Your enquiry could not be sent.', 422);
+}
+
+// Maths question: answer kept only in the session, and each question works once.
+$captcha = $_SESSION['vps_captcha'] ?? null;
+unset($_SESSION['vps_captcha']);
+$answer = isset($_POST['captcha']) ? trim((string) $_POST['captcha']) : '';
+if (!is_array($captcha) || !preg_match('/^\d{1,2}$/', $answer) || (int) $answer !== (int) $captcha['answer']) {
+    respond(false, 'Incorrect captcha answer', 422);
+}
+
+// Minimum time between getting the question and sending the form.
+if ($now - (int) $captcha['issued'] < 3) {
+    respond(false, 'Please take a moment to complete the form', 422);
 }
 
 // Simple per-visitor throttle.
-session_start();
-$now = time();
 if (isset($_SESSION['vps_last']) && ($now - (int) $_SESSION['vps_last']) < VPS_THROTTLE_SECONDS) {
     respond(false, 'Please wait a few seconds before sending again.', 429);
 }
@@ -79,8 +111,17 @@ $message = clean_text('message');
 if ($name === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
     respond(false, 'Please enter your name and a valid email address.', 422);
 }
+if (!vps_name_ok($name)) {
+    respond(false, 'Please enter your real name (letters only, no website links).', 422);
+}
 if ($type === 'contact' && $message === '') {
     respond(false, 'Please enter your message.', 422);
+}
+if (vps_link_count($message) > 2) {
+    respond(false, 'Please remove the links from your message.', 422);
+}
+if (($type !== 'contact' || $phone !== '') && ($phoneError = vps_phone_error($phone)) !== '') {
+    respond(false, $phoneError, 422);
 }
 
 /* Donation: amount + payment method (the payment itself happens via UPI / gateway) */
@@ -88,10 +129,6 @@ $amount = 0.0;
 $methodLabels = ['upi' => 'UPI', 'card' => 'Card', 'netbanking' => 'Net Banking', 'wallet' => 'Wallet'];
 $method = clean_line('method', 20);
 if ($type === 'donation') {
-    $digits = preg_replace('/\D/', '', $phone) ?? '';
-    if (strlen($digits) < 7 || strlen($digits) > 15) {
-        respond(false, 'Please enter a valid phone number.', 422);
-    }
     $rawAmount = str_replace([',', ' '], '', clean_line('amount', 20));
     if (!preg_match('/^\d+(\.\d{1,2})?$/', $rawAmount) || (float) $rawAmount < 1 || (float) $rawAmount > 10000000) {
         respond(false, 'Please enter a valid amount between ₹1 and ₹1,00,00,000.', 422);
@@ -104,11 +141,6 @@ if ($type === 'donation') {
 
 $attachment = null;
 if ($type === 'request') {
-    $digits = preg_replace('/\D/', '', $phone) ?? '';
-    if (strlen($digits) < 7 || strlen($digits) > 15) {
-        respond(false, 'Please enter a valid phone / WhatsApp number.', 422);
-    }
-
     $file = $_FILES['photo'] ?? null;
     if (!$file || !is_array($file) || ($file['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_OK) {
         respond(false, 'Please upload your photograph.', 422);
@@ -128,6 +160,12 @@ if ($type === 'request') {
         'mime' => $mime,
         'data' => (string) file_get_contents($file['tmp_name']),
     ];
+}
+
+// Per-IP limit (15 seconds apart, 5 per hour), counted only for otherwise valid sends.
+$limitError = vps_rate_limit((string) ($_SERVER['REMOTE_ADDR'] ?? ''));
+if ($limitError !== '') {
+    respond(false, $limitError, 429);
 }
 
 /* ---------- Compose email ---------- */

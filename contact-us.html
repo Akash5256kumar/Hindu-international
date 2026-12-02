@@ -149,6 +149,14 @@ Reach out to us, we will be happy to assist you.</p>
               <textarea class="input" id="c-message" name="message" rows="4" placeholder="Your Message" maxlength="3000" required aria-describedby="c-message-error"></textarea>
               <span class="field__error" id="c-message-error" aria-live="polite"></span>
             </div>
+            <!-- Spam protection: token + maths question come from forms/guard.php (js/form-guard.js) -->
+            <input type="hidden" name="csrf_token" value="">
+            <div class="field cx-field">
+              <label class="sr-only" for="c-captcha">Security question: <span data-captcha-question></span></label>
+              <svg class="icon cx-field__icon" aria-hidden="true"><use href="#i-lock"/></svg>
+              <input class="input" type="text" id="c-captcha" name="captcha" placeholder="Security question" data-captcha-placeholder inputmode="numeric" autocomplete="off" maxlength="2" required aria-describedby="c-captcha-error">
+              <span class="field__error" id="c-captcha-error" aria-live="polite"></span>
+            </div>
             <button class="cx-send" type="submit">Send Message <svg class="icon" aria-hidden="true"><use href="#cx-send"/></svg></button>
             <p class="form__status" role="status" aria-live="polite"></p>
           </form>
@@ -203,7 +211,8 @@ Reach out to us, we will be happy to assist you.</p>
   </main>
 
   <div id="site-footer"></div>
-  <script src="js/script.js?v=eventoff-20261125"></script>
+  <script src="js/form-guard.js?v=guard-20261202"></script>
+  <script src="js/script.js?v=guard-20261202"></script>
   <script src="js/contact.js?v=contact3-20261121"></script>
 </body>
 </html>
