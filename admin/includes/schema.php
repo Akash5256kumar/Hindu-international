@@ -75,6 +75,21 @@ $jaapIcons = ['shield' => 'Shield', 'heart' => 'Heart', 'lotus' => 'Lotus', 'spr
 $serviceIconField = ['key' => 'icon', 'label' => 'Icon', 'type' => 'select', 'options' => $serviceIcons];
 $accentHelp = 'Shown in orange straight after the heading. Leave empty for a one-colour heading.';
 
+/** Tithi & Vrat pages: style choices ('' = keep the approved design) */
+$vpFonts = ['' => 'Default', 'serif' => 'Playfair Display (website headings)', 'sans' => 'Inter (website text)', 'deva' => 'Noto Serif Devanagari', 'georgia' => 'Georgia'];
+$vpSizeList = [12, 13, 14, 15, 16, 17, 18, 20, 22, 24, 26, 28, 30, 32, 36, 40, 44, 48];
+$vpSizes = ['' => 'Default'] + array_combine(array_map('strval', $vpSizeList), array_map(static fn ($n) => $n . ' px', $vpSizeList));
+$vpWeights = ['' => 'Default', '400' => 'Regular', '500' => 'Medium', '600' => 'Semi-bold', '700' => 'Bold'];
+$vpLines = ['' => 'Default', '1.3' => 'Tight (1.3)', '1.45' => 'Normal (1.45)', '1.6' => 'Relaxed (1.6)', '1.8' => 'Loose (1.8)'];
+$vpLetters = ['' => 'Default', '-0.01em' => 'Tighter', '0' => 'Normal', '0.02em' => 'Wider', '0.05em' => 'Widest'];
+$vpAlign = ['' => 'Default', 'left' => 'Left', 'center' => 'Centre', 'right' => 'Right', 'justify' => 'Justified'];
+$vpBorders = ['' => 'Default', '0' => 'None', '1' => '1 px', '2' => '2 px', '3' => '3 px'];
+$vpRadius = ['' => 'Default', '0' => 'Square', '8' => 'Small', '14' => 'Medium', '20' => 'Large', '28' => 'Extra large'];
+$vpGaps = ['' => 'Default', '0' => 'None', '6' => 'Small', '12' => 'Medium', '20' => 'Large', '28' => 'Extra large'];
+$vpSections = ['all' => 'Whole page', 'hero' => 'Top banner', 'upcoming' => '1. Upcoming', 'about' => '2. Second box', 'vidhi' => '3. Puja Vidhi', 'doavoid' => '4. What to Do and Avoid', 'samagri' => '5. Puja Samagri', 'katha' => '6. Vrat Katha', 'rules' => '7. Vrat Rules', 'significance' => '8. Significance', 'benefits' => '9. Benefits', 'faq' => 'FAQ'];
+$vpAuto = ['none' => 'None (use your own value)', 'name' => 'Name (e.g. Mokshada Ekadashi)', 'month' => 'Month (e.g. Margashirsha)', 'pakshaType' => 'Shukla / Krishna Pradosh', 'date' => 'Date', 'day' => 'Day of the week', 'tithiStart' => 'Tithi begins', 'tithiEnd' => 'Tithi ends', 'paranaDate' => 'Parana date', 'paranaTime' => 'Parana time', 'pradoshKaal' => 'Pradosh Kaal', 'moonrise' => 'Moonrise', 'afterMoonrise' => 'After moonrise', 'nishita' => 'Nishita Kaal', 'sankrantiTime' => 'Sankranti moment', 'transit' => 'Sun moves from … to …', 'punyaKaal' => 'Punya Kaal', 'mahaPunyaKaal' => 'Maha Punya Kaal', 'sunrise' => 'Sunrise', 'sunset' => 'Sunset'];
+$vpColorHelp = 'A colour code like #8B1E3F. Leave empty for the approved colour.';
+
 /** "Page layout" list: which sections a page shows, in which order */
 $layout = static fn (array $blocks, array $extra = []): array =>
     ['key' => 'layout', 'label' => 'Sections (top to bottom)', 'type' => 'list', 'min' => 1, 'max' => 20,
@@ -805,6 +820,132 @@ return [
                     ['key' => 'ctaImage', 'label' => 'Bottom banner — background photo', 'type' => 'image', 'help' => 'Wide photo (about 2000 × 330 px). Keep the middle plain: the heading and button sit there.'],
 
                     ['key' => 'seoTitle', 'label' => 'SEO title (browser tab, Google)', 'type' => 'text', 'max' => 90, 'help' => 'Empty = "service name | Hindu.International".'],
+                    ['key' => 'seoDescription', 'label' => 'SEO description', 'type' => 'textarea', 'rows' => 2, 'max' => 300],
+                ]],
+            ]],
+        ],
+    ],
+    [
+        'id' => 'vratPages', 'title' => 'Tithi & Vrat pages', 'icon' => 'calendar',
+        'groups' => [
+            ['path' => 'vratPages.style', 'title' => 'All Tithi & Vrat pages — typography and style', 'help' => 'Applies to all seven pages (Ekadashi, Purnima, Amavasya, Pradosh Vrat, Sankashti Chaturthi, Masik Shivratri, Sankranti). Leave a box empty or on “Default” to keep the approved design. One page or one section can be changed on its own under “Style changes” inside that page.', 'fields' => [
+                ['key' => 'headingFont', 'label' => 'Heading font', 'type' => 'select', 'options' => $vpFonts],
+                ['key' => 'headingSize', 'label' => 'Section heading size', 'type' => 'select', 'options' => $vpSizes],
+                ['key' => 'headingWeight', 'label' => 'Heading weight', 'type' => 'select', 'options' => $vpWeights],
+                ['key' => 'headingColor', 'label' => 'Heading colour', 'type' => 'text', 'max' => 7, 'help' => $vpColorHelp],
+                ['key' => 'textFont', 'label' => 'Text font', 'type' => 'select', 'options' => $vpFonts],
+                ['key' => 'textSize', 'label' => 'Text size', 'type' => 'select', 'options' => $vpSizes],
+                ['key' => 'textColor', 'label' => 'Text colour', 'type' => 'text', 'max' => 7, 'help' => $vpColorHelp],
+                ['key' => 'lineHeight', 'label' => 'Line spacing', 'type' => 'select', 'options' => $vpLines],
+                ['key' => 'letterSpacing', 'label' => 'Letter spacing', 'type' => 'select', 'options' => $vpLetters],
+                ['key' => 'cardBg', 'label' => 'Section box background', 'type' => 'text', 'max' => 7, 'help' => $vpColorHelp],
+                ['key' => 'cardBorder', 'label' => 'Section box border colour', 'type' => 'text', 'max' => 7, 'help' => $vpColorHelp],
+                ['key' => 'borderWidth', 'label' => 'Border thickness', 'type' => 'select', 'options' => $vpBorders],
+                ['key' => 'radius', 'label' => 'Corner roundness', 'type' => 'select', 'options' => $vpRadius],
+                ['key' => 'sectionGap', 'label' => 'Space between section boxes', 'type' => 'select', 'options' => $vpGaps],
+            ]],
+            ['path' => 'vratPages', 'title' => 'Tithi & Vrat pages', 'help' => 'Each page has its own address, e.g. hindu.international/ekadashi. Every section is edited on its own; a section left empty is not shown. The dates and timings in “Upcoming” are worked out for the visitor’s city by the website’s Panchang; type a value in a row only to show your own text instead.', 'fields' => [
+                ['key' => 'knownDefaults', 'label' => 'Default pages already seen', 'type' => 'hidden'],
+                ['key' => 'items', 'label' => 'Pages', 'type' => 'list', 'min' => 0, 'max' => 20, 'itemLabel' => 'Page', 'titleField' => 'name', 'fields' => [
+                    ['key' => 'show', 'label' => 'Page is live on the website', 'type' => 'toggle', 'default' => true],
+                    ['key' => 'slug', 'label' => 'Page address (slug)', 'type' => 'slug', 'max' => 60, 'required' => true, 'help' => 'Small letters and dashes, e.g. ekadashi → hindu.international/ekadashi.'],
+                    ['key' => 'name', 'label' => 'Page name', 'type' => 'text', 'max' => 60, 'required' => true],
+                    ['key' => 'vrat', 'label' => 'Panchang dates for', 'type' => 'select', 'options' => ['ekadashi' => 'Ekadashi', 'purnima' => 'Purnima', 'amavasya' => 'Amavasya', 'pradosh' => 'Pradosh Vrat', 'sankashti' => 'Sankashti Chaturthi', 'shivratri' => 'Masik Shivratri', 'sankranti' => 'Sankranti'], 'help' => 'Which dates the “Upcoming” box shows. The Tithi & Utsav page links its card to this page.'],
+                    ['key' => 'tone', 'label' => 'Heading colour of the design', 'type' => 'select', 'options' => ['maroon' => 'Maroon', 'navy' => 'Navy']],
+
+                    ['key' => 'heroTitle', 'label' => 'Top banner — heading', 'type' => 'textarea', 'rows' => 3, 'max' => 160, 'help' => 'Press Enter to start a new line.'],
+                    ['key' => 'heroText', 'label' => 'Top banner — introduction', 'type' => 'textarea', 'rows' => 4, 'max' => 600],
+                    ['key' => 'heroImage', 'label' => 'Top banner — picture', 'type' => 'image', 'help' => 'Wide picture, about 2.1 : 1 (e.g. 1600 × 760 px). It sits on the right and fades into the page on its left.'],
+                    ['key' => 'heroImageAlt', 'label' => 'Top banner — picture description', 'type' => 'text', 'max' => 200],
+                    ['key' => 'heroFocus', 'label' => 'Top banner — picture position', 'type' => 'select', 'options' => ['' => 'Centre', 'left' => 'Left', 'right' => 'Right', 'top' => 'Top', 'bottom' => 'Bottom']],
+
+                    ['key' => 'upcomingTitle', 'label' => '1. Upcoming — heading', 'type' => 'text', 'max' => 80],
+                    ['key' => 'upcomingIntro', 'label' => '1. Upcoming — line under the heading', 'type' => 'textarea', 'rows' => 2, 'max' => 300],
+                    ['key' => 'upcomingRows', 'label' => '1. Upcoming — date and timing rows', 'type' => 'list', 'min' => 0, 'max' => 12, 'itemLabel' => 'Row', 'titleField' => 'label', 'fields' => [
+                        ['key' => 'label', 'label' => 'Label', 'type' => 'text', 'max' => 60, 'required' => true],
+                        ['key' => 'auto', 'label' => 'Value from the Panchang', 'type' => 'select', 'options' => $vpAuto],
+                        ['key' => 'value', 'label' => 'Your own value (optional)', 'type' => 'text', 'max' => 120, 'help' => 'Leave empty to show the Panchang value for the visitor’s city.'],
+                    ]],
+                    ['key' => 'upcomingNote', 'label' => '1. Upcoming — note', 'type' => 'textarea', 'rows' => 2, 'max' => 300],
+                    ['key' => 'upcomingImage', 'label' => '1. Upcoming — picture', 'type' => 'image'],
+
+                    ['key' => 'aboutTitle', 'label' => '2. Second box — heading', 'type' => 'text', 'max' => 80],
+                    ['key' => 'aboutText', 'label' => '2. Second box — text', 'type' => 'paragraphs', 'rows' => 7, 'max' => 2500, 'help' => 'Leave an empty line between paragraphs.'],
+                    ['key' => 'aboutImage', 'label' => '2. Second box — picture', 'type' => 'image'],
+
+                    ['key' => 'vidhiTitle', 'label' => '3. Puja Vidhi — heading', 'type' => 'text', 'max' => 80],
+                    ['key' => 'vidhiIntro', 'label' => '3. Puja Vidhi — line under the heading', 'type' => 'text', 'max' => 200],
+                    ['key' => 'vidhiSteps', 'label' => '3. Puja Vidhi — numbered steps', 'type' => 'list', 'min' => 0, 'max' => 20, 'itemLabel' => 'Step', 'titleField' => 'text', 'fields' => [
+                        ['key' => 'text', 'label' => 'Step', 'type' => 'textarea', 'rows' => 2, 'max' => 300, 'required' => true],
+                    ]],
+
+                    ['key' => 'doAvoidTitle', 'label' => '4. What to Do and Avoid — heading', 'type' => 'text', 'max' => 80],
+                    ['key' => 'doTitle', 'label' => '4. Green box — heading', 'type' => 'text', 'max' => 40],
+                    ['key' => 'doList', 'label' => '4. What to Do — points', 'type' => 'list', 'min' => 0, 'max' => 15, 'itemLabel' => 'Point', 'titleField' => 'text', 'fields' => [
+                        ['key' => 'text', 'label' => 'Point', 'type' => 'textarea', 'rows' => 2, 'max' => 200, 'required' => true],
+                    ]],
+                    ['key' => 'avoidTitle', 'label' => '4. Red box — heading', 'type' => 'text', 'max' => 40],
+                    ['key' => 'avoidList', 'label' => '4. What to Avoid — points', 'type' => 'list', 'min' => 0, 'max' => 15, 'itemLabel' => 'Point', 'titleField' => 'text', 'fields' => [
+                        ['key' => 'text', 'label' => 'Point', 'type' => 'textarea', 'rows' => 2, 'max' => 200, 'required' => true],
+                    ]],
+
+                    ['key' => 'samagriTitle', 'label' => '5. Puja Samagri — heading', 'type' => 'text', 'max' => 80],
+                    ['key' => 'samagriIntro', 'label' => '5. Puja Samagri — line under the heading', 'type' => 'text', 'max' => 200],
+                    ['key' => 'samagriList', 'label' => '5. Puja Samagri — items', 'type' => 'list', 'min' => 0, 'max' => 25, 'itemLabel' => 'Item', 'titleField' => 'text', 'fields' => [
+                        ['key' => 'text', 'label' => 'Item', 'type' => 'text', 'max' => 120, 'required' => true],
+                    ]],
+                    ['key' => 'samagriImage', 'label' => '5. Puja Samagri — picture', 'type' => 'image'],
+
+                    ['key' => 'kathaTitle', 'label' => '6. Vrat Katha — heading', 'type' => 'text', 'max' => 80],
+                    ['key' => 'kathaText', 'label' => '6. Vrat Katha — text', 'type' => 'paragraphs', 'rows' => 8, 'max' => 4000, 'help' => 'Leave an empty line between paragraphs.'],
+
+                    ['key' => 'rulesTitle', 'label' => '7. Vrat Rules — heading', 'type' => 'text', 'max' => 80],
+                    ['key' => 'rulesIntro', 'label' => '7. Vrat Rules — line under the heading', 'type' => 'textarea', 'rows' => 2, 'max' => 300],
+                    ['key' => 'rulesList', 'label' => '7. Vrat Rules — points', 'type' => 'list', 'min' => 0, 'max' => 15, 'itemLabel' => 'Rule', 'titleField' => 'text', 'fields' => [
+                        ['key' => 'bold', 'label' => 'Bold start (optional)', 'type' => 'text', 'max' => 60, 'help' => 'e.g. Nirjala Vrat:'],
+                        ['key' => 'text', 'label' => 'Rule', 'type' => 'textarea', 'rows' => 2, 'max' => 300, 'required' => true],
+                    ]],
+                    ['key' => 'rulesNote', 'label' => '7. Vrat Rules — text under the points', 'type' => 'textarea', 'rows' => 3, 'max' => 800],
+                    ['key' => 'rulesNoteItalic', 'label' => 'Show that text in italics', 'type' => 'toggle', 'default' => true],
+
+                    ['key' => 'significanceTitle', 'label' => '8. Significance — heading', 'type' => 'text', 'max' => 80],
+                    ['key' => 'significanceText', 'label' => '8. Significance — text', 'type' => 'paragraphs', 'rows' => 6, 'max' => 3000, 'help' => 'Leave an empty line between paragraphs.'],
+
+                    ['key' => 'benefitsTitle', 'label' => '9. Benefits — heading', 'type' => 'text', 'max' => 80],
+                    ['key' => 'benefitsIntro', 'label' => '9. Benefits — line under the heading', 'type' => 'textarea', 'rows' => 2, 'max' => 300],
+                    ['key' => 'benefitsList', 'label' => '9. Benefits — points', 'type' => 'list', 'min' => 0, 'max' => 15, 'itemLabel' => 'Point', 'titleField' => 'text', 'fields' => [
+                        ['key' => 'text', 'label' => 'Point', 'type' => 'textarea', 'rows' => 2, 'max' => 200, 'required' => true],
+                    ]],
+
+                    ['key' => 'faqTitle', 'label' => 'FAQ — heading', 'type' => 'text', 'max' => 80],
+                    ['key' => 'faqs', 'label' => 'FAQ — questions', 'type' => 'list', 'min' => 0, 'max' => 20, 'itemLabel' => 'Question', 'titleField' => 'q', 'fields' => [
+                        ['key' => 'q', 'label' => 'Question', 'type' => 'text', 'max' => 200, 'required' => true],
+                        ['key' => 'a', 'label' => 'Answer', 'type' => 'textarea', 'rows' => 3, 'max' => 1500, 'required' => true],
+                    ]],
+
+                    ['key' => 'styles', 'label' => 'Style changes for this page (optional)', 'type' => 'list', 'min' => 0, 'max' => 30, 'itemLabel' => 'Style change', 'titleField' => 'section', 'help' => 'Add a style change and choose the section it applies to. Only the boxes you fill in change; everything else keeps the approved design.', 'fields' => [
+                        ['key' => 'section', 'label' => 'Applies to', 'type' => 'select', 'options' => $vpSections],
+                        ['key' => 'headingFont', 'label' => 'Heading font', 'type' => 'select', 'options' => $vpFonts],
+                        ['key' => 'headingSize', 'label' => 'Heading size', 'type' => 'select', 'options' => $vpSizes],
+                        ['key' => 'headingWeight', 'label' => 'Heading weight', 'type' => 'select', 'options' => $vpWeights],
+                        ['key' => 'headingColor', 'label' => 'Heading colour', 'type' => 'text', 'max' => 7, 'help' => $vpColorHelp],
+                        ['key' => 'headingAlign', 'label' => 'Heading alignment', 'type' => 'select', 'options' => $vpAlign],
+                        ['key' => 'headingSpace', 'label' => 'Space under the heading', 'type' => 'select', 'options' => $vpGaps],
+                        ['key' => 'textFont', 'label' => 'Text font', 'type' => 'select', 'options' => $vpFonts],
+                        ['key' => 'textSize', 'label' => 'Text size', 'type' => 'select', 'options' => $vpSizes],
+                        ['key' => 'textColor', 'label' => 'Text colour', 'type' => 'text', 'max' => 7, 'help' => $vpColorHelp],
+                        ['key' => 'textAlign', 'label' => 'Text alignment', 'type' => 'select', 'options' => $vpAlign],
+                        ['key' => 'lineHeight', 'label' => 'Line spacing', 'type' => 'select', 'options' => $vpLines],
+                        ['key' => 'letterSpacing', 'label' => 'Letter spacing', 'type' => 'select', 'options' => $vpLetters],
+                        ['key' => 'paraSpace', 'label' => 'Space between paragraphs', 'type' => 'select', 'options' => $vpGaps],
+                        ['key' => 'bg', 'label' => 'Box background', 'type' => 'text', 'max' => 7, 'help' => $vpColorHelp],
+                        ['key' => 'borderColor', 'label' => 'Border colour', 'type' => 'text', 'max' => 7, 'help' => $vpColorHelp],
+                        ['key' => 'borderWidth', 'label' => 'Border thickness', 'type' => 'select', 'options' => $vpBorders],
+                        ['key' => 'radius', 'label' => 'Corner roundness', 'type' => 'select', 'options' => $vpRadius],
+                        ['key' => 'padding', 'label' => 'Inner space (padding)', 'type' => 'select', 'options' => $vpGaps],
+                    ]],
+
+                    ['key' => 'seoTitle', 'label' => 'SEO title (browser tab, Google)', 'type' => 'text', 'max' => 90],
                     ['key' => 'seoDescription', 'label' => 'SEO description', 'type' => 'textarea', 'rows' => 2, 'max' => 300],
                 ]],
             ]],

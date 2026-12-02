@@ -1,0 +1,1673 @@
+{
+  "style": {
+    "headingFont": "serif",
+    "headingSize": "",
+    "headingWeight": "",
+    "headingColor": "",
+    "textFont": "sans",
+    "textSize": "",
+    "textColor": "",
+    "lineHeight": "",
+    "letterSpacing": "",
+    "cardBg": "",
+    "cardBorder": "",
+    "borderWidth": "",
+    "radius": "",
+    "sectionGap": ""
+  },
+  "items": [
+    {
+      "show": true,
+      "seoTitle": "Ekadashi Vrat: Date, Puja Vidhi & Parana Time | Hindu.International",
+      "seoDescription": "Upcoming Ekadashi date, tithi and Parana time for your city, with Ekadashi puja vidhi, fasting rules, samagri, Vrat Katha, significance and benefits.",
+      "tone": "navy",
+      "heroImageAlt": "Lord Vishnu with temples and lotus flowers by the river",
+      "upcomingImage": "assets/images/vrat/ekadashi-diya.jpg",
+      "aboutImage": "assets/images/vrat/ekadashi-about.jpg",
+      "samagriImage": "assets/images/vrat/ekadashi-samagri.jpg",
+      "doTitle": "What to Do",
+      "avoidTitle": "What to Avoid",
+      "samagriIntro": "Keep these common items ready before starting the puja:",
+      "rulesNote": "Rice, wheat, grains and pulses are commonly avoided during Ekadashi. Children, elderly people and those who are unwell do not need to follow a strict fast. People with health conditions or taking regular medicines should not change their food or medicine routine for fasting without medical advice.",
+      "rulesNoteItalic": false,
+      "benefitsIntro": "Devotees observe Ekadashi for its religious and spiritual value. Some commonly believed benefits include:",
+      "faqTitle": "Frequently Asked Questions",
+      "styles": [],
+      "slug": "ekadashi",
+      "vrat": "ekadashi",
+      "name": "Ekadashi",
+      "heroTitle": "Ekadashi Vrat: Date, Fasting,\nPuja Vidhi and Parana Time",
+      "heroText": "Ekadashi is an important Hindu fasting day dedicated to Lord Vishnu. It comes twice every lunar month, once during Shukla Paksha and once during Krishna Paksha. Devotees observe this vrat with prayers, fasting and simple daily practices.",
+      "heroImage": "assets/images/vrat/ekadashi-hero.jpg",
+      "upcomingTitle": "Upcoming Ekadashi",
+      "upcomingIntro": "Check the date and important timings of the upcoming Ekadashi according to your location.",
+      "upcomingRows": [
+        {
+          "label": "Ekadashi Name",
+          "auto": "name",
+          "value": ""
+        },
+        {
+          "label": "Date",
+          "auto": "date",
+          "value": ""
+        },
+        {
+          "label": "Day",
+          "auto": "day",
+          "value": ""
+        },
+        {
+          "label": "Ekadashi Tithi Begins",
+          "auto": "tithiStart",
+          "value": ""
+        },
+        {
+          "label": "Ekadashi Tithi Ends",
+          "auto": "tithiEnd",
+          "value": ""
+        },
+        {
+          "label": "Fasting Date",
+          "auto": "date",
+          "value": ""
+        },
+        {
+          "label": "Parana Date",
+          "auto": "paranaDate",
+          "value": ""
+        },
+        {
+          "label": "Parana Time",
+          "auto": "paranaTime",
+          "value": ""
+        }
+      ],
+      "upcomingNote": "Note: Ekadashi fasting and Parana timings may differ by location. Always check the timings for your city.",
+      "aboutTitle": "Ekadashi Fasting Rituals",
+      "aboutText": "Devotees observe Ekadashi by fasting and spending the day in prayer and devotion to Lord Vishnu.\n\nThe fast usually begins at sunrise on Ekadashi and continues until the prescribed Parana time on the following day. Some devotees observe a complete fast, while others have fruits, milk or permitted fasting food.\n\nMany devotees also read religious texts, chant Vishnu mantras and spend time remembering Lord Vishnu. The type of fast may depend on personal health, family customs and religious tradition.",
+      "vidhiTitle": "Ekadashi Puja Vidhi",
+      "vidhiIntro": "Follow these simple steps to perform Ekadashi Puja at home:",
+      "vidhiSteps": [
+        {
+          "text": "Wake up early in the morning and take a bath."
+        },
+        {
+          "text": "Clean the puja area and prepare a place for Lord Vishnu."
+        },
+        {
+          "text": "Place an idol or picture of Lord Vishnu."
+        },
+        {
+          "text": "Light a diya and offer flowers, Tulsi leaves, fruits and other puja items."
+        },
+        {
+          "text": "Offer prayers and chant a Vishnu mantra."
+        },
+        {
+          "text": "Read the Ekadashi Vrat Katha or Vishnu Sahasranama."
+        },
+        {
+          "text": "Perform Aarti and offer Prasad."
+        },
+        {
+          "text": "Spend the day in prayer and follow your chosen fasting practice."
+        }
+      ],
+      "doAvoidTitle": "What to Do and Avoid on Ekadashi",
+      "doList": [
+        {
+          "text": "Worship Lord Vishnu with devotion."
+        },
+        {
+          "text": "Read the Ekadashi Vrat Katha."
+        },
+        {
+          "text": "Chant Vishnu mantras or offer prayers."
+        },
+        {
+          "text": "Eat simple fasting food if you are observing a partial fast."
+        },
+        {
+          "text": "Speak politely and avoid hurting others."
+        },
+        {
+          "text": "Help people in need and practise kindness."
+        }
+      ],
+      "avoidList": [
+        {
+          "text": "Avoid rice, grains and pulses during the fast, according to your tradition."
+        },
+        {
+          "text": "Avoid non-vegetarian food, onion and garlic."
+        },
+        {
+          "text": "Avoid anger, arguments and negative behaviour."
+        },
+        {
+          "text": "Avoid alcohol and other intoxicating substances."
+        },
+        {
+          "text": "Avoid unnecessary arguments and harmful actions."
+        }
+      ],
+      "samagriTitle": "Ekadashi Puja Samagri",
+      "samagriList": [
+        {
+          "text": "Idol or picture of Lord Vishnu"
+        },
+        {
+          "text": "Tulsi leaves"
+        },
+        {
+          "text": "Yellow flowers"
+        },
+        {
+          "text": "Fruits"
+        },
+        {
+          "text": "Diya and ghee"
+        },
+        {
+          "text": "Incense sticks"
+        },
+        {
+          "text": "Camphor"
+        },
+        {
+          "text": "Sandalwood paste"
+        },
+        {
+          "text": "Kumkum"
+        },
+        {
+          "text": "Clean water"
+        },
+        {
+          "text": "Panchamrit"
+        },
+        {
+          "text": "Prasad"
+        }
+      ],
+      "kathaTitle": "Ekadashi Vrat Katha",
+      "kathaText": "According to a popular Ekadashi Vrat Katha, a demon named Mura once troubled the gods and created difficulties for the divine world. Lord Vishnu fought against him for a long time. During the battle, Lord Vishnu rested in a cave.\n\nWhen Mura tried to attack Him, a divine female energy emerged from Lord Vishnu and defeated the demon. Lord Vishnu was pleased with her devotion and named her Ekadashi. He blessed her that devotees who observe Ekadashi with faith and devotion would receive His blessings.\n\nSince then, devotees have observed Ekadashi as a sacred day dedicated to Lord Vishnu. Different Ekadashis also have their own stories and religious importance.",
+      "rulesTitle": "Ekadashi Vrat Rules",
+      "rulesIntro": "Devotees can follow different types of fasting depending on their health and personal choice.",
+      "rulesList": [
+        {
+          "bold": "Nirjala Vrat:",
+          "text": "Fasting without food and water."
+        },
+        {
+          "bold": "Phalahar Vrat:",
+          "text": "Having fruits, milk and permitted fasting food."
+        },
+        {
+          "bold": "Jalahar Vrat:",
+          "text": "Having water during the fasting period."
+        },
+        {
+          "bold": "Partial Fasting:",
+          "text": "Avoiding grains and pulses while eating permitted food."
+        }
+      ],
+      "significanceTitle": "Significance of Ekadashi",
+      "significanceText": "Ekadashi holds a special place in Hindu tradition. It is dedicated to Lord Vishnu and is observed as a day of devotion, self-discipline and prayer.\n\nDevotees believe that fasting and worship on this day help them stay away from negative thoughts and focus more on spiritual life. It is also a time to practise patience, kindness and control over daily habits.",
+      "benefitsTitle": "Benefits of Observing Ekadashi Vrat",
+      "benefitsList": [
+        {
+          "text": "Helps develop self-discipline and control over food habits."
+        },
+        {
+          "text": "Encourages prayer, meditation and spiritual focus."
+        },
+        {
+          "text": "Provides time for self-reflection and positive thoughts."
+        },
+        {
+          "text": "Encourages kindness, charity and helping others."
+        },
+        {
+          "text": "Strengthens devotion towards Lord Vishnu."
+        },
+        {
+          "text": "Gives devotees an opportunity to follow a simple and peaceful routine."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "How many times does Ekadashi come in a month?",
+          "a": "Ekadashi comes twice every lunar month, once during Shukla Paksha and once during Krishna Paksha."
+        },
+        {
+          "q": "Which God is worshipped on Ekadashi?",
+          "a": "Ekadashi is dedicated to Lord Vishnu. Devotees worship Lord Vishnu with flowers, Tulsi leaves, fruits, prayers and Vishnu mantras."
+        },
+        {
+          "q": "Can we drink water during Ekadashi fast?",
+          "a": "It depends on the type of fast. In a Nirjala Vrat devotees fast without food and water, while in a Jalahar Vrat they have water during the fasting period."
+        },
+        {
+          "q": "When should the Ekadashi fast be broken?",
+          "a": "The fast usually begins at sunrise on Ekadashi and continues until the prescribed Parana time on the following day. Check the Parana time for your city."
+        },
+        {
+          "q": "Can we eat fruits during Ekadashi?",
+          "a": "Yes. In a Phalahar Vrat devotees have fruits, milk and permitted fasting food. The type of fast may depend on personal health, family customs and religious tradition."
+        }
+      ]
+    },
+    {
+      "show": true,
+      "seoTitle": "Purnima: Date, Significance & Puja Vidhi | Hindu.International",
+      "seoDescription": "Upcoming Purnima date and tithi timings for your city, with Purnima puja vidhi, vrat rules, samagri, Vrat Katha, significance and benefits.",
+      "tone": "maroon",
+      "heroImageAlt": "Full moon over the river with a kalash, diyas and a temple",
+      "upcomingImage": "assets/images/vrat/purnima-diya.jpg",
+      "aboutImage": "assets/images/vrat/purnima-about.jpg",
+      "samagriImage": "assets/images/vrat/purnima-samagri.jpg",
+      "doTitle": "What to Do",
+      "avoidTitle": "What to Avoid",
+      "samagriIntro": "Keep these common items ready before starting the puja:",
+      "rulesNote": "",
+      "rulesNoteItalic": true,
+      "benefitsIntro": "Observing Purnima Vrat with faith and proper worship is believed to:",
+      "faqTitle": "Frequently Asked Questions",
+      "styles": [],
+      "slug": "purnima",
+      "vrat": "purnima",
+      "name": "Purnima",
+      "heroTitle": "Purnima: Date, Significance,\nPuja Vidhi and Rituals",
+      "heroText": "Purnima is the full moon day, considered very sacred in Hindu tradition. It is a time for worship, charity and spiritual practices. Many important festivals and vrats are also observed on Purnima.",
+      "heroImage": "assets/images/vrat/purnima-hero.jpg",
+      "upcomingTitle": "Upcoming Purnima",
+      "upcomingIntro": "Check the date and important timings of the upcoming Purnima according to your location.",
+      "upcomingRows": [
+        {
+          "label": "Purnima Name",
+          "auto": "name",
+          "value": ""
+        },
+        {
+          "label": "Date",
+          "auto": "date",
+          "value": ""
+        },
+        {
+          "label": "Day",
+          "auto": "day",
+          "value": ""
+        },
+        {
+          "label": "Purnima Tithi Begins",
+          "auto": "tithiStart",
+          "value": ""
+        },
+        {
+          "label": "Purnima Tithi Ends",
+          "auto": "tithiEnd",
+          "value": ""
+        },
+        {
+          "label": "Puja Date",
+          "auto": "date",
+          "value": ""
+        },
+        {
+          "label": "Puja Time",
+          "auto": "none",
+          "value": ""
+        }
+      ],
+      "upcomingNote": "Note: Purnima date and timings may differ by location. Always check the Panchang for your city.",
+      "aboutTitle": "Significance of Purnima",
+      "aboutText": "Purnima holds special importance in Hinduism. It is considered a day of spiritual growth, mental peace and divine blessings.\n\nThe full moon is believed to enhance positive energy and remove negativity from life. Many people observe fasting, perform puja and take part in charitable activities on this day.\n\nPurnima is also associated with various deities like Lord Vishnu, Lord Shiva, Goddess Lakshmi and Goddess Satyanarayan, depending on the month.",
+      "vidhiTitle": "Purnima Puja Vidhi",
+      "vidhiIntro": "Follow these simple steps to perform Purnima Puja at home:",
+      "vidhiSteps": [
+        {
+          "text": "Wake up early, take a bath and wear clean clothes."
+        },
+        {
+          "text": "Clean the puja area and set up a place for worship."
+        },
+        {
+          "text": "Place an idol or picture of the chosen deity (Lord Vishnu, Lord Shiva or Goddess Lakshmi)."
+        },
+        {
+          "text": "Offer flowers, incense, a diya and your favourite naivedya."
+        },
+        {
+          "text": "Read or listen to the Purnima Vrat Katha."
+        },
+        {
+          "text": "Chant the chosen mantra and pray with a pure heart."
+        },
+        {
+          "text": "Offer food or donations to the needy."
+        },
+        {
+          "text": "If you are fasting, follow the fasting rules and break the fast at the prescribed time."
+        }
+      ],
+      "doAvoidTitle": "What to Do and Avoid on Purnima",
+      "doList": [
+        {
+          "text": "Worship your chosen deity with devotion."
+        },
+        {
+          "text": "Observe fasting or a simple sattvic diet."
+        },
+        {
+          "text": "Read Purnima Vrat Katha or sacred texts."
+        },
+        {
+          "text": "Do charity and help those in need."
+        },
+        {
+          "text": "Spend time in prayer, meditation and positive thoughts."
+        }
+      ],
+      "avoidList": [
+        {
+          "text": "Avoid eating non-vegetarian food."
+        },
+        {
+          "text": "Avoid alcohol and intoxicating substances."
+        },
+        {
+          "text": "Avoid anger, arguments and negative behaviour."
+        },
+        {
+          "text": "Avoid harming any living being."
+        },
+        {
+          "text": "Avoid unnecessary luxury and distraction."
+        }
+      ],
+      "samagriTitle": "Purnima Puja Samagri",
+      "samagriList": [
+        {
+          "text": "Idol or picture of the deity"
+        },
+        {
+          "text": "Flowers and flower garland"
+        },
+        {
+          "text": "Tulsi leaves (for Vishnu puja)"
+        },
+        {
+          "text": "Fruits and seasonal offerings"
+        },
+        {
+          "text": "Diya and ghee/oil"
+        },
+        {
+          "text": "Incense sticks"
+        },
+        {
+          "text": "Kumkum and haldi"
+        },
+        {
+          "text": "Akshat (unbroken rice)"
+        },
+        {
+          "text": "Panchamrit"
+        },
+        {
+          "text": "Prasad"
+        }
+      ],
+      "kathaTitle": "Purnima Vrat Katha",
+      "kathaText": "The Purnima Vrat Katha is a sacred story that describes the importance of observing the Purnima fast and worship.\n\nIt mentions how sincere devotion, fasting and worship on this day remove difficulties, bring prosperity and grant the blessings of the chosen deity.\n\nReading or listening to the Vrat Katha with faith helps in purifying the mind and strengthening one's spiritual connection.",
+      "rulesTitle": "Purnima Vrat Rules",
+      "rulesIntro": "Devotees can follow some simple rules while observing the Purnima fast:",
+      "rulesList": [
+        {
+          "text": "Keep a fast or eat a simple, sattvic diet."
+        },
+        {
+          "text": "Maintain purity of body and mind."
+        },
+        {
+          "text": "Avoid non-vegetarian food and intoxicating items."
+        },
+        {
+          "text": "Read or listen to the Purnima Vrat Katha."
+        },
+        {
+          "text": "Perform puja at the prescribed time."
+        },
+        {
+          "text": "Show kindness and help the needy."
+        }
+      ],
+      "significanceTitle": "Spiritual Significance of Purnima",
+      "significanceText": "Purnima is considered a powerful time for spiritual practices. The full moon is believed to increase positivity, enhance focus and bring inner peace.\n\nIt is an ideal day for prayer, meditation, charity and self-reflection. Many people also perform special pujas, such as Satyanarayan Puja, on this day.",
+      "benefitsTitle": "Benefits of Observing Purnima Vrat",
+      "benefitsList": [
+        {
+          "text": "Remove negative energy and mental stress."
+        },
+        {
+          "text": "Bring peace, prosperity and happiness in life."
+        },
+        {
+          "text": "Strengthen devotion and spiritual growth."
+        },
+        {
+          "text": "Improve health and overall well-being."
+        },
+        {
+          "text": "Help in fulfilling sincere wishes and removing obstacles."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "When does Purnima come in a month?",
+          "a": "Purnima is the full moon day. It comes once in every lunar month. Check the upcoming Purnima date for your city above."
+        },
+        {
+          "q": "Which deities are worshipped on Purnima?",
+          "a": "Purnima is associated with various deities like Lord Vishnu, Lord Shiva, Goddess Lakshmi and Goddess Satyanarayan, depending on the month."
+        },
+        {
+          "q": "Can we keep a fast on Purnima?",
+          "a": "Yes. Many people observe fasting on Purnima. You can keep a fast or eat a simple, sattvic diet and break the fast at the prescribed time."
+        },
+        {
+          "q": "What is the best time for Purnima Puja?",
+          "a": "Purnima Puja should be performed at the prescribed time on the Puja date. Purnima timings may differ by location, so always check the Panchang for your city."
+        },
+        {
+          "q": "What are the benefits of observing Purnima Vrat?",
+          "a": "Observing Purnima Vrat with faith and proper worship is believed to remove negative energy and mental stress, bring peace, prosperity and happiness, and strengthen devotion and spiritual growth."
+        }
+      ]
+    },
+    {
+      "show": true,
+      "seoTitle": "Amavasya: Date, Significance & Puja Vidhi | Hindu.International",
+      "seoDescription": "Upcoming Amavasya date and tithi timings for your city, with Amavasya puja vidhi, Pitru Tarpan, vrat rules, samagri, Vrat Katha and significance.",
+      "tone": "maroon",
+      "heroImageAlt": "New moon night over lit river ghats with a kalash, diya and offerings",
+      "upcomingImage": "assets/images/vrat/amavasya-diya.jpg",
+      "aboutImage": "assets/images/vrat/amavasya-about.jpg",
+      "samagriImage": "assets/images/vrat/amavasya-samagri.jpg",
+      "doTitle": "What to Do",
+      "avoidTitle": "What to Avoid",
+      "samagriIntro": "Keep these common items ready before starting the puja:",
+      "rulesNote": "Children, elderly people and those who are unwell may follow a simplified fast based on their health and need.",
+      "rulesNoteItalic": true,
+      "benefitsIntro": "Observing Amavasya Vrat with faith and proper rituals is believed to offer several spiritual and personal benefits, such as:",
+      "faqTitle": "Frequently Asked Questions",
+      "styles": [],
+      "slug": "amavasya",
+      "vrat": "amavasya",
+      "name": "Amavasya",
+      "heroTitle": "Amavasya: Date, Significance,\nPuja Vidhi and Rituals",
+      "heroText": "Amavasya is the new moon day, which holds great importance in Hindu tradition. It is a time for prayer, ancestral remembrance, charity and spiritual practices. Many devotees observe a fast and perform Tarpan or Shraddha on this day.",
+      "heroImage": "assets/images/vrat/amavasya-hero.jpg",
+      "upcomingTitle": "Upcoming Amavasya",
+      "upcomingIntro": "Check the date and important timings of the upcoming Amavasya according to your location.",
+      "upcomingRows": [
+        {
+          "label": "Amavasya Name",
+          "auto": "name",
+          "value": ""
+        },
+        {
+          "label": "Date",
+          "auto": "date",
+          "value": ""
+        },
+        {
+          "label": "Day",
+          "auto": "day",
+          "value": ""
+        },
+        {
+          "label": "Amavasya Tithi Begins",
+          "auto": "tithiStart",
+          "value": ""
+        },
+        {
+          "label": "Amavasya Tithi Ends",
+          "auto": "tithiEnd",
+          "value": ""
+        },
+        {
+          "label": "Snan-Daan Date",
+          "auto": "date",
+          "value": ""
+        },
+        {
+          "label": "Tarpan Timing",
+          "auto": "none",
+          "value": ""
+        }
+      ],
+      "upcomingNote": "Note: Amavasya date and timings may differ by location. Always check the Panchang for your city.",
+      "aboutTitle": "Amavasya Observances",
+      "aboutText": "Amavasya is considered an important day for spiritual purification and ancestral remembrance (Pitru Tarpan). Many devotees observe a fast, take a holy bath, offer Tarpan and perform charity on this day.\n\nIt is believed to be a time for showing gratitude to one's ancestors and praying for their peace. Devotees also worship Lord Vishnu, Lord Shiva or their family deity, depending on their tradition.\n\nIn some regions, special observances like Somvati Amavasya, Mauni Amavasya or Shani Amavasya are also followed with specific rituals and prayers.",
+      "vidhiTitle": "Amavasya Puja Vidhi",
+      "vidhiIntro": "Follow these simple steps to perform Amavasya Puja at home:",
+      "vidhiSteps": [
+        {
+          "text": "Wake up early and take a holy bath."
+        },
+        {
+          "text": "Clean the puja area and set up a place for worship."
+        },
+        {
+          "text": "Place an idol or picture of your chosen deity."
+        },
+        {
+          "text": "Light a diya and offer flowers, incense and water."
+        },
+        {
+          "text": "Perform Tarpan or offer prayers for your ancestors (as per family tradition)."
+        },
+        {
+          "text": "Read the Amavasya Vrat Katha or related texts."
+        },
+        {
+          "text": "Chant mantras and perform Aarti."
+        },
+        {
+          "text": "Offer Prasad and end the puja with gratitude."
+        }
+      ],
+      "doAvoidTitle": "What to Do and Avoid on Amavasya",
+      "doList": [
+        {
+          "text": "Take a holy bath and maintain cleanliness."
+        },
+        {
+          "text": "Perform Tarpan or prayers for ancestors."
+        },
+        {
+          "text": "Observe a fast or follow a simple, sattvic diet."
+        },
+        {
+          "text": "Chant your chosen mantras and spend time in prayer."
+        },
+        {
+          "text": "Donate food, clothes or other useful items."
+        },
+        {
+          "text": "Keep a calm and positive mind throughout the day."
+        }
+      ],
+      "avoidList": [
+        {
+          "text": "Avoid non-vegetarian food and alcohol."
+        },
+        {
+          "text": "Avoid anger, harsh words and arguments."
+        },
+        {
+          "text": "Avoid harming any living being."
+        },
+        {
+          "text": "Avoid laziness and negative thoughts."
+        },
+        {
+          "text": "Avoid unnecessary luxury and distractions."
+        }
+      ],
+      "samagriTitle": "Amavasya Puja Samagri",
+      "samagriList": [
+        {
+          "text": "Idol or picture of the chosen deity"
+        },
+        {
+          "text": "Water for Tarpan"
+        },
+        {
+          "text": "Black sesame seeds (til)"
+        },
+        {
+          "text": "Flowers and flower garland"
+        },
+        {
+          "text": "Tulsi leaves (for Vishnu Puja)"
+        },
+        {
+          "text": "Fruits and seasonal offerings"
+        },
+        {
+          "text": "Diya and ghee or oil"
+        },
+        {
+          "text": "Incense sticks"
+        },
+        {
+          "text": "Kumkum and turmeric"
+        },
+        {
+          "text": "Akshat (unbroken rice)"
+        },
+        {
+          "text": "Prasad"
+        }
+      ],
+      "kathaTitle": "Amavasya Vrat Katha",
+      "kathaText": "The Amavasya Vrat Katha is associated with the importance of this day and the blessings of Lord Vishnu and other deities.\n\nIt describes how observing the fast and performing the prescribed rituals with faith can help remove difficulties, reduce negativity and bring peace to the family.\n\nDifferent Amavasya dates, such as Somvati Amavasya or Shani Amavasya, may have their own specific stories and traditions. Devotees can read the Katha related to the particular Amavasya they are observing.",
+      "rulesTitle": "Amavasya Vrat Rules",
+      "rulesIntro": "Devotees can follow these general rules while observing the Amavasya fast:",
+      "rulesList": [
+        {
+          "text": "Keep a full fast or follow a simple vegetarian diet."
+        },
+        {
+          "text": "Take a holy bath and maintain purity in thoughts and actions."
+        },
+        {
+          "text": "Perform Tarpan or remember your ancestors with gratitude."
+        },
+        {
+          "text": "Avoid non-vegetarian food, alcohol and intoxicants."
+        },
+        {
+          "text": "Worship your chosen deity with devotion."
+        },
+        {
+          "text": "Follow the Vrat Katha and complete the fast as per your tradition."
+        }
+      ],
+      "significanceTitle": "Significance of Amavasya",
+      "significanceText": "Amavasya holds a deep spiritual significance in Hindu tradition. It is considered a time for cleansing the mind, letting go of negativity and seeking the blessings of one's ancestors.\n\nMany devotees use this day for self-reflection, charity, prayer and religious practices. It is also believed to be an auspicious time for spiritual discipline and inner peace.\n\nCertain Amavasyas, like Somvati Amavasya or Mauni Amavasya, are regarded as especially important and are observed with additional rituals.",
+      "benefitsTitle": "Benefits of Observing Amavasya",
+      "benefitsList": [
+        {
+          "text": "Helps in ancestral peace and blessings (Pitru Shanti)."
+        },
+        {
+          "text": "Supports mental peace and emotional balance."
+        },
+        {
+          "text": "Encourages discipline, self-control and spiritual growth."
+        },
+        {
+          "text": "Helps in removing negative energy and life obstacles."
+        },
+        {
+          "text": "Brings positivity, harmony and better focus."
+        },
+        {
+          "text": "Strengthens devotion and connection with one's chosen deity."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "When does Amavasya come in a month?",
+          "a": "Amavasya is the new moon day. It comes once in every lunar month. Check the upcoming Amavasya date for your city above."
+        },
+        {
+          "q": "Why is Amavasya considered important?",
+          "a": "Amavasya is considered an important day for spiritual purification and ancestral remembrance (Pitru Tarpan). It is a time for showing gratitude to one's ancestors and praying for their peace."
+        },
+        {
+          "q": "What is Tarpan and who should perform it?",
+          "a": "Tarpan is an offering of water and prayers for one's ancestors. Devotees perform Tarpan or offer prayers for their ancestors as per their family tradition."
+        },
+        {
+          "q": "Can we keep a fast on Amavasya?",
+          "a": "Yes. Many devotees keep a full fast or follow a simple vegetarian diet on Amavasya. Children, elderly people and those who are unwell may follow a simplified fast."
+        },
+        {
+          "q": "What are the benefits of observing Amavasya Vrat?",
+          "a": "Observing Amavasya Vrat with faith and proper rituals is believed to help in ancestral peace and blessings (Pitru Shanti), support mental peace and remove negative energy and life obstacles."
+        }
+      ]
+    },
+    {
+      "show": true,
+      "seoTitle": "Pradosh Vrat: Date, Pradosh Kaal & Puja Vidhi | Hindu.International",
+      "seoDescription": "Upcoming Pradosh Vrat date and Pradosh Kaal for your city, with Shiva puja vidhi, vrat rules, samagri, Vrat Katha, significance and benefits.",
+      "tone": "maroon",
+      "heroImageAlt": "Water poured on a Shivling with a trishul, damru and temple at dusk",
+      "upcomingImage": "assets/images/vrat/pradosh-diya.jpg",
+      "aboutImage": "assets/images/vrat/pradosh-about.jpg",
+      "samagriImage": "assets/images/vrat/pradosh-samagri.jpg",
+      "doTitle": "What to Do",
+      "avoidTitle": "What to Avoid",
+      "samagriIntro": "Keep these common items ready before starting the puja:",
+      "rulesNote": "Children, elderly people and those who are unwell can follow a simplified fast according to their health and needs.",
+      "rulesNoteItalic": true,
+      "benefitsIntro": "Observing Pradosh Vrat with devotion is believed to offer several spiritual and personal benefits, such as:",
+      "faqTitle": "Frequently Asked Questions",
+      "styles": [],
+      "slug": "pradosh-vrat",
+      "vrat": "pradosh",
+      "name": "Pradosh Vrat",
+      "heroTitle": "Pradosh Vrat: Date, Significance,\nPuja Vidhi and Rituals",
+      "heroText": "Pradosh Vrat is a sacred fast dedicated to Lord Shiva. It is observed twice every month, on the Trayodashi tithi (13th day) of both the Shukla Paksha and Krishna Paksha. Devotees keep this fast for Shiva's blessings, peace and well-being.",
+      "heroImage": "assets/images/vrat/pradosh-hero.jpg",
+      "upcomingTitle": "Upcoming Pradosh Vrat",
+      "upcomingIntro": "Check the date and important timings of the upcoming Pradosh Vrat according to your location.",
+      "upcomingRows": [
+        {
+          "label": "Pradosh Vrat (Type)",
+          "auto": "pakshaType",
+          "value": ""
+        },
+        {
+          "label": "Date",
+          "auto": "date",
+          "value": ""
+        },
+        {
+          "label": "Day",
+          "auto": "day",
+          "value": ""
+        },
+        {
+          "label": "Trayodashi Tithi Begins",
+          "auto": "tithiStart",
+          "value": ""
+        },
+        {
+          "label": "Trayodashi Tithi Ends",
+          "auto": "tithiEnd",
+          "value": ""
+        },
+        {
+          "label": "Pradosh Kaal",
+          "auto": "pradoshKaal",
+          "value": ""
+        },
+        {
+          "label": "Fasting Date",
+          "auto": "date",
+          "value": ""
+        }
+      ],
+      "upcomingNote": "Note: Pradosh Vrat is observed during Pradosh Kaal (approximately 1.5 hours before and after sunset).",
+      "aboutTitle": "Significance of Pradosh Vrat",
+      "aboutText": "Pradosh Vrat is considered highly auspicious for the worship of Lord Shiva. It is believed that praying to Lord Shiva during Pradosh Kaal brings peace, removes obstacles and helps in the fulfilment of sincere wishes.\n\nThis vrat is also said to balance the mind, reduce stress and bring harmony in family life. Many devotees observe it for health, prosperity and spiritual growth.",
+      "vidhiTitle": "Pradosh Vrat Puja Vidhi",
+      "vidhiIntro": "Follow these simple steps to perform Pradosh Vrat Puja at home:",
+      "vidhiSteps": [
+        {
+          "text": "Observe a fast on Trayodashi tithi."
+        },
+        {
+          "text": "Take a bath and wear clean clothes in the evening."
+        },
+        {
+          "text": "Clean the puja area and set up a Shiva Linga or picture of Lord Shiva."
+        },
+        {
+          "text": "Offer water, milk, Bilva leaves and flowers to Lord Shiva."
+        },
+        {
+          "text": "Chant “Om Namah Shivaya” or Shiva mantras with devotion."
+        },
+        {
+          "text": "Read or listen to the Pradosh Vrat Katha."
+        },
+        {
+          "text": "Perform Aarti and offer Prasad."
+        },
+        {
+          "text": "Break the fast after the puja, as per your tradition."
+        }
+      ],
+      "doAvoidTitle": "What to Do and Avoid on Pradosh Vrat",
+      "doList": [
+        {
+          "text": "Worship Lord Shiva with devotion during Pradosh Kaal."
+        },
+        {
+          "text": "Observe a fast or follow a simple sattvic diet."
+        },
+        {
+          "text": "Offer water, milk and Bilva leaves to the Shiva Linga."
+        },
+        {
+          "text": "Chant “Om Namah Shivaya” or other Shiva mantras."
+        },
+        {
+          "text": "Read the Pradosh Vrat Katha."
+        },
+        {
+          "text": "Keep a calm and positive mind throughout the day."
+        }
+      ],
+      "avoidList": [
+        {
+          "text": "Avoid non-vegetarian food and alcohol."
+        },
+        {
+          "text": "Avoid anger, arguments and negative thoughts."
+        },
+        {
+          "text": "Avoid harming any living being."
+        },
+        {
+          "text": "Avoid excessive entertainment and distractions."
+        },
+        {
+          "text": "Avoid ignoring the prescribed fasting practices."
+        }
+      ],
+      "samagriTitle": "Pradosh Vrat Puja Samagri",
+      "samagriList": [
+        {
+          "text": "Shiva Linga or picture of Lord Shiva"
+        },
+        {
+          "text": "Water (Gangajal, if possible)"
+        },
+        {
+          "text": "Milk, curd and honey"
+        },
+        {
+          "text": "Bilva (Bel) leaves"
+        },
+        {
+          "text": "Flowers (especially white or blue)"
+        },
+        {
+          "text": "Diya and ghee or oil"
+        },
+        {
+          "text": "Incense sticks"
+        },
+        {
+          "text": "Camphor"
+        },
+        {
+          "text": "Sandalwood paste"
+        },
+        {
+          "text": "Kumkum and rice (Akshat)"
+        },
+        {
+          "text": "Seasonal fruits"
+        },
+        {
+          "text": "Prasad (as per tradition)"
+        }
+      ],
+      "kathaTitle": "Pradosh Vrat Katha",
+      "kathaText": "The Pradosh Vrat Katha describes the glory of this vrat and the importance of worshipping Lord Shiva on Trayodashi tithi.\n\nIt is believed that demons once troubled the gods, and Lord Shiva helped them during Pradosh Kaal. Since then, this time is considered highly auspicious for Shiva worship.\n\nReading or listening to the Pradosh Vrat Katha with faith is believed to bring peace, remove difficulties and bless the devotee with happiness and success.",
+      "rulesTitle": "Pradosh Vrat Rules",
+      "rulesIntro": "Devotees can follow these common rules while observing Pradosh Vrat:",
+      "rulesList": [
+        {
+          "text": "Observe the fast on Trayodashi tithi (twice every month)."
+        },
+        {
+          "text": "Perform the puja during Pradosh Kaal (around sunset)."
+        },
+        {
+          "text": "Worship Lord Shiva with water, milk and Bilva leaves."
+        },
+        {
+          "text": "Follow a sattvic diet, if not keeping a complete fast."
+        },
+        {
+          "text": "Read or listen to the Pradosh Vrat Katha."
+        },
+        {
+          "text": "Break the fast after the puja, as per your tradition."
+        }
+      ],
+      "significanceTitle": "Significance of Pradosh Vrat",
+      "significanceText": "Pradosh Vrat holds great religious and spiritual importance in Hindu tradition. It is dedicated to Lord Shiva and is considered a powerful time for prayer and self-discipline.\n\nDevotees believe that worshipping Shiva during Pradosh Kaal helps in removing obstacles, bringing mental peace and maintaining balance in life.\n\nIt is also regarded as a time for inner purification, devotion and seeking the grace of Lord Shiva.",
+      "benefitsTitle": "Benefits of Observing Pradosh Vrat",
+      "benefitsList": [
+        {
+          "text": "Helps remove difficulties and recurring obstacles."
+        },
+        {
+          "text": "Brings peace, positivity and emotional balance."
+        },
+        {
+          "text": "Supports good health and overall well-being."
+        },
+        {
+          "text": "Promotes harmony and happiness in family life."
+        },
+        {
+          "text": "Strengthens devotion towards Lord Shiva."
+        },
+        {
+          "text": "Encourages self-discipline and a simple, mindful lifestyle."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "When is Pradosh Vrat observed?",
+          "a": "Pradosh Vrat is observed on the Trayodashi tithi (13th day) of both the Shukla Paksha and Krishna Paksha. The puja is performed during Pradosh Kaal, around sunset."
+        },
+        {
+          "q": "How many Pradosh Vrat occur in a month?",
+          "a": "Pradosh Vrat is observed twice every month, once in Shukla Paksha and once in Krishna Paksha."
+        },
+        {
+          "q": "What is Pradosh Kaal?",
+          "a": "Pradosh Kaal is the evening time around sunset, approximately 1.5 hours before and after sunset. It is considered highly auspicious for Shiva worship."
+        },
+        {
+          "q": "Can we eat during Pradosh Vrat?",
+          "a": "Devotees who are not keeping a complete fast can follow a sattvic diet. Children, elderly people and those who are unwell can follow a simplified fast according to their health and needs."
+        },
+        {
+          "q": "What are the benefits of observing Pradosh Vrat?",
+          "a": "Observing Pradosh Vrat with devotion is believed to help remove difficulties and recurring obstacles, bring peace and emotional balance, and strengthen devotion towards Lord Shiva."
+        }
+      ]
+    },
+    {
+      "show": true,
+      "seoTitle": "Sankashti Chaturthi: Date, Moonrise & Puja Vidhi | Hindu.International",
+      "seoDescription": "Upcoming Sankashti Chaturthi date and moonrise time for your city, with Ganesha puja vidhi, vrat rules, samagri, Vrat Katha and significance.",
+      "tone": "maroon",
+      "heroImageAlt": "Lord Ganesha with modak and hibiscus flowers before a temple by the river",
+      "upcomingImage": "assets/images/vrat/sankashti-diya.jpg",
+      "aboutImage": "assets/images/vrat/sankashti-about.jpg",
+      "samagriImage": "assets/images/vrat/sankashti-samagri.jpg",
+      "doTitle": "What to Do",
+      "avoidTitle": "What to Avoid",
+      "samagriIntro": "Keep these common items ready before starting the puja:",
+      "rulesNote": "Children, elderly people and those who are unwell may follow a simplified fast according to their health and needs.",
+      "rulesNoteItalic": true,
+      "benefitsIntro": "Observing Sankashti Chaturthi with devotion is believed to offer several benefits, such as:",
+      "faqTitle": "Frequently Asked Questions",
+      "styles": [],
+      "slug": "sankashti-chaturthi",
+      "vrat": "sankashti",
+      "name": "Sankashti Chaturthi",
+      "heroTitle": "Sankashti Chaturthi: Date,\nSignificance, Puja Vidhi and Rituals",
+      "heroText": "Sankashti Chaturthi is a special fast dedicated to Lord Ganesha. It is observed on the Krishna Paksha Chaturthi of every lunar month. Devotees keep this fast to seek the blessings of Lord Ganesha for the removal of obstacles, relief from difficulties and overall well-being.",
+      "heroImage": "assets/images/vrat/sankashti-hero.jpg",
+      "upcomingTitle": "Upcoming Sankashti Chaturthi",
+      "upcomingIntro": "Check the date and important timings of the upcoming Sankashti Chaturthi according to your location.",
+      "upcomingRows": [
+        {
+          "label": "Sankashti Chaturthi (Month)",
+          "auto": "month",
+          "value": ""
+        },
+        {
+          "label": "Date",
+          "auto": "date",
+          "value": ""
+        },
+        {
+          "label": "Day",
+          "auto": "day",
+          "value": ""
+        },
+        {
+          "label": "Chaturthi Tithi Begins",
+          "auto": "tithiStart",
+          "value": ""
+        },
+        {
+          "label": "Chaturthi Tithi Ends",
+          "auto": "tithiEnd",
+          "value": ""
+        },
+        {
+          "label": "Moonrise Time",
+          "auto": "moonrise",
+          "value": ""
+        },
+        {
+          "label": "Vrat Parana Time",
+          "auto": "afterMoonrise",
+          "value": ""
+        }
+      ],
+      "upcomingNote": "Note: Sankashti Chaturthi dates and Moonrise time may differ by location. Always check the Panchang for your city.",
+      "aboutTitle": "Significance of Sankashti Chaturthi",
+      "aboutText": "Sankashti Chaturthi is considered very important for worshipping Lord Ganesha, the remover of obstacles. It is believed that observing this fast with devotion helps in getting relief from problems, delays and difficulties in life.\n\nThe word “Sankashti” means to remove suffering or troubles. Devotees observe this vrat to seek the blessings of Lord Ganesha for peace, success and a smooth path in personal and professional life.",
+      "vidhiTitle": "Sankashti Chaturthi Puja Vidhi",
+      "vidhiIntro": "Follow these simple steps to perform the puja at home:",
+      "vidhiSteps": [
+        {
+          "text": "Observe a fast on the Chaturthi tithi."
+        },
+        {
+          "text": "Take a bath and wear clean clothes."
+        },
+        {
+          "text": "Clean the puja area and set up a picture or idol of Lord Ganesha."
+        },
+        {
+          "text": "Offer flowers, Durva grass (doob) and modak."
+        },
+        {
+          "text": "Light a diya and incense sticks."
+        },
+        {
+          "text": "Chant “Om Gan Ganapataye Namah” with devotion."
+        },
+        {
+          "text": "Read the Sankashti Chaturthi Vrat Katha."
+        },
+        {
+          "text": "Offer Aarti and complete the puja."
+        }
+      ],
+      "doAvoidTitle": "What to Do and Avoid on Sankashti Chaturthi",
+      "doList": [
+        {
+          "text": "Observe the fast with faith and devotion."
+        },
+        {
+          "text": "Worship Lord Ganesha and offer Durva grass and modak."
+        },
+        {
+          "text": "Read or listen to the Sankashti Chaturthi Vrat Katha."
+        },
+        {
+          "text": "Break the fast after seeing the moon."
+        },
+        {
+          "text": "Maintain a positive and calm mindset."
+        }
+      ],
+      "avoidList": [
+        {
+          "text": "Avoid non-vegetarian food and alcohol."
+        },
+        {
+          "text": "Avoid anger, arguments and negative thoughts."
+        },
+        {
+          "text": "Avoid harming any living being."
+        },
+        {
+          "text": "Avoid unnecessary distractions."
+        },
+        {
+          "text": "Do not break the fast before moonrise."
+        }
+      ],
+      "samagriTitle": "Sankashti Chaturthi Puja Samagri",
+      "samagriList": [
+        {
+          "text": "Idol or picture of Lord Ganesha"
+        },
+        {
+          "text": "Durva grass (doob)"
+        },
+        {
+          "text": "Modak or other sweets"
+        },
+        {
+          "text": "Flowers (especially red or yellow)"
+        },
+        {
+          "text": "Fruits"
+        },
+        {
+          "text": "Diya and ghee or oil"
+        },
+        {
+          "text": "Incense sticks"
+        },
+        {
+          "text": "Kumkum and turmeric"
+        },
+        {
+          "text": "Akshat (unbroken rice)"
+        },
+        {
+          "text": "Aarti plate and Prasad"
+        }
+      ],
+      "kathaTitle": "Sankashti Chaturthi Vrat Katha",
+      "kathaText": "According to a popular Vrat Katha, once Lord Ganesha removed the difficulties of a devotee who was going through continuous troubles. Pleased with his faith and devotion, Lord Ganesha blessed him with peace, success and a problem-free life.\n\nThe Katha teaches that worshipping Lord Ganesha on Sankashti Chaturthi with a pure heart helps in overcoming obstacles and brings positivity, confidence and stability in life.",
+      "rulesTitle": "Sankashti Chaturthi Vrat Rules",
+      "rulesIntro": "Devotees can follow these general rules while observing Sankashti Chaturthi:",
+      "rulesList": [
+        {
+          "text": "Keep a full fast or take only fruits and permitted fasting food."
+        },
+        {
+          "text": "Worship Lord Ganesha with Durva grass and modak."
+        },
+        {
+          "text": "Read or listen to the Sankashti Chaturthi Vrat Katha."
+        },
+        {
+          "text": "See the moon in the evening and then break the fast (Parana)."
+        },
+        {
+          "text": "Follow the vrat with devotion and a calm mind."
+        }
+      ],
+      "significanceTitle": "Significance of Sankashti Chaturthi",
+      "significanceText": "Sankashti Chaturthi holds great religious importance in Hindu tradition. It is dedicated to Lord Ganesha, who is known as the Vighnaharta, the remover of obstacles.\n\nDevotees believe that observing this fast helps them overcome challenges, gain clarity in decisions and bring stability in life. It is also considered a time for self-discipline, devotion and maintaining a positive mindset.",
+      "benefitsTitle": "Benefits of Observing Sankashti Chaturthi",
+      "benefitsList": [
+        {
+          "text": "Helps in removing obstacles and difficulties."
+        },
+        {
+          "text": "Brings peace of mind and reduces stress."
+        },
+        {
+          "text": "Encourages focus, discipline and positive thinking."
+        },
+        {
+          "text": "Supports success in personal and professional life."
+        },
+        {
+          "text": "Strengthens faith and devotion towards Lord Ganesha."
+        },
+        {
+          "text": "Promotes overall well-being and harmony in life."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "When is Sankashti Chaturthi observed?",
+          "a": "Sankashti Chaturthi is observed on the Krishna Paksha Chaturthi of every lunar month."
+        },
+        {
+          "q": "How is Sankashti Chaturthi different from other Chaturthi?",
+          "a": "Sankashti Chaturthi falls on the Krishna Paksha Chaturthi, and its fast is broken after seeing the moon in the evening. The word “Sankashti” means to remove suffering or troubles."
+        },
+        {
+          "q": "Do we have to see the moon to complete the fast?",
+          "a": "Yes. Devotees see the moon in the evening and then break the fast (Parana). The fast should not be broken before moonrise."
+        },
+        {
+          "q": "What is offered to Lord Ganesha on this day?",
+          "a": "Devotees offer flowers, Durva grass (doob) and modak to Lord Ganesha, light a diya and incense sticks, and offer Aarti."
+        },
+        {
+          "q": "What are the benefits of observing Sankashti Chaturthi?",
+          "a": "Observing Sankashti Chaturthi with devotion is believed to help remove obstacles and difficulties, bring peace of mind and strengthen faith and devotion towards Lord Ganesha."
+        }
+      ]
+    },
+    {
+      "show": true,
+      "seoTitle": "Masik Shivratri: Date, Nishita Kaal & Puja Vidhi | Hindu.International",
+      "seoDescription": "Upcoming Masik Shivratri date and puja time for your city, with Shiva puja vidhi, vrat rules, samagri, Vrat Katha, significance and benefits.",
+      "tone": "maroon",
+      "heroImageAlt": "Lord Shiva in meditation with a Shivling, trishul and moonlit temple",
+      "upcomingImage": "assets/images/vrat/shivratri-diya.jpg",
+      "aboutImage": "assets/images/vrat/shivratri-about.jpg",
+      "samagriImage": "assets/images/vrat/shivratri-samagri.jpg",
+      "doTitle": "What to Do",
+      "avoidTitle": "What to Avoid",
+      "samagriIntro": "Keep these common items ready before starting the puja:",
+      "rulesNote": "Children, elderly people and those who are unwell may follow a simplified fast according to their health and needs.",
+      "rulesNoteItalic": true,
+      "benefitsIntro": "Devotees observe Masik Shivratri for its religious and spiritual value. Some commonly believed benefits include:",
+      "faqTitle": "Frequently Asked Questions",
+      "styles": [],
+      "slug": "masik-shivratri",
+      "vrat": "shivratri",
+      "name": "Masik Shivratri",
+      "heroTitle": "Masik Shivratri: Date,\nSignificance, Puja Vidhi\nand Rituals",
+      "heroText": "Masik Shivratri is a monthly observance dedicated to Lord Shiva. It falls on the Chaturdashi Tithi of Krishna Paksha every month. Devotees observe this fast with worship and prayers to seek the blessings of Lord Shiva for peace, good health and prosperity.",
+      "heroImage": "assets/images/vrat/shivratri-hero.jpg",
+      "upcomingTitle": "Upcoming Masik Shivratri",
+      "upcomingIntro": "Check the date and important timings of the upcoming Masik Shivratri according to your location.",
+      "upcomingRows": [
+        {
+          "label": "Masik Shivratri (Month)",
+          "auto": "month",
+          "value": ""
+        },
+        {
+          "label": "Date",
+          "auto": "date",
+          "value": ""
+        },
+        {
+          "label": "Day",
+          "auto": "day",
+          "value": ""
+        },
+        {
+          "label": "Chaturdashi Tithi Begins",
+          "auto": "tithiStart",
+          "value": ""
+        },
+        {
+          "label": "Chaturdashi Tithi Ends",
+          "auto": "tithiEnd",
+          "value": ""
+        },
+        {
+          "label": "Fasting Date",
+          "auto": "date",
+          "value": ""
+        },
+        {
+          "label": "Puja Time",
+          "auto": "nishita",
+          "value": ""
+        }
+      ],
+      "upcomingNote": "Note: Masik Shivratri dates and puja timings may differ by location. Always check the Panchang for your city.",
+      "aboutTitle": "Significance of Masik Shivratri",
+      "aboutText": "Masik Shivratri has great spiritual importance in Hindu tradition. It is a monthly opportunity to worship Lord Shiva and seek His blessings.\n\nIt is believed that observing this vrat with devotion helps in purifying the mind, removing negative energies and bringing stability in life. Regular worship on Masik Shivratri is also considered beneficial for health, peace and overall well-being.",
+      "vidhiTitle": "Masik Shivratri Puja Vidhi",
+      "vidhiIntro": "Follow these simple steps to perform Masik Shivratri Puja at home:",
+      "vidhiSteps": [
+        {
+          "text": "Observe a fast on the Chaturdashi tithi."
+        },
+        {
+          "text": "Take a bath and wear clean clothes."
+        },
+        {
+          "text": "Clean the puja area and set up a Shiva Lingam or picture of Lord Shiva."
+        },
+        {
+          "text": "Offer water, milk, Bilva leaves and flowers."
+        },
+        {
+          "text": "Chant “Om Namah Shivaya” or other Shiva mantras."
+        },
+        {
+          "text": "Read the Masik Shivratri Vrat Katha."
+        },
+        {
+          "text": "Perform Aarti and offer Prasad."
+        },
+        {
+          "text": "Break the fast the next day, as per your tradition."
+        }
+      ],
+      "doAvoidTitle": "What to Do and Avoid on Masik Shivratri",
+      "doList": [
+        {
+          "text": "Worship Lord Shiva with full devotion."
+        },
+        {
+          "text": "Observe a fast or follow a simple sattvic diet."
+        },
+        {
+          "text": "Offer water, milk and Bilva leaves to the Shiva Lingam."
+        },
+        {
+          "text": "Chant “Om Namah Shivaya” and spend time in prayer."
+        },
+        {
+          "text": "Read the Masik Shivratri Vrat Katha."
+        },
+        {
+          "text": "Keep a calm and positive mindset."
+        }
+      ],
+      "avoidList": [
+        {
+          "text": "Avoid non-vegetarian food and alcohol."
+        },
+        {
+          "text": "Avoid anger, arguments and negative thoughts."
+        },
+        {
+          "text": "Avoid harming any living being."
+        },
+        {
+          "text": "Avoid unnecessary entertainment and distractions."
+        },
+        {
+          "text": "Do not break the fast before the prescribed time."
+        }
+      ],
+      "samagriTitle": "Masik Shivratri Puja Samagri",
+      "samagriList": [
+        {
+          "text": "Shiva Lingam or picture of Lord Shiva"
+        },
+        {
+          "text": "Water for Abhishek"
+        },
+        {
+          "text": "Milk, curd and honey"
+        },
+        {
+          "text": "Bilva leaves"
+        },
+        {
+          "text": "White flowers (or any available)"
+        },
+        {
+          "text": "Diya and ghee or oil"
+        },
+        {
+          "text": "Incense sticks"
+        },
+        {
+          "text": "Camphor"
+        },
+        {
+          "text": "Sandalwood paste"
+        },
+        {
+          "text": "Kumkum and Akshat"
+        },
+        {
+          "text": "Fruits and Prasad"
+        }
+      ],
+      "kathaTitle": "Masik Shivratri Vrat Katha",
+      "kathaText": "The Masik Shivratri Vrat Katha highlights the glory of Lord Shiva and the importance of observing this monthly fast.\n\nAccording to a popular story, a devotee once faced many difficulties in life. He observed the Shivratri fast with true faith, worshipped Lord Shiva and listened to the Vrat Katha. With Lord Shiva's blessings, his problems were resolved and he received peace and prosperity.\n\nThe Katha teaches that sincere devotion, self-discipline and regular worship of Lord Shiva can remove obstacles and bring positive changes in life.",
+      "rulesTitle": "Masik Shivratri Vrat Rules",
+      "rulesIntro": "Devotees can follow these general rules while observing Masik Shivratri:",
+      "rulesList": [
+        {
+          "text": "Observe the fast on the Chaturdashi Tithi of Krishna Paksha."
+        },
+        {
+          "text": "Begin the day with a bath and prayers."
+        },
+        {
+          "text": "Follow a complete fast or a simple vegetarian diet."
+        },
+        {
+          "text": "Worship Lord Shiva with water, milk and Bilva leaves."
+        },
+        {
+          "text": "Read or listen to the Masik Shivratri Vrat Katha."
+        },
+        {
+          "text": "Maintain a clean and peaceful environment."
+        },
+        {
+          "text": "Break the fast the next day, as per your family tradition."
+        }
+      ],
+      "significanceTitle": "Significance of Masik Shivratri",
+      "significanceText": "Masik Shivratri is a monthly reminder of devotion towards Lord Shiva. It helps devotees stay spiritually connected through regular worship and self-discipline.\n\nIt is believed to reduce stress, bring mental peace and strengthen faith. Observing this vrat also encourages a simple and balanced lifestyle.",
+      "benefitsTitle": "Benefits of Observing Masik Shivratri",
+      "benefitsList": [
+        {
+          "text": "Strengthens devotion towards Lord Shiva."
+        },
+        {
+          "text": "Helps in removing obstacles and difficulties."
+        },
+        {
+          "text": "Brings peace of mind and emotional balance."
+        },
+        {
+          "text": "Encourages self-discipline and positive thinking."
+        },
+        {
+          "text": "Supports good health and overall well-being."
+        },
+        {
+          "text": "Helps in maintaining harmony in personal and family life."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "When is Masik Shivratri observed?",
+          "a": "Masik Shivratri falls on the Chaturdashi Tithi of Krishna Paksha every month."
+        },
+        {
+          "q": "How is Masik Shivratri different from the annual Maha Shivratri?",
+          "a": "Masik Shivratri is a monthly observance on the Krishna Paksha Chaturdashi of every month, while Maha Shivratri is the main Shivratri, observed once a year."
+        },
+        {
+          "q": "What is the right way to observe Masik Shivratri fast?",
+          "a": "Begin the day with a bath and prayers, follow a complete fast or a simple vegetarian diet, worship Lord Shiva with water, milk and Bilva leaves, read the Vrat Katha and break the fast the next day as per your family tradition."
+        },
+        {
+          "q": "Can we eat during Masik Shivratri?",
+          "a": "Devotees can follow a complete fast or a simple vegetarian diet. Children, elderly people and those who are unwell may follow a simplified fast according to their health and needs."
+        },
+        {
+          "q": "What are the benefits of observing Masik Shivratri?",
+          "a": "Observing Masik Shivratri is believed to strengthen devotion towards Lord Shiva, help remove obstacles and difficulties, and bring peace of mind and emotional balance."
+        }
+      ]
+    },
+    {
+      "show": true,
+      "seoTitle": "Sankranti: Date, Punya Kaal & Puja Vidhi | Hindu.International",
+      "seoDescription": "Upcoming Sankranti date, Sankranti time and Punya Kaal for your city, with Surya puja vidhi, rules, samagri, Katha, significance and benefits.",
+      "tone": "maroon",
+      "heroImageAlt": "Rising Sun over the river with a kite, kalash, til laddoo and a temple",
+      "upcomingImage": "assets/images/vrat/sankranti-diya.jpg",
+      "aboutImage": "assets/images/vrat/sankranti-about.jpg",
+      "samagriImage": "assets/images/vrat/sankranti-samagri.jpg",
+      "doTitle": "What to Do",
+      "avoidTitle": "What to Avoid",
+      "samagriIntro": "Keep these common items ready before starting the puja:",
+      "rulesNote": "",
+      "rulesNoteItalic": true,
+      "benefitsIntro": "Observing Sankranti with faith and good deeds is believed to offer several spiritual and personal benefits, such as:",
+      "faqTitle": "Frequently Asked Questions",
+      "styles": [],
+      "slug": "sankranti",
+      "vrat": "sankranti",
+      "name": "Sankranti",
+      "heroTitle": "Sankranti: Date, Significance,\nPuja Vidhi and Rituals",
+      "heroText": "Sankranti is a sacred solar transition in Hindu tradition. It occurs when the Sun moves from one zodiac sign (Rashi) to another. It is considered an auspicious time for holy bath, charity, prayer and spiritual practices.",
+      "heroImage": "assets/images/vrat/sankranti-hero.jpg",
+      "upcomingTitle": "Upcoming Sankranti",
+      "upcomingIntro": "Check the date and important timings of the upcoming Sankranti according to your location.",
+      "upcomingRows": [
+        {
+          "label": "Sankranti Name",
+          "auto": "name",
+          "value": ""
+        },
+        {
+          "label": "Date",
+          "auto": "date",
+          "value": ""
+        },
+        {
+          "label": "Day",
+          "auto": "day",
+          "value": ""
+        },
+        {
+          "label": "Sankranti Time",
+          "auto": "sankrantiTime",
+          "value": ""
+        },
+        {
+          "label": "Sun's Transit",
+          "auto": "transit",
+          "value": ""
+        },
+        {
+          "label": "Punya Kaal",
+          "auto": "punyaKaal",
+          "value": ""
+        },
+        {
+          "label": "Maha Punya Kaal",
+          "auto": "mahaPunyaKaal",
+          "value": ""
+        }
+      ],
+      "upcomingNote": "Note: Sankranti timings may differ by location. Always check the Panchang for your city.",
+      "aboutTitle": "Significance of Sankranti",
+      "aboutText": "Sankranti marks the transition of the Sun into a new zodiac sign. It is considered a time of positive change, fresh energy and spiritual growth.\n\nThis day is believed to be highly auspicious for holy bath, charity (daan), prayer and good deeds. Each Sankranti has its own importance, with Makar Sankranti, Mesha Sankranti and Karka Sankranti being widely observed.",
+      "vidhiTitle": "Sankranti Puja Vidhi",
+      "vidhiIntro": "Follow these simple steps to perform Sankranti Puja at home:",
+      "vidhiSteps": [
+        {
+          "text": "Wake up early and take a holy bath."
+        },
+        {
+          "text": "Clean the puja area and set up a place for worship."
+        },
+        {
+          "text": "Offer water to the Sun (Arghya) with devotion."
+        },
+        {
+          "text": "Worship Lord Surya and your chosen deity."
+        },
+        {
+          "text": "Offer til (sesame), jaggery, fruits and flowers."
+        },
+        {
+          "text": "Read or listen to the Sankranti Katha."
+        },
+        {
+          "text": "Perform Aarti and offer Prasad."
+        },
+        {
+          "text": "Do charity or donate food, clothes or grains to the needy."
+        }
+      ],
+      "doAvoidTitle": "What to Do and Avoid on Sankranti",
+      "doList": [
+        {
+          "text": "Take a holy bath, preferably in a river, lake or at home with clean water."
+        },
+        {
+          "text": "Offer Arghya to the Sun."
+        },
+        {
+          "text": "Perform puja with faith and devotion."
+        },
+        {
+          "text": "Do charity, such as food, clothes, til and jaggery."
+        },
+        {
+          "text": "Eat simple, sattvic and seasonal food."
+        },
+        {
+          "text": "Spend time in prayer and positive thoughts."
+        }
+      ],
+      "avoidList": [
+        {
+          "text": "Avoid non-vegetarian food and alcohol."
+        },
+        {
+          "text": "Avoid anger, arguments and negative behaviour."
+        },
+        {
+          "text": "Avoid harming any living being."
+        },
+        {
+          "text": "Avoid laziness and unnecessary distractions."
+        },
+        {
+          "text": "Do not skip charity or good deeds, if possible."
+        }
+      ],
+      "samagriTitle": "Sankranti Puja Samagri",
+      "samagriList": [
+        {
+          "text": "Idol or picture of Lord Surya"
+        },
+        {
+          "text": "Water (for Arghya)"
+        },
+        {
+          "text": "Til (sesame seeds)"
+        },
+        {
+          "text": "Jaggery (gud)"
+        },
+        {
+          "text": "Fruits and seasonal offerings"
+        },
+        {
+          "text": "Flowers"
+        },
+        {
+          "text": "Diya and ghee or oil"
+        },
+        {
+          "text": "Incense sticks"
+        },
+        {
+          "text": "Kumkum and Akshat"
+        },
+        {
+          "text": "Prasad (til-gud, etc.)"
+        }
+      ],
+      "kathaTitle": "Sankranti Vrat Katha",
+      "kathaText": "Sankranti Vrat Katha is associated with the glory of Lord Surya and the importance of this auspicious time.\n\nVarious stories mention how devotees worshipped the Sun God on Sankranti and received His blessings for health, prosperity and success.\n\nReading or listening to the Sankranti Katha with devotion helps in understanding the spiritual meaning of the day and inspires one to follow a path of good deeds and charity.",
+      "rulesTitle": "Sankranti Vrat Rules",
+      "rulesIntro": "Devotees can follow these general rules while observing Sankranti:",
+      "rulesList": [
+        {
+          "text": "Observe purity and cleanliness throughout the day."
+        },
+        {
+          "text": "Take a holy bath, preferably during the Punya Kaal."
+        },
+        {
+          "text": "Offer Arghya to the Sun with devotion."
+        },
+        {
+          "text": "Follow a simple vegetarian diet."
+        },
+        {
+          "text": "Perform charity as per your ability."
+        },
+        {
+          "text": "Read or listen to the Sankranti Katha."
+        },
+        {
+          "text": "Follow your family and regional traditions."
+        }
+      ],
+      "significanceTitle": "Significance of Sankranti",
+      "significanceText": "Sankranti is considered a time of new beginnings and positive change. It is connected with the Sun's journey and is believed to bring energy, confidence and balance in life.\n\nIt also marks important seasonal changes and is celebrated in different forms across India, such as Makar Sankranti, Pongal, Uttarayan and Bihu.",
+      "benefitsTitle": "Benefits of Observing Sankranti",
+      "benefitsList": [
+        {
+          "text": "Brings positive energy and a fresh start."
+        },
+        {
+          "text": "Encourages charity, kindness and helping others."
+        },
+        {
+          "text": "Supports good health and overall well-being."
+        },
+        {
+          "text": "Promotes discipline and a balanced lifestyle."
+        },
+        {
+          "text": "Helps in removing negativity and mental stress."
+        },
+        {
+          "text": "Strengthens faith and gratitude towards nature and the Sun."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "What is Sankranti?",
+          "a": "Sankranti is a sacred solar transition in Hindu tradition. It occurs when the Sun moves from one zodiac sign (Rashi) to another."
+        },
+        {
+          "q": "How many Sankranti occur in a year?",
+          "a": "The Sun moves through twelve zodiac signs in a year, so there are twelve Sankrantis in a year, one for each Rashi."
+        },
+        {
+          "q": "Why is Makar Sankranti the most popular?",
+          "a": "Makar Sankranti is one of the most widely observed Sankrantis. It also marks important seasonal changes and is celebrated in different forms across India, such as Pongal, Uttarayan and Bihu."
+        },
+        {
+          "q": "What is the best time to take a holy bath on Sankranti?",
+          "a": "The holy bath is preferably taken during the Punya Kaal. Sankranti timings may differ by location, so check the Punya Kaal for your city above."
+        },
+        {
+          "q": "What are the benefits of observing Sankranti?",
+          "a": "Observing Sankranti with faith and good deeds is believed to bring positive energy and a fresh start, encourage charity and kindness, and support good health and overall well-being."
+        }
+      ]
+    }
+  ]
+}

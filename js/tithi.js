@@ -711,20 +711,29 @@
     '</div>';
   }
 
+  /* Each vrat card opens its own page (Admin → Tithi & Vrat pages), e.g. /ekadashi */
+  var VRAT_PAGE = { ekadashi: 'ekadashi', purnima: 'purnima', amavasya: 'amavasya', pradosh: 'pradosh-vrat', sankashti: 'sankashti-chaturthi', shivratri: 'masik-shivratri', sankranti: 'sankranti' };
+  (function () {
+    var vp = (window.SITE_CONTENT || {}).vratPages;
+    (vp && Array.isArray(vp.items) ? vp.items : []).forEach(function (p) {
+      if (p && p.vrat && p.slug && p.show !== false && /^[a-z0-9-]+$/.test(p.slug)) VRAT_PAGE[p.vrat] = p.slug;
+    });
+  })();
+
   function renderVrats() {
     $('tu-vrats').innerHTML = VRATS.map(function (v) {
       var n = nextOf(v.dates);
-      return '<li><button type="button" class="tu-vc tu-vc--' + v.key + '" data-vrat="' + v.key + '">' +
+      return '<li><a class="tu-vc tu-vc--' + v.key + '" href="' + VRAT_PAGE[v.key] + '">' +
         '<span class="tu-vc__icon"><img src="assets/images/tithi/vr-' + v.key + '.png?v=2" width="190" height="144" alt=""></span>' +
         '<b class="tu-vc__name">' + esc(v.name) + '</b><span class="tu-vc__next">Next: ' + (n ? esc(fmt(n.date)) : '—') + '</span>' +
-        '<i class="tu-vc__go">' + icon('t-arrow') + '</i></button></li>';
+        '<i class="tu-vc__go">' + icon('t-arrow') + '</i></a></li>';
     }).join('');
     $('tu-vlist').innerHTML = VRATS.map(function (v) {
       var n = nextOf(v.dates);
-      return '<li><button type="button" data-vrat="' + v.key + '">' +
+      return '<li><a href="' + VRAT_PAGE[v.key] + '">' +
         '<img src="assets/images/tithi/' + v.icon + '" width="112" height="96" alt="">' +
         '<b>' + esc(v.name) + ' ' + YEARS + '</b><small>Next: ' + (n ? esc(fmt(n.date)) : '—') + '</small>' +
-        icon('t-arrow') + '</button></li>';
+        icon('t-arrow') + '</a></li>';
     }).join('');
   }
 

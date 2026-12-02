@@ -43,7 +43,8 @@ $contentTime = max(
     (int) @filemtime(CONTENT_DIR . '/content.json'),
     (int) @filemtime(CONTENT_DIR . '/services.default.json'),
     (int) @filemtime(CONTENT_DIR . '/jyotirlinga.default.json'),
-    (int) @filemtime(CONTENT_DIR . '/jaap.default.json')
+    (int) @filemtime(CONTENT_DIR . '/jaap.default.json'),
+    (int) @filemtime(CONTENT_DIR . '/vrat-pages.default.json')
 );
 
 $urls = [];
@@ -83,6 +84,17 @@ foreach ($content['jaapServices']['items'] ?? [] as $jaap) {
         continue;
     }
     $slug = (string) ($jaap['slug'] ?? '');
+    if (!preg_match('/^[a-z0-9-]+$/', $slug)) {
+        continue;
+    }
+    $urls[] = [SITEMAP_ORIGIN . '/' . $slug, $contentTime];
+}
+
+foreach ($content['vratPages']['items'] ?? [] as $vrat) {
+    if (!is_array($vrat) || ($vrat['show'] ?? true) === false) {
+        continue;
+    }
+    $slug = (string) ($vrat['slug'] ?? '');
     if (!preg_match('/^[a-z0-9-]+$/', $slug)) {
         continue;
     }

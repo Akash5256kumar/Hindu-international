@@ -36,6 +36,8 @@ final class ContentStore
     private const JYOTIRLINGA_DEFAULT = CONTENT_DIR . '/jyotirlinga.default.json';
     /** Starting content for the Jaap & Paath pages, used until the admin saves its own */
     private const JAAP_DEFAULT = CONTENT_DIR . '/jaap.default.json';
+    /** Starting content for the Tithi & Vrat pages (Ekadashi, Purnima …), used until the admin saves its own */
+    private const VRAT_DEFAULT = CONTENT_DIR . '/vrat-pages.default.json';
     /** Starting content for the Home page sections, used until the admin saves its own */
     private const HOME_DEFAULT = CONTENT_DIR . '/home.default.json';
     /** Starting content for the About page, used until the admin saves its own */
@@ -145,6 +147,15 @@ final class ContentStore
                     $jaap
                 );
                 $data['jaapServices']['items'] = self::upgradeJaapPages($data['jaapServices']['items'] ?? [], $jaap);
+            }
+        }
+        if (is_file(self::VRAT_DEFAULT)) {
+            $vrat = json_decode((string) file_get_contents(self::VRAT_DEFAULT), true);
+            if (is_array($vrat)) {
+                $saved = isset($data['vratPages']) && is_array($data['vratPages']) ? $data['vratPages'] : ['items' => []];
+                $saved = self::addNewDefaults($saved, $vrat);
+                $saved['style'] = self::deepMerge(is_array($saved['style'] ?? null) ? $saved['style'] : [], $vrat['style'] ?? []);
+                $data['vratPages'] = $saved;
             }
         }
         foreach (['home' => self::HOME_DEFAULT, 'about' => self::ABOUT_DEFAULT, 'howPage' => self::HOW_DEFAULT, 'contactPage' => self::CONTACT_DEFAULT] as $page => $file) {

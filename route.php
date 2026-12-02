@@ -165,6 +165,16 @@ if ($slug !== '') {
             ]);
         }
     }
+    foreach ($items('vratPages') as $v) {
+        if (($v['slug'] ?? '') === $slug) {
+            route_page('vrat.html', 200, [
+                'title' => route_text($v['seoTitle'] ?? '') ?: route_text($v['name'] ?? '') . ': Date, Significance & Puja Vidhi | ' . ROUTE_SITE,
+                'description' => route_text($v['seoDescription'] ?? '') ?: ($v['heroText'] ?? ''),
+                'url' => $url,
+                'image' => $v['heroImage'] ?? '',
+            ]);
+        }
+    }
     /* an old address typed directly (e.g. /pandit-booking) */
     foreach (['service', 'jyotirlinga'] as $type) {
         if (isset($redirects[$type][$slug]) && is_string($redirects[$type][$slug])) {
