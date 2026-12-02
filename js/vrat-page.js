@@ -117,17 +117,19 @@
   function longDate(iso) { var d = dateOf(iso); return d.getUTCDate() + ' ' + MON[d.getUTCMonth()] + ' ' + d.getUTCFullYear(); }
   function weekday(iso) { return WD[dateOf(iso).getUTCDay()]; }
 
-  function nextOccurrence(key, place) {
+  function nextOccurrence(key, place, fromIso) {
     var P = window.Panchang, V = window.PanchangVrats;
     if (!P || !V) return null;
     var today = P.localDate(new Date(), place.tz);
-    var from = isoOf(today);
-    var end = new Date(Date.UTC(today.y, today.m - 1, today.d + 75));
-    var start = new Date(Date.UTC(today.y, today.m - 1, today.d - 2));
+    var todayIso = isoOf(today);
+    var from = fromIso && fromIso > todayIso ? fromIso : todayIso;
+    var f = from.split('-');
+    var start = new Date(Date.UTC(+f[0], +f[1] - 1, +f[2] - 2));
+    var end = new Date(Date.UTC(+f[0], +f[1] - 1, +f[2] + 75));
     var all = V.list(place, start.toISOString().slice(0, 10), end.toISOString().slice(0, 10));
     var now = new Date();
     var found = (all[key] || []).filter(function (x) {
-      return x.date >= from || (x.type === 'ekadashi' && x.parana && x.parana.end > now);
+      return x.date >= from || (from === todayIso && x.type === 'ekadashi' && x.parana && x.parana.end > now);
     })[0];
     return found || null;
   }
@@ -166,8 +168,6 @@
     }
   }
 
-  var OCC;   /* the next date, worked out once */
-
   /* ---------- sections ---------- */
   function show(box, on) { box.hidden = !on; return on; }
 
@@ -192,34 +192,205 @@
     box.appendChild(inner);
   }
 
+  /* ---------- Your location + date (demo designs: ?demo=1, 2 or 3) ---------- */
+  var DEMO = (location.search.match(/[?&]demo=([123])\b/) || [])[1] || '';
+  var PICK = { place: null, from: '' };   /* from: '' = today */
+  var BROWSER_TZ = (function () { try { var z = Intl.DateTimeFormat().resolvedOptions().timeZone || 'Asia/Kolkata'; return z === 'Asia/Calcutta' ? 'Asia/Kolkata' : z; } catch (e) { return 'Asia/Kolkata'; } })();
+  function getJSON(url) { return fetch(url, { headers: { Accept: 'application/json' } }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); }
+  function savePlace(p) { try { localStorage.setItem('tu-place', JSON.stringify(p)); } catch (e) { /* storage blocked */ } }
+  function shortDate(iso) { var d = dateOf(iso); return d.getUTCDate() + ' ' + MON[d.getUTCMonth()].slice(0, 3) + ' ' + d.getUTCFullYear(); }
+  var ICON = {
+    pin: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>',
+    cal: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
+    gps: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>',
+    down: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>'
+  };
+
+  /* builds the control; onChange() redraws the table */
+  function picker(onChange) {
+    var wrap = el('div', 'vp-pick vp-pick--d' + DEMO);
+    var today = window.Panchang ? isoOf(window.Panchang.localDate(new Date(), PICK.place.tz)) : '';
+    var labels = DEMO === '2' ? ['Location', 'From date'] : ['Your Location', 'Check Date'];
+
+    var locBox = el('div', 'vp-pick__item vp-pick__item--loc');
+    locBox.innerHTML = '<span class="vp-pick__ico">' + ICON.pin + '</span>';
+    var locTxt = el('span', 'vp-pick__txt');
+    locTxt.appendChild(el('small', null, labels[0]));
+    var locBtn = el('button', 'vp-pick__btn');
+    locBtn.type = 'button';
+    locBtn.setAttribute('aria-haspopup', 'dialog');
+    locBtn.setAttribute('aria-expanded', 'false');
+    locTxt.appendChild(locBtn);
+    locBox.appendChild(locTxt);
+
+    var dateBox = el('label', 'vp-pick__item vp-pick__item--date');
+    dateBox.innerHTML = '<span class="vp-pick__ico">' + ICON.cal + '</span>';
+    var dateTxt = el('span', 'vp-pick__txt');
+    dateTxt.appendChild(el('small', null, labels[1]));
+    var dateShow = el('span', 'vp-pick__val');
+    dateTxt.appendChild(dateShow);
+    dateBox.appendChild(dateTxt);
+    var input = el('input', 'vp-pick__date');
+    input.type = 'date';
+    input.setAttribute('aria-label', 'Show the date on or after this day');
+    if (today) { input.min = today; input.value = PICK.from || today; }
+    dateBox.appendChild(input);
+
+    function paint() {
+      locBtn.innerHTML = '';
+      locBtn.appendChild(document.createTextNode(placeLabel(PICK.place)));
+      locBtn.insertAdjacentHTML('beforeend', ICON.down);
+      dateShow.innerHTML = '';
+      dateShow.appendChild(document.createTextNode(PICK.from && PICK.from !== today ? shortDate(PICK.from) : 'Today, ' + (today ? shortDate(today) : '')));
+      dateShow.insertAdjacentHTML('beforeend', ICON.down);
+    }
+    input.addEventListener('change', function () { PICK.from = input.value || ''; paint(); onChange(); });
+    dateBox.addEventListener('click', function (e) {
+      if (e.target === input) return;
+      try { input.showPicker(); } catch (er) { input.focus(); }
+    });
+
+    /* city search: current location (GPS) or any city */
+    var pop = el('div', 'vp-pop');
+    pop.hidden = true;
+    pop.setAttribute('role', 'dialog');
+    pop.setAttribute('aria-label', 'Choose your location');
+    var gps = el('button', 'vp-pop__gps');
+    gps.type = 'button';
+    gps.innerHTML = ICON.gps;
+    gps.appendChild(document.createTextNode('Use my current location'));
+    var q = el('input', 'vp-pop__q');
+    q.type = 'search';
+    q.placeholder = 'Search city, e.g. Varanasi, London';
+    q.setAttribute('aria-label', 'Search any city, town or country');
+    var ul = el('ul', 'vp-pop__list');
+    var msg = el('p', 'vp-pop__msg');
+    pop.appendChild(gps); pop.appendChild(q); pop.appendChild(ul); pop.appendChild(msg);
+    locBox.appendChild(pop);
+
+    function setPlace(p) {
+      PICK.place = p;
+      savePlace(p);
+      paint();
+      onChange();
+    }
+    function close() { pop.hidden = true; locBtn.setAttribute('aria-expanded', 'false'); }
+    locBtn.addEventListener('click', function () {
+      pop.hidden = !pop.hidden;
+      locBtn.setAttribute('aria-expanded', pop.hidden ? 'false' : 'true');
+      if (!pop.hidden) { q.value = ''; ul.innerHTML = ''; msg.textContent = ''; setTimeout(function () { q.focus(); }, 30); }
+    });
+    document.addEventListener('click', function (e) { if (!pop.hidden && !locBox.contains(e.target)) close(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !pop.hidden) { close(); locBtn.focus(); } });
+    var results = [], timer;
+    q.addEventListener('input', function () {
+      clearTimeout(timer);
+      var s = q.value.trim();
+      if (s.length < 2) { ul.innerHTML = ''; msg.textContent = ''; return; }
+      timer = setTimeout(function () {
+        msg.textContent = 'Searching…';
+        getJSON('panchang-place.php?q=' + encodeURIComponent(s)).then(function (r) {
+          if (q.value.trim() !== s) return;
+          results = r || [];
+          msg.textContent = results.length ? '' : 'No place found. Try a nearby bigger town.';
+          ul.innerHTML = '';
+          results.forEach(function (c, i) {
+            var li = el('li'), b = el('button', null, c.name);
+            b.type = 'button';
+            b.setAttribute('data-i', String(i));
+            b.appendChild(el('small', null, [c.region, c.country].filter(Boolean).join(', ')));
+            li.appendChild(b);
+            ul.appendChild(li);
+          });
+        }).catch(function () { msg.textContent = 'Search is not available right now. Please try again.'; });
+      }, 300);
+    });
+    ul.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-i]');
+      if (!b) return;
+      setPlace(results[+b.getAttribute('data-i')]);
+      close();
+    });
+    gps.addEventListener('click', function () { locate(true, function (p) { setPlace(p); close(); }, function (t) { msg.textContent = t; }); });
+
+    wrap.appendChild(locBox);
+    wrap.appendChild(dateBox);
+    paint();
+    wrap.repaint = paint;
+    return wrap;
+  }
+
+  /* GPS position → place (the town name comes from our list of places) */
+  function locate(manual, done, say) {
+    if (!navigator.geolocation) { if (manual) say('This browser cannot share location. Please search your city.'); return; }
+    if (manual) say('Finding your location…');
+    navigator.geolocation.getCurrentPosition(function (pos) {
+      var lat = +pos.coords.latitude.toFixed(4), lon = +pos.coords.longitude.toFixed(4);
+      var p = { name: 'Your location', country: '', lat: lat, lon: lon, tz: BROWSER_TZ, gps: true };
+      getJSON('panchang-place.php?lat=' + lat + '&lon=' + lon).then(function (c) {
+        if (c) { p.name = c.name; p.region = c.region; p.country = c.country; p.near = c.km > 8; if (c.tz) p.tz = c.tz; }
+        done(p);
+      }).catch(function () { done(p); });
+    }, function () { if (manual) say('Location permission was not given. Please search your city.'); },
+    { enableHighAccuracy: false, timeout: 15000, maximumAge: 600000 });
+  }
+
+  /* first visit: browser time zone at once, then the visitor's own location if allowed */
+  function autoPlace(apply) {
+    var saved = savedPlace();
+    if (saved && !saved.gps) return;
+    if (!saved && BROWSER_TZ !== 'Asia/Kolkata') {
+      getJSON('panchang-place.php?tz=' + encodeURIComponent(BROWSER_TZ)).then(function (c) { if (c && !savedPlace()) apply(c, false); }).catch(function () {});
+    }
+    function go() { locate(false, function (p) { apply(p, true); }, function () {}); }
+    if (navigator.permissions && navigator.permissions.query) {
+      navigator.permissions.query({ name: 'geolocation' }).then(function (s) { if (s.state !== 'denied') go(); }).catch(go);
+    } else go();
+  }
+
   function renderUpcoming(box, v, num) {
     var rows = list(v.upcomingRows).filter(function (r) { return str(r.label); });
     if (!show(box, !!(str(v.upcomingTitle) || rows.length))) return;
+    if (!box.isConnected) return;   /* first pass only checks whether the box shows */
     heading(box, num, str(v.upcomingTitle));
     if (str(v.upcomingIntro)) box.appendChild(el('p', 'vp-intro', str(v.upcomingIntro)));
+    if (!PICK.place) PICK.place = savedPlace() || FALLBACK;
     var body = el('div', 'vp-up');
     var table = el('dl', 'vp-up__table');
-    var place = savedPlace() || FALLBACK;
-    if (OCC === undefined) { try { OCC = nextOccurrence(str(v.vrat), place); } catch (e) { OCC = null; } }
-    var item = OCC;
-    rows.forEach(function (r) {
-      var val = str(r.value) || autoValue(str(r.auto), item, place) || 'See your local Panchang';
-      var row = el('div');
-      row.appendChild(el('dt', null, str(r.label) + ':'));
-      row.appendChild(el('dd', null, val));
-      table.appendChild(row);
-    });
+    function fill() {
+      var item = null;
+      try { item = nextOccurrence(str(v.vrat), PICK.place, PICK.from); } catch (e) { item = null; }
+      table.innerHTML = '';
+      rows.forEach(function (r) {
+        var val = str(r.value) || autoValue(str(r.auto), item, PICK.place) || 'See your local Panchang';
+        var row = el('div');
+        row.appendChild(el('dt', null, str(r.label) + ':'));
+        row.appendChild(el('dd', null, val));
+        table.appendChild(row);
+      });
+      return item;
+    }
+    var item = fill();
     body.appendChild(table);
     var img = image(v.upcomingImage, '', 'vp-up__img');
     if (img) body.appendChild(img); else body.classList.add('is-solo');
-    box.appendChild(body);
-    if (item) {
-      var loc = el('p', 'vp-up__place');
-      loc.appendChild(document.createTextNode('Timings shown for ' + placeLabel(place) + '. '));
-      var a = el('a', null, 'Change city');
-      a.href = 'tithi-utsav#tu-location';
-      loc.appendChild(a);
-      box.appendChild(loc);
+
+    if (DEMO) {
+      var pick = picker(fill);
+      if (DEMO === '2') box.appendChild(pick);
+      box.appendChild(body);
+      if (DEMO !== '2') box.appendChild(pick);
+      autoPlace(function (p, save) { PICK.place = p; if (save) savePlace(p); pick.repaint(); fill(); });
+    } else {
+      box.appendChild(body);
+      if (item) {
+        var loc = el('p', 'vp-up__place');
+        loc.appendChild(document.createTextNode('Timings shown for ' + placeLabel(PICK.place) + '. '));
+        var a = el('a', null, 'Change city');
+        a.href = 'tithi-utsav#tu-location';
+        loc.appendChild(a);
+        box.appendChild(loc);
+      }
     }
     if (str(v.upcomingNote)) box.appendChild(el('p', 'vp-note', str(v.upcomingNote)));
   }
@@ -366,6 +537,7 @@
     applyStyle(main, data.style);
     list(v.styles).filter(function (s) { return str(s.section) === 'all'; }).forEach(function (s) { applyStyle(main, s); });
     main.classList.add('vp-tone--' + (v.tone === 'navy' ? 'navy' : 'maroon'));
+    if (DEMO) main.classList.add('vp-demo', 'vp-demo--' + DEMO);
 
     renderHero(document.getElementById('vp-hero'), v);
     var renderers = {

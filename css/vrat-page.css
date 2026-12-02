@@ -242,3 +242,96 @@
 @media (prefers-reduced-motion: reduce) {
   .vp-faq__chev, .vp-faq__item { transition: none; }
 }
+
+/* ---------- FAQ corners: lotus pictures melt into the page (no box around them) ---------- */
+.vp-faq { padding-bottom: 84px; }
+.vp-faq__lotus {
+  width: 110px; height: 106px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 70% at 50% 60%, #000 50%, transparent 100%);
+          mask-image: radial-gradient(ellipse 70% 70% at 50% 60%, #000 50%, transparent 100%);
+}
+.vp-faq__lotus--left { background-position: left bottom; }
+.vp-faq__lotus--right { background-position: right bottom; }
+
+/* =====================================================================
+   DEMOS (?demo=1, 2, 3): location + date pickers and a wider
+   "What to Do and Avoid" box. The chosen one becomes the default.
+   ===================================================================== */
+.vp-pick { position: relative; display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0 0; }
+.vp-pick__item { position: relative; display: flex; align-items: center; gap: 10px; min-width: 0; cursor: pointer; }
+.vp-pick__ico { display: grid; place-items: center; flex: none; }
+.vp-pick__ico svg, .vp-pick__btn svg, .vp-pick__val svg, .vp-pop__gps svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.vp-pick__txt { display: grid; min-width: 0; }
+.vp-pick__txt small { font-size: .72rem; font-weight: 600; letter-spacing: .02em; color: #7A6656; }
+.vp-pick__btn, .vp-pick__val {
+  display: inline-flex; align-items: center; gap: 4px; padding: 0; border: 0; background: none; cursor: pointer;
+  font: inherit; font-size: .9rem; font-weight: 700; color: #2A1A12; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%;
+}
+.vp-pick__btn svg, .vp-pick__val svg { width: 14px; height: 14px; flex: none; color: var(--saffron-deep); }
+.vp-pick__date { position: absolute; inset: 0; opacity: 0; width: 100%; cursor: pointer; }
+.vp-pick__btn:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; border-radius: 6px; }
+.vp-pick__item--date:focus-within { outline: 3px solid var(--gold); outline-offset: 2px; }
+
+/* location search window */
+.vp-pop {
+  position: absolute; left: 0; top: calc(100% + 8px); z-index: 30; width: min(320px, 80vw); padding: 12px;
+  background: #FFFDF9; border: 1px solid #EBD3B6; border-radius: 14px; box-shadow: 0 16px 40px rgba(90, 50, 15, .18); cursor: default;
+}
+.vp-pop__gps { display: flex; align-items: center; gap: 8px; width: 100%; padding: 9px 10px; border: 1px solid #F1C9A6; border-radius: 10px; background: #FFF3E6; color: var(--saffron-deep); font: inherit; font-weight: 600; font-size: .88rem; cursor: pointer; }
+.vp-pop__gps svg { width: 18px; height: 18px; }
+.vp-pop__q { width: 100%; margin-top: 8px; padding: 9px 11px; border: 1px solid #E6D5BE; border-radius: 10px; font: inherit; font-size: .9rem; background: #fff; }
+.vp-pop__list { list-style: none; margin: 6px 0 0; padding: 0; max-height: 220px; overflow: auto; }
+.vp-pop__list button { display: block; width: 100%; padding: 8px 10px; border: 0; border-radius: 8px; background: none; text-align: left; font: inherit; font-size: .9rem; font-weight: 600; color: #2A1A12; cursor: pointer; }
+.vp-pop__list button:hover, .vp-pop__list button:focus-visible { background: #FDEEDD; }
+.vp-pop__list small { display: block; font-weight: 400; font-size: .76rem; color: #7A6656; }
+.vp-pop__msg { margin: 6px 2px 0; font-size: .8rem; color: #7A6656; }
+.vp-pop__msg:empty { display: none; }
+
+/* Demo 1 — one soft bar with two pill buttons (like the Tithi & Utsav banner) */
+.vp-pick--d1 { gap: 0; padding: 6px; border-radius: 999px; background: linear-gradient(90deg, #FFF1DF, #FDE7CF); border: 1px solid #F0D3B0; max-width: 92%; }
+.vp-pick--d1 .vp-pick__item { flex: 1 1 0; padding: 6px 14px 6px 6px; border-radius: 999px; }
+.vp-pick--d1 .vp-pick__item + .vp-pick__item { border-left: 1px solid #EBC9A4; border-radius: 0 999px 999px 0; }
+.vp-pick--d1 .vp-pick__ico { width: 34px; height: 34px; border-radius: 50%; background: #fff; color: var(--saffron-deep); box-shadow: 0 2px 6px rgba(200, 100, 30, .15); }
+.vp-pick--d1 .vp-pick__ico svg { width: 18px; height: 18px; }
+
+/* Demo 2 — two slim chips right under the intro, above the table */
+.vp-pick--d2 { margin: 0 0 12px; }
+.vp-pick--d2 .vp-pick__item { padding: 5px 14px 5px 5px; border-radius: 999px; background: #fff; border: 1.5px solid #F3B27C; }
+.vp-pick--d2 .vp-pick__ico { width: 28px; height: 28px; border-radius: 50%; background: linear-gradient(180deg, #F26B21, #C94708); color: #fff; }
+.vp-pick--d2 .vp-pick__ico svg { width: 15px; height: 15px; }
+.vp-pick--d2 .vp-pick__txt { display: flex; align-items: baseline; gap: 6px; }
+.vp-pick--d2 .vp-pick__txt small { font-size: .78rem; }
+
+/* Demo 3 — two small cards with round orange icons */
+.vp-pick--d3 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; max-width: 92%; }
+.vp-pick--d3 .vp-pick__item { padding: 10px 12px; border-radius: 14px; background: linear-gradient(180deg, #FFFFFF, #FFF5EA); border: 1px solid #EBD3B6; box-shadow: 0 4px 14px rgba(150, 90, 40, .08); }
+.vp-pick--d3 .vp-pick__item:hover { border-color: #F0B07A; }
+.vp-pick--d3 .vp-pick__ico { width: 38px; height: 38px; border-radius: 12px; background: linear-gradient(135deg, #FFB347, #E8590C); color: #fff; box-shadow: 0 4px 10px rgba(232, 89, 12, .3); }
+.vp-pick--d3 .vp-pick__ico svg { width: 20px; height: 20px; }
+
+/* wider "What to Do and Avoid" (demo 1: wider middle; 2: wider + roomy; 3: own full row of two big boxes) */
+.vp-demo--1 .vp-row--b { grid-template-columns: .92fr 1.45fr .82fr; }
+.vp-demo--2 .vp-row--b { grid-template-columns: .85fr 1.6fr .8fr; }
+.vp-demo--2 .vp-da { gap: 14px; }
+.vp-demo--2 .vp-da__col { padding: 14px 16px 16px; }
+.vp-demo--2 .vp-da .vp-dots { font-size: .92em; }
+.vp-demo--3 .vp-row--b { grid-template-columns: .9fr 1.6fr; }
+.vp-demo--3 .vp-row--b .vp-card--samagri { grid-column: 1 / -1; }
+.vp-demo--3 .vp-da .vp-dots { font-size: .94em; gap: 7px; }
+.vp-demo--3 .vp-da__col { padding: 14px 18px 16px; }
+.vp-demo--3 .vp-card--samagri .vp-dots { columns: 3; display: block; max-width: 78%; }
+.vp-demo--3 .vp-card--samagri .vp-dots li { break-inside: avoid; margin-bottom: 4px; }
+
+@media (max-width: 1100px) {
+  .vp-demo .vp-row--b { grid-template-columns: 1fr; }
+  .vp-demo .vp-row--b .vp-card--samagri { grid-column: auto; }
+  .vp-demo--3 .vp-da .vp-dots { columns: 1; }
+}
+@media (max-width: 680px) {
+  .vp-demo .vp-row--b { grid-template-columns: 1fr; }
+  .vp-demo--3 .vp-da .vp-dots, .vp-demo--3 .vp-card--samagri .vp-dots { columns: 1; }
+  .vp-pick--d1 { border-radius: 18px; max-width: none; }
+  .vp-pick--d1 .vp-pick__item { flex: 1 1 100%; }
+  .vp-pick--d1 .vp-pick__item + .vp-pick__item { border-left: 0; border-top: 1px solid #EBC9A4; border-radius: 0; }
+  .vp-pick--d3 { grid-template-columns: 1fr; max-width: none; }
+}
