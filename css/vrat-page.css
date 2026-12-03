@@ -423,7 +423,7 @@
 @media (max-width: 1100px) { .vp-more__track { grid-auto-columns: calc((100% - 2 * 18px) / 3); } }
 @media (max-width: 760px) {
   .vp-more__track { grid-auto-columns: 72%; column-gap: 14px; }
-  .vp-more--d2 .vp-more__track { grid-auto-columns: 74%; }
+  .vp-more--d2 .vp-more__track { grid-auto-columns: 72vw; }
   .vp-more__nav { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
