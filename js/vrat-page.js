@@ -627,13 +627,13 @@
 
     /* background: the picture, its lower part (river, ledge) behind the cards; its own diyas and bells
        are cut out so they stay in view: the diyas sit on a strip below the cards, the bells hang in the
-       top-right corner. ?anim=1 the diyas drift on the water, flames flicker, the water ripples, the bells
+       top-right corner. By default (demo 1) the diyas drift on the water, flames flicker, the water ripples, the bells
        swing, the lotus sways; ?anim=2 all of that, and petals drift down. */
     var bg = el('div', 'vp-more__bg');
     bg.setAttribute('aria-hidden', 'true');
     var style = (data && data.style) || {};
     var own = isMedia(str(style.moreBackground)) ? str(style.moreBackground) : '';
-    var anim = own ? '' : (location.search.match(/[?&]anim=([12])\b/) || [])[1] || '';
+    var anim = own ? '' : (location.search.match(/[?&]anim=([12])\b/) || [])[1] || '1';
     var art = el('div', 'vp-more__art');
     var IMG = 'assets/images/vrat/more-';
     function pos(n, b, W, H) { n.style.cssText = 'left:' + (b[0] / W * 100) + '%;top:' + (b[1] / H * 100) + '%;width:' + (b[2] / W * 100) + '%;height:' + (b[3] / H * 100) + '%'; return n; }
