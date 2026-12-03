@@ -338,40 +338,55 @@
 }
 
 /* ---------- Other Tithi & Vrat carousel (above the FAQ) ----------
-   Layers: .vp-more__bg (scene, haze, water, diyas) → cards (picture → frosted glass → text, badge) → arrows */
-.vp-more { position: relative; isolation: isolate; overflow: hidden; padding: 26px 0 30px; margin-bottom: 26px; background: #F8DCC6; }
+   Layers: .vp-more__bg (picture, water, sun, lotus, flames, bells, petals) → cards (picture → frosted glass → text, badge) → arrows */
+.vp-more { position: relative; isolation: isolate; overflow: hidden; box-sizing: border-box; padding: 26px 0 30px; margin-bottom: 26px; background: #F8DCC6; }
 .vp-more__bg { position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
 .vp-more__art { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
 .vp-more__art > * { position: absolute; }
 .vp-more__scene, .vp-more__ripple { left: 0; top: 0; width: 100%; height: 100%; display: block; }
 .vp-more__svg { position: absolute; width: 0; height: 0; }
-/* the water of the same picture, gently displaced */
-.vp-more__ripple { filter: url(#vp-ripple); -webkit-mask: linear-gradient(180deg, transparent 58%, #000 66%); mask: linear-gradient(180deg, transparent 58%, #000 66%); }
-/* the picture's own diyas, cut out: they drift on the water and bob */
-.vp-more__float img { display: block; width: 100%; height: 100%; }
-.vp-more__float--a { animation: vp-drift-a 18s ease-in-out infinite alternate, vp-bob 3.4s ease-in-out infinite; }
-.vp-more__float--b { animation: vp-drift-b 15s ease-in-out infinite alternate, vp-bob 3s ease-in-out -1.2s infinite; }
-@keyframes vp-drift-a { from { translate: -70px 0; } to { translate: 80px 0; } }
-@keyframes vp-drift-b { from { translate: -10px 0; } to { translate: 70px 0; } }
-@keyframes vp-bob { 0%, 100% { transform: translateY(0) rotate(-1.2deg); } 50% { transform: translateY(-2px) rotate(1.2deg); } }
-/* flame light: a warm glow over each real flame that flickers like a wick */
-.vp-more__flame { position: absolute; left: 50%; top: 22%; width: 70%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 214, 140, .75), rgba(255, 170, 70, .3) 40%, transparent 70%); mix-blend-mode: screen;
-  animation: vp-flicker 2.3s steps(1, end) infinite; }
-.vp-more__flame--big { left: auto; top: auto; translate: none; width: auto; }
-.vp-more__float--b .vp-more__flame { animation-delay: -.7s; }
-@keyframes vp-flicker { 0% { opacity: .85; } 12% { opacity: .6; } 20% { opacity: 1; } 33% { opacity: .7; } 47% { opacity: .95; } 58% { opacity: .65; } 71% { opacity: 1; } 86% { opacity: .75; } }
-/* the lotus sways on the ripples */
-.vp-more__lotus { transform-origin: 50% 85%; animation: vp-lotus 5s ease-in-out infinite; }
-@keyframes vp-lotus { 0%, 100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(-2px) rotate(1.2deg); } }
+/* the open water of the same picture, gently displaced (not near the diyas, flowers or lotus) */
+.vp-more__ripple { filter: url(#vp-ripple);
+  -webkit-mask: linear-gradient(180deg, transparent 58%, #000 61%, #000 74%, transparent 80%), linear-gradient(90deg, transparent 15%, #000 19%, #000 81%, transparent 84%);
+  -webkit-mask-composite: source-in;
+  mask: linear-gradient(180deg, transparent 58%, #000 61%, #000 74%, transparent 80%), linear-gradient(90deg, transparent 15%, #000 19%, #000 81%, transparent 84%);
+  mask-composite: intersect; }
 /* the setting sun breathes */
-.vp-more__sun { border-radius: 50%; background: radial-gradient(circle, rgba(255, 236, 180, .9), rgba(255, 190, 110, .35) 35%, transparent 68%);
+.vp-more__sun { border-radius: 50%; background: radial-gradient(circle, rgba(255, 240, 200, .95), rgba(255, 200, 120, .4) 30%, transparent 68%);
   mix-blend-mode: screen; animation: vp-sun 6s ease-in-out infinite; }
-@keyframes vp-sun { 0%, 100% { opacity: .55; transform: scale(.92); } 50% { opacity: 1; transform: scale(1.08); } }
-.vp-more__corner { position: absolute; top: 0; height: auto; }
-.vp-more__corner--bells { right: 0; transform-origin: 70% 0; }
-.vp-more--a3 .vp-more__corner--bells { animation: vp-breeze 7s ease-in-out infinite; }
-@keyframes vp-breeze { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(.7deg); } }
+@keyframes vp-sun { 0%, 100% { opacity: .5; transform: scale(.9); } 50% { opacity: 1; transform: scale(1.12); } }
+/* the lotus sways on the water */
+.vp-more__lotus { transform-origin: 50% 80%; animation: vp-lotus 5s ease-in-out infinite; }
+@keyframes vp-lotus { 0%, 100% { transform: rotate(-.8deg); } 50% { transform: translateY(-1px) rotate(.9deg); } }
+/* flames: the real flame sways from its wick and flickers; a warm light breathes around it */
+.vp-more__fl { transform-origin: 50% 96%; animation: vp-flame 1.9s ease-in-out infinite; }
+.vp-more__fl--2 { animation-duration: 1.6s; animation-delay: -.5s; }
+.vp-more__fl--3 { animation-duration: 2.1s; animation-delay: -1.1s; }
+.vp-more__fl--4 { animation-duration: 1.7s; animation-delay: -.8s; }
+@keyframes vp-flame {
+  0%, 100% { transform: scale(1, 1) skewX(0); }
+  20% { transform: scale(.97, 1.07) skewX(-3deg); }
+  40% { transform: scale(1.03, .97) skewX(2deg); }
+  60% { transform: scale(.98, 1.1) skewX(-1.5deg); }
+  80% { transform: scale(1.02, 1.01) skewX(3deg); }
+}
+.vp-more__glow { border-radius: 50%; background: radial-gradient(circle, rgba(255, 214, 140, .7), rgba(255, 170, 70, .25) 42%, transparent 70%);
+  mix-blend-mode: screen; animation: vp-flicker 2.3s steps(1, end) infinite; }
+.vp-more__glow--2 { animation-delay: -.7s; } .vp-more__glow--3 { animation-delay: -1.4s; } .vp-more__glow--4 { animation-delay: -1.9s; }
+@keyframes vp-flicker { 0% { opacity: .8; } 12% { opacity: .55; } 20% { opacity: 1; } 33% { opacity: .65; } 47% { opacity: .95; } 58% { opacity: .6; } 71% { opacity: 1; } 86% { opacity: .7; } }
+/* the bells swing in the breeze, each at its own pace, from the top of its chain */
+.vp-more__bell { transform-origin: 48.7% 0; animation: vp-swing 3.4s ease-in-out infinite; }
+.vp-more__bell--2 { transform-origin: 46% 0; animation-duration: 4.1s; animation-delay: -1.3s; }
+.vp-more__bell--3 { transform-origin: 50% 0; animation-duration: 3s; animation-delay: -2.2s; }
+@keyframes vp-swing { 0%, 100% { transform: rotate(-7deg); } 50% { transform: rotate(7deg); } }
+/* petals drift down from the trees and fade on the water */
+.vp-more__fall { top: 0; width: 100%; height: 100%; opacity: 0; animation: vp-fall 13s linear infinite; }
+.vp-more__fall--2 { animation-duration: 15s; }
+.vp-more__fall--3 { animation-duration: 11s; }
+.vp-more__petal { animation: vp-tumble 3.2s ease-in-out infinite alternate; }
+.vp-more__fall--2 .vp-more__petal { animation-duration: 2.6s; }
+@keyframes vp-fall { 0% { opacity: 0; transform: translate(0, 0); } 8% { opacity: 1; } 85% { opacity: 1; } 100% { opacity: 0; transform: translate(7%, 72%); } }
+@keyframes vp-tumble { 0% { transform: translateX(-18px) rotate(-35deg) scaleX(1); } 50% { transform: translateX(0) rotate(10deg) scaleX(.55); } 100% { transform: translateX(18px) rotate(40deg) scaleX(1); } }
 @media (max-width: 760px) { .vp-more__ripple { display: none; } }
 
 .vp-more__inner { position: relative; }

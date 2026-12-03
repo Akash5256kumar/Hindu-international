@@ -625,58 +625,75 @@
     var sec = el('section', 'vp-more');
     sec.setAttribute('aria-labelledby', 'vp-more-title');
 
-    /* background: the picture itself, in layers that can move (no drawn shapes on top).
-       ?anim=1 its floating diyas drift on the water and every flame flickers;
-       ?anim=2 + the water ripples and the lotus sways; ?anim=3 + the setting sun glows. */
+    /* background: the whole picture (bells at the top, diyas at the bottom stay clear of the cards),
+       cut into layers that move on their own — nothing drawn on top of it.
+       ?anim=1 the bells swing in the breeze, every flame flickers, the water ripples, the sun glows,
+       the lotus sways; ?anim=2 all of that, and petals drift down from the trees. */
     var bg = el('div', 'vp-more__bg');
     bg.setAttribute('aria-hidden', 'true');
     var style = (data && data.style) || {};
     var own = isMedia(str(style.moreBackground)) ? str(style.moreBackground) : '';
-    var anim = own ? '' : (location.search.match(/[?&]anim=([123])\b/) || [])[1] || '';
+    var anim = own ? '' : (location.search.match(/[?&]anim=([12])\b/) || [])[1] || '';
     var art = el('div', 'vp-more__art');
-    function layer(tag, cls, src, box) {
+    var IMG = 'assets/images/vrat/more-';
+    function layer(tag, cls, src, box, parent) {
       var n = el(tag, cls);
       if (src) { n.alt = ''; n.setAttribute('data-src', src); }
       if (box) n.style.cssText = 'left:' + (box[0] / 16) + '%;top:' + (box[1] / 7) + '%;width:' + (box[2] / 16) + '%;height:' + (box[3] / 7) + '%';
-      art.appendChild(n);
+      (parent || art).appendChild(n);
       return n;
     }
-    layer('img', 'vp-more__scene', own || (anim ? 'assets/images/vrat/more-bg-clean.jpg' : MORE_BG));
+    layer('img', 'vp-more__scene', own || (anim ? IMG + 'bg-clean.jpg' : MORE_BG));
     if (anim) {
       sec.classList.add('vp-more--a' + anim);
-      if (anim !== '1' && !document.getElementById('vp-ripple')) {
+      if (!document.getElementById('vp-ripple')) {
         var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
         svg.setAttribute('class', 'vp-more__svg');
-        svg.innerHTML = '<filter id="vp-ripple" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.004 0.06" numOctaves="2" seed="4"><animate attributeName="baseFrequency" dur="16s" values="0.004 0.06;0.005 0.075;0.004 0.06" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" scale="9" xChannelSelector="R" yChannelSelector="G"/></filter>';
+        svg.innerHTML = '<filter id="vp-ripple" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.004 0.06" numOctaves="2" seed="4"><animate attributeName="baseFrequency" dur="14s" values="0.004 0.06;0.005 0.075;0.004 0.06" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" scale="8" xChannelSelector="R" yChannelSelector="G"/></filter>';
         document.body.appendChild(svg);
       }
-      if (anim !== '1') layer('img', 'vp-more__ripple', 'assets/images/vrat/more-bg-clean.jpg');
-      if (anim === '3') layer('span', 'vp-more__sun', '', [344, 254, 120, 120]);
-      layer('span', 'vp-more__flame vp-more__flame--big', '', [40, 500, 72, 72]);
-      if (anim !== '1') layer('img', 'vp-more__lotus', 'assets/images/vrat/more-lotus.png', [1372, 548, 222, 108]);
-      [['a', [966, 586, 116, 70]], ['b', [252, 588, 104, 68]]].forEach(function (d) {
-        var w = layer('span', 'vp-more__float vp-more__float--' + d[0], '', d[1]);
-        var im = el('img'); im.alt = ''; im.setAttribute('data-src', 'assets/images/vrat/more-diya-' + d[0] + '.png');
-        w.appendChild(im);
-        w.appendChild(el('span', 'vp-more__flame'));
+      layer('img', 'vp-more__ripple', IMG + 'bg-clean.jpg');
+      layer('span', 'vp-more__sun', '', [333, 243, 140, 140]);
+      layer('img', 'vp-more__lotus', IMG + 'lotus.png', [1330, 528, 268, 160]);
+      /* each real flame: a warm glow behind it and the flame itself, which sways and flickers */
+      [[144, 480, 34, 104], [375, 566, 24, 60], [969, 563, 26, 63], [1247, 582, 20, 46]].forEach(function (b, i) {
+        var g = b[2] * 3.2;
+        layer('span', 'vp-more__glow vp-more__glow--' + (i + 1), '', [b[0] + b[2] / 2 - g / 2, b[1] + b[3] * .45 - g / 2, g, g]);
+        layer('img', 'vp-more__fl vp-more__fl--' + (i + 1), IMG + 'flame-' + (i + 1) + '.png', b);
       });
+      /* the three bells, each hung from the top of its chain */
+      [[1314, 0, 78, 120], [1379, 0, 74, 148], [1437, 0, 76, 110]].forEach(function (b, i) {
+        layer('img', 'vp-more__bell vp-more__bell--' + (i + 1), IMG + 'bell-' + (i + 1) + '.png', b);
+      });
+      if (anim === '2') {
+        /* petals of the picture, falling from the trees on both sides */
+        [[60, 1, 0], [230, 2, -4], [1080, 1, -7], [1260, 2, -2.5], [420, 1, -9.5], [1500, 1, -5.5], [150, 2, -12]].forEach(function (p, i) {
+          var fall = el('span', 'vp-more__fall vp-more__fall--' + (i % 3 + 1));
+          fall.style.left = (p[0] / 16) + '%';
+          fall.style.animationDelay = p[2] + 's';
+          layer('img', 'vp-more__petal', IMG + 'petal-' + p[1] + '.png', [0, 60 + (i % 3) * 30, p[1] === 1 ? 30 : 34, p[1] === 1 ? 17 : 19], fall);
+          art.appendChild(fall);
+        });
+      }
     }
     bg.appendChild(art);
-    /* the band shows the river part of the picture; its bells hang in the top-right corner */
-    var corners = own ? [] : [['bells', 330]].map(function (c) {
-      var im = el('img', 'vp-more__corner vp-more__corner--' + c[0]);
-      im.alt = '';
-      im.setAttribute('data-src', 'assets/images/vrat/more-' + c[0] + '.png');
-      im.setAttribute('data-w', c[1]);
-      bg.appendChild(im);
-      return im;
-    });
     sec.appendChild(bg);
-    /* the picture fills the band like "cover", showing its lower part (river, diyas, lotus) */
+    /* the band is as tall as the picture needs: bells above the cards, diyas below them.
+       On a narrow screen the right side of the picture (bells, diya, lotus) is shown. */
     function fit() {
-      var W = sec.clientWidth, H = sec.clientHeight, s = Math.max(W / 1600, H / 700), w = 1600 * s, h = 700 * s;
-      art.style.cssText = 'width:' + w + 'px;height:' + h + 'px;left:' + ((W - w) / 2) + 'px;top:' + (own ? (H - h) * 0.22 : H - h) + 'px';
-      corners.forEach(function (c) { c.style.width = (+c.getAttribute('data-w') * s) + 'px'; });
+      var W = sec.clientWidth, H, top = 0;
+      if (own) H = sec.clientHeight;
+      else {
+        sec.style.height = ''; sec.style.paddingTop = '';
+        var hh = head.offsetHeight + 12, sh = stage.offsetHeight;
+        H = Math.max(W * 7 / 16, (sh + 8) / 0.49, (26 + hh + sh) / 0.68);
+        sec.style.height = Math.round(H) + 'px';
+        sec.style.paddingTop = Math.round(Math.max(26, 0.2 * H + 8 - hh)) + 'px';
+      }
+      var s = Math.max(W / 1600, H / 700), w = 1600 * s, h = 700 * s;
+      var left = !own && w > 2 * W ? W - w : (W - w) / 2;
+      top = own ? (H - h) * 0.22 : H - h;
+      art.style.cssText = 'width:' + w + 'px;height:' + h + 'px;left:' + left + 'px;top:' + top + 'px';
     }
 
     var wrap = el('div', 'container vp-more__inner');
