@@ -625,10 +625,10 @@
     var sec = el('section', 'vp-more');
     sec.setAttribute('aria-labelledby', 'vp-more-title');
 
-    /* background: the whole picture (bells at the top, diyas at the bottom stay clear of the cards),
-       cut into layers that move on their own — nothing drawn on top of it.
-       ?anim=1 the bells swing in the breeze, every flame flickers, the water ripples, the sun glows,
-       the lotus sways; ?anim=2 all of that, and petals drift down from the trees. */
+    /* background: the picture, its lower part (river, ledge) behind the cards; its own diyas and bells
+       are cut out so they stay in view: the diyas sit on a strip below the cards, the bells hang in the
+       top-right corner. ?anim=1 the diyas drift on the water, flames flicker, the water ripples, the bells
+       swing, the lotus sways; ?anim=2 all of that, and petals drift down. */
     var bg = el('div', 'vp-more__bg');
     bg.setAttribute('aria-hidden', 'true');
     var style = (data && data.style) || {};
@@ -636,64 +636,82 @@
     var anim = own ? '' : (location.search.match(/[?&]anim=([12])\b/) || [])[1] || '';
     var art = el('div', 'vp-more__art');
     var IMG = 'assets/images/vrat/more-';
+    function pos(n, b, W, H) { n.style.cssText = 'left:' + (b[0] / W * 100) + '%;top:' + (b[1] / H * 100) + '%;width:' + (b[2] / W * 100) + '%;height:' + (b[3] / H * 100) + '%'; return n; }
     function layer(tag, cls, src, box, parent) {
       var n = el(tag, cls);
       if (src) { n.alt = ''; n.setAttribute('data-src', src); }
-      if (box) n.style.cssText = 'left:' + (box[0] / 16) + '%;top:' + (box[1] / 7) + '%;width:' + (box[2] / 16) + '%;height:' + (box[3] / 7) + '%';
+      if (box) pos(n, box, 1600, 700);
       (parent || art).appendChild(n);
       return n;
     }
-    layer('img', 'vp-more__scene', own || (anim ? IMG + 'bg-clean.jpg' : MORE_BG));
-    if (anim) {
-      sec.classList.add('vp-more--a' + anim);
-      if (!document.getElementById('vp-ripple')) {
-        var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-        svg.setAttribute('class', 'vp-more__svg');
-        svg.innerHTML = '<filter id="vp-ripple" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.004 0.06" numOctaves="2" seed="4"><animate attributeName="baseFrequency" dur="14s" values="0.004 0.06;0.005 0.075;0.004 0.06" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" scale="8" xChannelSelector="R" yChannelSelector="G"/></filter>';
-        document.body.appendChild(svg);
+    var BELLS = [[1314, 0, 78, 120], [1379, 0, 74, 148], [1437, 0, 76, 110]], bells = [];
+    layer('img', 'vp-more__scene', own || IMG + 'bg-clean.jpg');
+    if (!own) {
+      if (anim) {
+        sec.classList.add('vp-more--anim', 'vp-more--a' + anim);
+        if (!document.getElementById('vp-ripple')) {
+          var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+          svg.setAttribute('class', 'vp-more__svg');
+          svg.innerHTML = '<filter id="vp-ripple" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.004 0.06" numOctaves="2" seed="4"><animate attributeName="baseFrequency" dur="14s" values="0.004 0.06;0.005 0.075;0.004 0.06" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" scale="8" xChannelSelector="R" yChannelSelector="G"/></filter>';
+          document.body.appendChild(svg);
+        }
+        layer('img', 'vp-more__ripple', IMG + 'bg-clean.jpg');
+        layer('span', 'vp-more__sun', '', [333, 243, 140, 140]);
       }
-      layer('img', 'vp-more__ripple', IMG + 'bg-clean.jpg');
-      layer('span', 'vp-more__sun', '', [333, 243, 140, 140]);
       layer('img', 'vp-more__lotus', IMG + 'lotus.png', [1330, 528, 268, 160]);
-      /* each real flame: a warm glow behind it and the flame itself, which sways and flickers */
-      [[144, 480, 34, 104], [375, 566, 24, 60], [969, 563, 26, 63], [1247, 582, 20, 46]].forEach(function (b, i) {
-        var g = b[2] * 3.2;
-        layer('span', 'vp-more__glow vp-more__glow--' + (i + 1), '', [b[0] + b[2] / 2 - g / 2, b[1] + b[3] * .45 - g / 2, g, g]);
-        layer('img', 'vp-more__fl vp-more__fl--' + (i + 1), IMG + 'flame-' + (i + 1) + '.png', b);
-      });
-      /* the three bells, each hung from the top of its chain */
-      [[1314, 0, 78, 120], [1379, 0, 74, 148], [1437, 0, 76, 110]].forEach(function (b, i) {
-        layer('img', 'vp-more__bell vp-more__bell--' + (i + 1), IMG + 'bell-' + (i + 1) + '.png', b);
+      /* the big diya with the flowers stays in place; its flame flickers */
+      layer('span', 'vp-more__glow', '', [107, 478, 108, 108]);
+      layer('img', 'vp-more__fl', IMG + 'flame-1.png', [144, 480, 34, 104]);
+      /* the three small diyas, a little lower so they show below the cards; they drift on the water */
+      [[2, [310, 572, 154, 122], [65, 14, 24, 60]], [3, [896, 570, 172, 124], [73, 13, 26, 63]], [4, [1199, 592, 116, 100], [48, 10, 20, 46]]].forEach(function (d) {
+        var b = d[1], f = d[2];
+        var w = layer('span', 'vp-more__diya vp-more__diya--' + d[0], '', b);
+        layer('img', 'vp-more__diya-img', IMG + 'diya-' + d[0] + '.png', null, w);
+        var g = f[2] * 3.4;
+        w.appendChild(pos(el('span', 'vp-more__glow'), [f[0] + f[2] / 2 - g / 2, f[1] + f[3] * .45 - g / 2, g, g], b[2], b[3]));
+        var fl = el('img', 'vp-more__fl'); fl.alt = ''; fl.setAttribute('data-src', IMG + 'flame-' + d[0] + '.png');
+        w.appendChild(pos(fl, f, b[2], b[3]));
       });
       if (anim === '2') {
-        /* petals of the picture, falling from the trees on both sides */
+        /* petals of the picture drifting down */
         [[60, 1, 0], [230, 2, -4], [1080, 1, -7], [1260, 2, -2.5], [420, 1, -9.5], [1500, 1, -5.5], [150, 2, -12]].forEach(function (p, i) {
           var fall = el('span', 'vp-more__fall vp-more__fall--' + (i % 3 + 1));
           fall.style.left = (p[0] / 16) + '%';
           fall.style.animationDelay = p[2] + 's';
-          layer('img', 'vp-more__petal', IMG + 'petal-' + p[1] + '.png', [0, 60 + (i % 3) * 30, p[1] === 1 ? 30 : 34, p[1] === 1 ? 17 : 19], fall);
+          layer('img', 'vp-more__petal', IMG + 'petal-' + p[1] + '.png', [0, 280 + (i % 3) * 25, p[1] === 1 ? 30 : 34, p[1] === 1 ? 17 : 19], fall);
           art.appendChild(fall);
         });
       }
+      /* the bells hang from the top edge of the band */
+      bells = BELLS.map(function (b, i) {
+        var n = el('img', 'vp-more__bell vp-more__bell--' + (i + 1));
+        n.alt = ''; n.setAttribute('data-src', IMG + 'bell-' + (i + 1) + '.png');
+        bg.appendChild(n);
+        return n;
+      });
     }
-    bg.appendChild(art);
+    bg.insertBefore(art, bg.firstChild);
     sec.appendChild(bg);
-    /* the band is as tall as the picture needs: bells above the cards, diyas below them.
-       On a narrow screen the right side of the picture (bells, diya, lotus) is shown. */
+    /* the band keeps its height; only a strip below the cards is added, as tall as the diyas need.
+       The picture is anchored at the bottom (on a phone, its right side: diya, lotus). */
     function fit() {
-      var W = sec.clientWidth, H, top = 0;
-      if (own) H = sec.clientHeight;
+      var W = sec.clientWidth, H, s, P;
+      if (own) { H = sec.clientHeight; s = Math.max(W / 1600, H / 700); }
       else {
-        sec.style.height = ''; sec.style.paddingTop = '';
-        var hh = head.offsetHeight + 12, sh = stage.offsetHeight;
-        H = Math.max(W * 7 / 16, (sh + 8) / 0.49, (26 + hh + sh) / 0.68);
-        sec.style.height = Math.round(H) + 'px';
-        sec.style.paddingTop = Math.round(Math.max(26, 0.2 * H + 8 - hh)) + 'px';
+        sec.style.paddingBottom = '';
+        var base = sec.clientHeight - parseFloat(getComputedStyle(sec).paddingBottom);
+        s = W / 1600;
+        for (var k = 0; k < 4; k++) { P = Math.round(104 * s); H = base + P; s = Math.max(W / 1600, H / 700); }
+        P = Math.round(104 * s); H = base + P;
+        sec.style.paddingBottom = P + 'px';
       }
-      var s = Math.max(W / 1600, H / 700), w = 1600 * s, h = 700 * s;
-      var left = !own && w > 2 * W ? W - w : (W - w) / 2;
-      top = own ? (H - h) * 0.22 : H - h;
+      var w = 1600 * s, h = 700 * s, left = !own && w > 2 * W ? W - w : (W - w) / 2, top = own ? (H - h) * 0.22 : H - h;
       art.style.cssText = 'width:' + w + 'px;height:' + h + 'px;left:' + left + 'px;top:' + top + 'px';
+      var q = (W < 761 ? .55 : .85) * s, R = Math.min(W, left + 1513 * s);
+      bells.forEach(function (n, i) {
+        var b = BELLS[i];
+        n.style.cssText = 'left:' + (R - (1513 - b[0]) * q) + 'px;top:0;width:' + (b[2] * q) + 'px;height:' + (b[3] * q) + 'px';
+      });
     }
 
     var wrap = el('div', 'container vp-more__inner');
@@ -762,6 +780,8 @@
     faq.parentNode.insertBefore(sec, faq);
     fit();
     window.addEventListener('resize', fit);
+    window.addEventListener('load', fit);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
 
     /* endless loop: slide one card, then move that card to the other end without a jump */
     var busy = false;
