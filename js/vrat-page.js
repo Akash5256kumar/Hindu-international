@@ -591,7 +591,7 @@
     });
   }
 
-  /* ---------- "Other Tithi & Vrat" carousel after the FAQ ----------
+  /* ---------- "Other Tithi & Vrat" carousel above the FAQ ----------
      The other vrat pages, soonest first, with the next date for the visitor's place from the same
      Panchang as "Upcoming" (js/panchang/vrats.js). No date is shown when the Panchang cannot give one.
      Layers (each can be animated on its own): background scene → river glow → diyas →
@@ -636,6 +636,29 @@
     bg.appendChild(el('span', 'vp-more__haze'));
     bg.appendChild(el('span', 'vp-more__water'));
     [1, 2, 3].forEach(function (n) { var d = el('span', 'vp-more__diya vp-more__diya--' + n); d.appendChild(el('i')); bg.appendChild(d); });
+    var anim = (location.search.match(/[?&]anim=([12])\b/) || [])[1] || '';
+    if (anim === '1') {
+      /* Deep Daan: lit diyas float slowly down the river, each with its reflection */
+      sec.classList.add('vp-more--a1');
+      [[0, 26, 1], [-9, 31, .8], [-17, 24, .9], [-4, 34, .7], [-22, 29, .85]].forEach(function (f, i) {
+        var d = el('span', 'vp-more__float');
+        d.style.cssText = 'animation-delay:' + f[0] + 's;animation-duration:' + f[1] + 's;bottom:' + (6 + i * 5) + 'px;--s:' + f[2];
+        var dy = el('span', 'vp-more__fdiya'); dy.appendChild(el('i')); d.appendChild(dy);
+        d.appendChild(el('span', 'vp-more__frefl'));
+        bg.appendChild(d);
+      });
+    } else if (anim === '2') {
+      /* Pushpa Varsha: marigold and rose petals drift down over the cards, like an offering */
+      sec.classList.add('vp-more--a2');
+      var petals = el('div', 'vp-more__petals');
+      petals.setAttribute('aria-hidden', 'true');
+      for (var p = 0; p < 16; p++) {
+        var pe = el('span', 'vp-more__petal vp-more__petal--' + (p % 3));
+        pe.style.cssText = 'left:' + ((p * 37) % 100) + '%;animation-delay:' + (-(p * 1.3) % 11).toFixed(1) + 's;animation-duration:' + (9 + (p % 5) * 1.6) + 's;--r:' + ((p * 47) % 360) + 'deg;--x:' + ((p % 2 ? 1 : -1) * (30 + (p * 13) % 50)) + 'px';
+        petals.appendChild(pe);
+      }
+      sec.appendChild(petals);
+    }
     sec.appendChild(bg);
 
     var wrap = el('div', 'container vp-more__inner');
@@ -702,7 +725,7 @@
     wrap.appendChild(stage);
     sec.appendChild(wrap);
     var faq = document.getElementById('vp-faq');
-    faq.parentNode.insertBefore(sec, faq.nextSibling);
+    faq.parentNode.insertBefore(sec, faq);
 
     /* endless loop: slide one card, then move that card to the other end without a jump */
     var busy = false;
