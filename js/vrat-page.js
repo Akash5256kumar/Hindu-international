@@ -662,11 +662,21 @@
       });
     }
     bg.appendChild(art);
+    /* the band shows the river part of the picture; its bells and leaves hang in the top corners */
+    var corners = own ? [] : [['bells', 620], ['leaves', 150]].map(function (c) {
+      var im = el('img', 'vp-more__corner vp-more__corner--' + c[0]);
+      im.alt = '';
+      im.setAttribute('data-src', 'assets/images/vrat/more-' + c[0] + '.png');
+      im.setAttribute('data-w', c[1]);
+      bg.appendChild(im);
+      return im;
+    });
     sec.appendChild(bg);
-    /* the picture fills the band like "cover", kept a little above the middle so the bells stay in view */
+    /* the picture fills the band like "cover", showing its lower part (river, diyas, lotus) */
     function fit() {
       var W = sec.clientWidth, H = sec.clientHeight, s = Math.max(W / 1600, H / 700), w = 1600 * s, h = 700 * s;
-      art.style.cssText = 'width:' + w + 'px;height:' + h + 'px;left:' + ((W - w) / 2) + 'px;top:' + ((H - h) * 0.22) + 'px';
+      art.style.cssText = 'width:' + w + 'px;height:' + h + 'px;left:' + ((W - w) / 2) + 'px;top:' + (own ? (H - h) * 0.22 : H - h) + 'px';
+      corners.forEach(function (c) { c.style.width = (+c.getAttribute('data-w') * s) + 'px'; });
     }
 
     var wrap = el('div', 'container vp-more__inner');

@@ -368,6 +368,11 @@
 .vp-more__sun { border-radius: 50%; background: radial-gradient(circle, rgba(255, 236, 180, .9), rgba(255, 190, 110, .35) 35%, transparent 68%);
   mix-blend-mode: screen; animation: vp-sun 6s ease-in-out infinite; }
 @keyframes vp-sun { 0%, 100% { opacity: .55; transform: scale(.92); } 50% { opacity: 1; transform: scale(1.08); } }
+.vp-more__corner { position: absolute; top: 0; height: auto; }
+.vp-more__corner--bells { right: 0; transform-origin: 70% 0; }
+.vp-more__corner--leaves { left: 0; }
+.vp-more--a3 .vp-more__corner--bells { animation: vp-breeze 7s ease-in-out infinite; }
+@keyframes vp-breeze { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(.7deg); } }
 @media (max-width: 760px) { .vp-more__ripple { display: none; } }
 
 .vp-more__inner { position: relative; }
