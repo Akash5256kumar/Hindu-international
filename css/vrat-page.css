@@ -375,7 +375,7 @@
 .vp-more__sub::before { content: ""; position: absolute; left: 0; top: -6px; bottom: -6px; width: 1.5px; background: linear-gradient(180deg, transparent, #D9732A, transparent); }
 
 .vp-more__stage { position: relative; }
-.vp-more__view { margin: 0 -10px; padding: 10px; clip-path: inset(-40px -16px -50px -16px); }
+.vp-more__view { margin: 0 -10px; padding: 10px; clip-path: inset(-40px -6px -50px -6px); }
 .vp-more__track { --vp-per: 4; --vp-gap: 18px; display: flex; gap: var(--vp-gap); margin: 0; padding: 0; list-style: none;
   transition: transform .6s cubic-bezier(.22, .7, .2, 1); }
 .vp-mc { flex: 0 0 calc((100% - (var(--vp-per) - 1) * var(--vp-gap)) / var(--vp-per)); }
