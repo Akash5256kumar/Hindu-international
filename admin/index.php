@@ -66,6 +66,6 @@ $newInquiries = Inquiries::unreadCount();
 
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="assets/admin.js?v=imgsizes-20261117"></script>
+  <script src="assets/admin.js?v=seokw-20261203"></script>
 </body>
 </html>

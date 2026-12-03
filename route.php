@@ -90,6 +90,10 @@ function route_page(string $file, int $status, array $seo): void
     $html = route_meta($html, 'name', 'twitter:description', $description);
     $html = route_meta($html, 'name', 'twitter:image', $image);
     $html = route_meta($html, 'name', 'publisher', ROUTE_SITE);
+    $keywords = route_text($seo['keywords'] ?? '');
+    if ($keywords !== '') {   // data-item: js/seo.js keeps this page's own keywords
+        $html = route_tag($html, '~<meta\b(?=[^>]*\bname\s*=\s*["\']keywords["\'])[^>]*>~i', '<meta name="keywords" content="' . route_attr($keywords) . '" data-item="1">');
+    }
     $html = route_meta($html, 'name', 'robots', !empty($seo['noindex']) ? 'noindex,follow' : 'index,follow');
     if ($url !== '') {
         $html = route_tag($html, '~<link\b(?=[^>]*\brel\s*=\s*["\']canonical["\'])[^>]*>~i', '<link rel="canonical" href="' . route_attr($url) . '">');
@@ -173,6 +177,7 @@ if ($slug !== '') {
             route_page('service.html', 200, [
                 'title' => route_text($s['seoTitle'] ?? '') ?: route_text($s['title'] ?? '') . ' | ' . ROUTE_SITE,
                 'description' => route_text($s['seoDescription'] ?? '') ?: ($s['text'] ?? ''),
+                'keywords' => $s['seoKeywords'] ?? '',
                 'url' => $url,
                 'image' => ($s['bannerImage'] ?? '') ?: ($s['image'] ?? ''),
                 'noindex' => ($s['status'] ?? '') !== 'published',
@@ -184,6 +189,7 @@ if ($slug !== '') {
             route_page('jyotirlinga.html', 200, [
                 'title' => route_text($j['seoTitle'] ?? '') ?: route_text($j['name'] ?? '') . ' Puja & Darshan | ' . ROUTE_SITE,
                 'description' => route_text($j['seoDescription'] ?? '') ?: (($j['heroText'] ?? '') ?: ($j['aboutText1'] ?? '')),
+                'keywords' => $j['seoKeywords'] ?? '',
                 'url' => $url,
                 'image' => $j['heroImage'] ?? '',
             ]);
@@ -194,6 +200,7 @@ if ($slug !== '') {
             route_page('jaap.html', 200, [
                 'title' => route_text($j['seoTitle'] ?? '') ?: route_text($j['name'] ?? '') . ' Online Booking | ' . ROUTE_SITE,
                 'description' => route_text($j['seoDescription'] ?? '') ?: (($j['heroText'] ?? '') ?: ($j['heroSubtitle'] ?? '')),
+                'keywords' => $j['seoKeywords'] ?? '',
                 'url' => $url,
                 'image' => $j['heroImage'] ?? '',
             ]);
@@ -204,6 +211,7 @@ if ($slug !== '') {
             route_page('vrat.html', 200, [
                 'title' => route_text($v['seoTitle'] ?? '') ?: route_text($v['name'] ?? '') . ': Date, Significance & Puja Vidhi | ' . ROUTE_SITE,
                 'description' => route_text($v['seoDescription'] ?? '') ?: ($v['heroText'] ?? ''),
+                'keywords' => $v['seoKeywords'] ?? '',
                 'url' => $url,
                 'image' => $v['heroImage'] ?? '',
                 'schema' => route_vrat_schema($v, $url),

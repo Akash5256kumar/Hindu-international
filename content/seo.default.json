@@ -107,6 +107,15 @@
       "ogTitle": "Terms & Conditions | Hindu.International",
       "ogDescription": "Terms and conditions for using Hindu.International services.",
       "ogImage": "assets/images/brand/logo.png"
+    },
+    "tithi": {
+      "title": "Hindu Festival & Vrat Calendar 2026-27 | Hindu.International",
+      "description": "Hindu festival and vrat calendar 2026-27: dates of Ekadashi, Purnima, Amavasya, Pradosh, Sankashti Chaturthi and Sankranti with tithi and puja muhurat.",
+      "keywords": "hindu calendar 2026, hindu festivals 2026, vrat calendar 2026, festival list 2026, aaj ki tithi, tithi today, panchang 2026, ekadashi 2026 dates, purnima 2026 dates, amavasya 2026 dates, vrat tyohar 2026, hindu calendar 2027",
+      "canonical": "https://hindu.international/tithi-utsav",
+      "ogTitle": "Tithi & Utsav: Hindu Festival & Vrat Calendar 2026-27",
+      "ogDescription": "Upcoming Hindu festivals and vrat dates with tithi, puja muhurat and rituals, in one place.",
+      "ogImage": "assets/images/tithi/hero-banner.jpg"
     }
   },
   "legacy": {
@@ -252,6 +261,14 @@
       "ogDescription": [
         "Terms and conditions for the Virtual Punya Snan service."
       ]
+    },
+    "tithi": {
+      "title": [
+        "Tithi & Utsav 2026–2027: Hindu Festival & Vrat Calendar | Hindu.International"
+      ],
+      "description": [
+        "Hindu festival and vrat calendar for 2026–2027: Ekadashi, Purnima, Amavasya, Pradosh, Sankashti Chaturthi and Sankranti dates with tithi, puja muhurat and rituals."
+      ]
     }
   },
   "serviceTitles": {
@@ -345,6 +362,39 @@
       "seoDescription": "Grishneshwar Jyotirlinga, Ellora, Maharashtra: history, darshan timings and how to reach. Book puja or Rudrabhishek in your name.",
       "oldTitle": "Grishneshwar Jyotirlinga Darshan & Puja Seva | Hindu.International",
       "oldDescription": "Grishneshwar Jyotirlinga, Verul (Ellora), Aurangabad, Maharashtra: about the temple, darshan and puja seva, temple timings, how to reach and FAQs. Enquire about puja with Hindu.International."
+    }
+  },
+  "itemKeywords": {
+    "services": {
+      "pandit-booking-service": "book pandit online, pandit for puja, online pandit booking, pandit near me, pandit for havan, pandit for griha pravesh, pandit for marriage, pandit for satyanarayan katha, purohit booking online, vedic pandit online, pandit booking service, online puja booking",
+      "12-jyotirlinga-darshan-puja-seva": "12 jyotirlinga, 12 jyotirlinga puja online, jyotirlinga darshan, jyotirlinga rudrabhishek, somnath puja online, kashi vishwanath puja online, mahakaleshwar puja booking, kedarnath puja online, rudrabhishek booking online, online shiv puja, jyotirlinga yatra, lord shiva puja online",
+      "graha-shanti-dosh-nivaran-puja": "graha shanti puja, dosh nivaran puja, navgraha shanti puja, kaal sarp dosh puja, mangal dosh puja, shani dosh nivaran puja, pitra dosh puja, rahu ketu shanti puja, kundli dosh nivaran, navgraha puja online, online graha shanti puja, graha dosh remedies",
+      "virtual-puja-booking-service": "online puja booking, virtual puja, e-puja, online puja services, live puja online, puja on your behalf, online puja for NRI, book puja online, online pooja booking, puja with sankalp online, temple puja online, puja video online",
+      "jaap-path-anushthan": "jaap anushthan, online jaap booking, mantra jaap online, paath booking online, mahamrityunjay jaap, sundarkand path, durga saptashati path, hanuman chalisa path, jaap by pandit, anushthan puja online, mantra anushthan, online path booking",
+      "havan-yagya-booking-service": "havan booking online, yagya booking, havan puja, online havan, book havan pandit, griha pravesh havan, navgraha havan, mahamrityunjay havan, ganesh havan, vedic yagya, havan samagri, havan on your behalf",
+      "deep-daan-ganga-aarti-sankalp": "deep daan, ganga aarti, ganga aarti varanasi, deep daan in ganga, ganga aarti online, kartik deep daan, deep daan sankalp, ganga puja online, dashashwamedh ghat aarti, ganga aarti booking, varanasi ganga aarti live, ganga deep daan",
+      "virtual-festival-darshan-service": "festival darshan online, virtual darshan, live darshan, online temple darshan, festival puja online, diwali puja online, navratri puja online, mahashivratri darshan, janmashtami darshan online, live aarti darshan, hindu festival puja, virtual temple visit",
+      "temple-darshan-offerings-service": "temple darshan online, online prasad booking, temple offerings online, chadhava online, online temple seva, temple donation online, prasad delivery, online darshan booking, temple puja booking, vip darshan booking, offer flowers in temple online, hindu temple services",
+      "virtual-punya-snan-service": "punya snan, virtual punya snan, holy dip online, ganga snan online, kumbh snan online, magh mela snan, sangam snan, triveni sangam snan, snan on your behalf, holy bath in ganga, shahi snan, online punya snan booking",
+      "online-priest-consultation-ritual-guidance": "online priest consultation, pandit consultation online, talk to pandit online, ask a pandit, ritual guidance, puja vidhi guidance, muhurat consultation, puja muhurat online, astrology consultation online, vedic ritual advice, online purohit, hindu ritual guidance",
+      "religious-ceremony-booking-service": "religious ceremony booking, griha pravesh puja, mundan ceremony, naamkaran puja, satyanarayan katha booking, hindu wedding pandit, annaprashan ceremony, upanayan sanskar, bhoomi pujan, vastu shanti puja, hindu sanskar booking, puja ceremony booking",
+      "puja-samagri-ritual-essentials-store": "puja samagri, puja samagri online, havan samagri, puja items online, puja kit, pooja samagri list, ritual items online, rudraksha online, puja thali, gangajal online, diwali puja samagri, buy puja samagri",
+      "donate-social-welfare": "donate to hindu charity, hindu social welfare, donate online india, charity for hindu community, gau seva donation, anna daan, donate for temple, donation for poor children, hindu ngo donation, seva donation online, sanatan dharma donation, community welfare donation",
+      "volunteer-community-service": "volunteer for hindu community, seva volunteer, community service india, volunteer ngo india, hindu seva opportunities, temple volunteer, social service volunteer, sanatan seva, volunteer online india, help hindu community, religious volunteer work, seva activities",
+      "religious-awareness-service": "hindu religious awareness, sanatan dharma awareness, hindu traditions, hindu culture, meaning of hindu rituals, significance of hindu festivals, learn hinduism, hindu dharma teachings, vedic knowledge, hindu scriptures, spiritual awareness, sanatan sanskriti",
+      "pind-daan-shraddh-service": "pind daan, pind daan in gaya, online pind daan, shraddh puja, pitru paksha, tarpan, pind daan booking, gaya shraddh, pitra dosh nivaran, shraddh ceremony online, pind daan cost, pind daan on your behalf"
+    },
+    "jaapServices": {
+      "mahamrityunjay-jaap": "mahamrityunjay jaap, mahamrityunjay mantra, mahamrityunjay jaap online, maha mrityunjaya mantra jaap, 125000 mahamrityunjay jaap, mahamrityunjay jaap benefits, mahamrityunjay puja, mahamrityunjay jaap booking, mahamrityunjay jaap for health, mahamrityunjay jaap cost, shiv mantra jaap, online jaap by pandit",
+      "sundarkand-path": "sundarkand path, sundarkand path online, sundarkand path booking, sundarkand paath, sundarkand benefits, hanuman sundarkand, sundarkand path at home, sundarkand path by pandit, ramcharitmanas sundarkand, sundarkand path cost, tuesday sundarkand path, hanuman puja online",
+      "durga-saptashati-path": "durga saptashati path, durga saptashati online, chandi path, durga path booking, navratri durga path, durga saptashati benefits, chandi path online, devi mahatmya path, saptashati paath, durga path by pandit, durga puja online, maa durga puja",
+      "hanuman-chalisa-path": "hanuman chalisa path, hanuman chalisa path online, hanuman chalisa 108 times, hanuman chalisa paath, hanuman chalisa benefits, hanuman chalisa booking, bajrang baan path, hanuman path by pandit, tuesday hanuman puja, saturday hanuman puja, hanuman puja online, hanuman ji puja",
+      "rudrabhishek": "rudrabhishek, rudrabhishek online, rudrabhishek puja, rudrabhishek booking, rudrabhishek benefits, rudrabhishek at home, rudrabhishek in sawan, maha rudrabhishek, rudrabhishek cost, shiv abhishek, rudrabhishek by pandit, shiv puja online",
+      "vishnu-sahasranama-path": "vishnu sahasranama, vishnu sahasranama path, vishnu sahasranama online, vishnu sahasranamam, vishnu sahasranama benefits, vishnu puja online, ekadashi vishnu puja, vishnu path booking, vishnu sahasranama by pandit, lord vishnu mantra, narayan puja, 1000 names of vishnu",
+      "bhagavad-gita-path": "bhagavad gita path, gita path online, bhagavad gita paath, gita path for ancestors, gita path booking, bhagavad gita recitation, gita path benefits, shrimad bhagavad gita, gita path by pandit, gita path at home, gita jayanti, krishna puja online",
+      "gayatri-mantra-jaap": "gayatri mantra jaap, gayatri mantra, gayatri jaap online, gayatri mantra benefits, gayatri mantra 108 times, gayatri puja, gayatri mantra jaap booking, gayatri anushthan, 24000 gayatri jaap, gayatri havan, gayatri jaap by pandit, vedic mantra jaap",
+      "navarna-mantra-jaap": "navarna mantra, navarna mantra jaap, navarna mantra benefits, navarna jaap online, navratri mantra jaap, durga mantra jaap, chamunda mantra, devi mantra jaap, navarna mantra booking, navratri jaap, maa durga mantra, navarna jaap by pandit",
+      "akhand-ramayana-path": "akhand ramayan path, akhand ramayan, ramayan path booking, ramcharitmanas path, akhand ramayan online, ramayan paath, 24 hour ramayan path, akhand ramayan benefits, ramayan path at home, ramcharitmanas paath by pandit, ram katha, ram puja online"
     }
   }
 }

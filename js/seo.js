@@ -51,7 +51,10 @@
   }
 
   setMeta('name', 'description', description);
-  setMeta('name', 'keywords', String(seo.keywords || '').trim());
+  /* A page with its own keywords (set by route.php, data-item) keeps them */
+  if (!document.querySelector('meta[name="keywords"][data-item]')) {
+    setMeta('name', 'keywords', String(seo.keywords || '').trim());
+  }
   setMeta('name', 'robots', (index ? 'index' : 'noindex') + ',' + (follow ? 'follow' : 'nofollow'));
   setMeta('property', 'og:title', socialTitle);
   setMeta('property', 'og:description', socialDescription);

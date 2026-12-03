@@ -268,6 +268,16 @@ final class ContentStore
             }
         }
 
+        /* Keywords for item pages (services, Jaap & Paath): filled only while the item has none */
+        foreach (is_array($defaults['itemKeywords'] ?? null) ? $defaults['itemKeywords'] : [] as $list => $bySlug) {
+            foreach (is_array($data[$list]['items'] ?? null) ? $data[$list]['items'] : [] as $i => $item) {
+                $slug = is_array($item) ? (string) ($item['slug'] ?? '') : '';
+                if (is_string($bySlug[$slug] ?? null) && trim((string) ($item['seoKeywords'] ?? '')) === '') {
+                    $data[$list]['items'][$i]['seoKeywords'] = $bySlug[$slug];
+                }
+            }
+        }
+
         $temples = is_array($defaults['jyotirlingas'] ?? null) ? $defaults['jyotirlingas'] : [];
         foreach ($data['jyotirlingas']['items'] ?? [] as $i => $item) {
             $slug = is_array($item) ? (string) ($item['slug'] ?? '') : '';
@@ -534,6 +544,7 @@ final class ContentStore
             'event' => 'event.html',
             'booking' => 'booking.html',
             'contact' => 'contact-us.html',
+            'tithi' => 'tithi-utsav.html',
             'privacy' => 'privacy.html',
             'terms' => 'terms.html',
         ];

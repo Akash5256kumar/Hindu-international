@@ -39,32 +39,30 @@ $showField  = ['key' => 'show', 'label' => 'Show on the website', 'type' => 'tog
 $linkHelp   = 'A page of this website (e.g. donate or donate#donate-form), a section of the same page (e.g. #anti-conversion), or a full link starting with https://';
 $link = static fn (string $key, string $label, bool $required = false): array =>
     ['key' => $key, 'label' => $label, 'type' => 'link', 'max' => 300, 'required' => $required, 'help' => $linkHelp];
+/* Meta title, meta description and keywords: the last group of every page's section.
+   The other SEO values (canonical, index, social sharing) are kept as saved but not shown ('keep'). */
+$seoKeywordsHelp = 'Comma-separated search phrases, about 10–12 (e.g. ekadashi 2026, ekadashi date, ekadashi vrat).';
 $seoFields = [
-    ['key' => 'title', 'label' => 'SEO title', 'type' => 'text', 'max' => 90, 'help' => 'Shown in browser tabs and search results. Aim for about 50–60 characters.'],
-    ['key' => 'description', 'label' => 'Meta description', 'type' => 'textarea', 'rows' => 3, 'max' => 300, 'help' => 'Short search-result summary. Aim for about 150–160 characters.'],
-    ['key' => 'keywords', 'label' => 'Focus keywords (your notes)', 'type' => 'text', 'max' => 250, 'help' => 'Comma-separated phrases to guide page copy. Search engines do not use meta keywords for ranking.'],
-    ['key' => 'canonical', 'label' => 'Canonical URL', 'type' => 'url', 'max' => 500, 'help' => 'The preferred clean URL for this page. Keep the site URL and avoid .html.'],
-    ['key' => 'index', 'label' => 'Allow search engines to index this page', 'type' => 'toggle', 'default' => true],
-    ['key' => 'follow', 'label' => 'Allow search engines to follow links', 'type' => 'toggle', 'default' => true],
-    ['key' => 'ogTitle', 'label' => 'Social sharing title', 'type' => 'text', 'max' => 90, 'help' => 'Optional; leave empty to use the SEO title.'],
-    ['key' => 'ogDescription', 'label' => 'Social sharing description', 'type' => 'textarea', 'rows' => 2, 'max' => 300, 'help' => 'Optional; leave empty to use the meta description.'],
-    ['key' => 'ogImage', 'label' => 'Social sharing image', 'type' => 'image', 'help' => 'Optional image shown when this page is shared. Use a wide image where possible.'],
+    ['key' => 'title', 'label' => 'Meta title', 'type' => 'text', 'max' => 90, 'help' => 'Shown in the browser tab and in Google. Keep it within 50–60 characters.'],
+    ['key' => 'description', 'label' => 'Meta description', 'type' => 'textarea', 'rows' => 3, 'max' => 300, 'help' => 'The summary under the title in Google. Keep it within 120–160 characters.'],
+    ['key' => 'keywords', 'label' => 'Keywords', 'type' => 'text', 'max' => 400, 'help' => $seoKeywordsHelp],
+    ['key' => 'canonical', 'label' => 'Canonical URL', 'type' => 'url', 'max' => 500, 'keep' => true],
+    ['key' => 'index', 'label' => 'Allow search engines to index this page', 'type' => 'toggle', 'default' => true, 'keep' => true],
+    ['key' => 'follow', 'label' => 'Allow search engines to follow links', 'type' => 'toggle', 'default' => true, 'keep' => true],
+    ['key' => 'ogTitle', 'label' => 'Social sharing title', 'type' => 'text', 'max' => 90, 'keep' => true],
+    ['key' => 'ogDescription', 'label' => 'Social sharing description', 'type' => 'textarea', 'rows' => 2, 'max' => 300, 'keep' => true],
+    ['key' => 'ogImage', 'label' => 'Social sharing image', 'type' => 'image', 'keep' => true],
 ];
-$seoPages = [
-    'home' => 'Home page',
-    'about' => 'About Us',
-    'how' => 'How It Works',
-    'faith' => 'Protect Our Faith',
-    'donate' => 'Donate',
-    'event' => 'Event Information',
-    'booking' => 'Service / Booking',
-    'contact' => 'Contact Us',
-    'services' => 'Services',
-    'jyotirlinga' => '12 Jyotirlinga',
-    'jaap' => 'Jaap & Paath',
-    'privacy' => 'Privacy Policy',
-    'terms' => 'Terms & Conditions',
-];
+/** The SEO group at the end of a page's section */
+$seoGroup = static function (string $page, string $title, bool $showIndex = false) use ($seoFields): array {
+    $fields = $seoFields;
+    if ($showIndex) {
+        $fields[4]['keep'] = false;
+        $fields[4]['label'] = 'Show this page in Google';
+    }
+    return ['path' => 'seo.pages.' . $page, 'title' => $title . ' — meta title, meta description & keywords',
+        'help' => 'What Google shows for this page.', 'fields' => $fields];
+};
 
 /** Icons for the Services pages: the common set plus the extra ones drawn by js/services.js */
 $serviceIcons = $icons + [
@@ -98,7 +96,7 @@ $layout = static fn (array $blocks, array $extra = []): array =>
         ['key' => 'show', 'label' => 'Show this section', 'type' => 'toggle', 'default' => true],
     ], $extra)];
 
-return [
+$schema = [
     [
         'id' => 'home', 'title' => 'Home page', 'icon' => 'home',
         'groups' => [
@@ -365,7 +363,7 @@ return [
         'groups' => [
             ['path' => '', 'title' => 'Sacred events', 'help' => 'The first event is shown on the Home and Event Information pages. All events appear in the booking form.', 'fields' => [
                 ['key' => 'events', 'label' => 'Events', 'type' => 'list', 'min' => 1, 'max' => 10, 'itemLabel' => 'Event', 'titleField' => 'name', 'fields' => [
-                    ['key' => 'show', 'label' => 'Show in the booking form', 'type' => 'toggle', 'default' => true, 'help' => 'Switch off while there is no event. To show the Event page in Google again, also switch on Admin → SEO → Event page → index.'],
+                    ['key' => 'show', 'label' => 'Show in the booking form', 'type' => 'toggle', 'default' => true, 'help' => 'Switch off while there is no event. To show the Event page in Google again, also switch on Admin → Events → “Show this page in Google” (last box).'],
                     ['key' => 'name', 'label' => 'Event name', 'type' => 'text', 'max' => 120, 'required' => true],
                     ['key' => 'location', 'label' => 'Location', 'type' => 'text', 'max' => 160],
                     ['key' => 'dates', 'label' => 'Dates', 'type' => 'text', 'max' => 120],
@@ -649,6 +647,7 @@ return [
 
                     ['key' => 'seoTitle', 'label' => 'SEO title (browser tab, Google)', 'type' => 'text', 'max' => 90, 'help' => 'Empty = “service name | Hindu.International”.'],
                     ['key' => 'seoDescription', 'label' => 'SEO description', 'type' => 'textarea', 'rows' => 2, 'max' => 300],
+                    ['key' => 'seoKeywords', 'label' => 'Keywords', 'type' => 'text', 'max' => 400, 'help' => $seoKeywordsHelp],
 
                     /* ---- Jaap & Paath fields (shown when design === “jaap”) ---- */
                     ['key' => 'jaapIntroHeading', 'label' => 'Jaap — intro heading', 'type' => 'text', 'max' => 120],
@@ -757,6 +756,7 @@ return [
 
                     ['key' => 'seoTitle', 'label' => 'SEO title (browser tab, Google)', 'type' => 'text', 'max' => 90, 'help' => 'Empty = “temple name | Hindu.International”.'],
                     ['key' => 'seoDescription', 'label' => 'SEO description', 'type' => 'textarea', 'rows' => 2, 'max' => 300],
+                    ['key' => 'seoKeywords', 'label' => 'Keywords', 'type' => 'text', 'max' => 400, 'help' => $seoKeywordsHelp],
                 ]],
             ]],
         ],
@@ -821,6 +821,7 @@ return [
 
                     ['key' => 'seoTitle', 'label' => 'SEO title (browser tab, Google)', 'type' => 'text', 'max' => 90, 'help' => 'Empty = "service name | Hindu.International".'],
                     ['key' => 'seoDescription', 'label' => 'SEO description', 'type' => 'textarea', 'rows' => 2, 'max' => 300],
+                    ['key' => 'seoKeywords', 'label' => 'Keywords', 'type' => 'text', 'max' => 400, 'help' => $seoKeywordsHelp],
                 ]],
             ]],
         ],
@@ -951,6 +952,7 @@ return [
 
                     ['key' => 'seoTitle', 'label' => 'SEO title (browser tab, Google)', 'type' => 'text', 'max' => 90],
                     ['key' => 'seoDescription', 'label' => 'SEO description', 'type' => 'textarea', 'rows' => 2, 'max' => 300],
+                    ['key' => 'seoKeywords', 'label' => 'Keywords', 'type' => 'text', 'max' => 400, 'help' => $seoKeywordsHelp],
                 ]],
             ]],
         ],
@@ -1131,17 +1133,26 @@ return [
             ]],
         ],
     ],
-    [
-        'id' => 'seo', 'title' => 'On-page SEO', 'icon' => 'search',
-        'groups' => array_map(
-            static fn (string $page, string $title): array => [
-                'path' => 'seo.pages.' . $page,
-                'title' => $title,
-                'help' => 'Edit search-result metadata, social sharing preview, canonical URL and indexing for this page.',
-                'fields' => $seoFields,
-            ],
-            array_keys($seoPages),
-            array_values($seoPages)
-        ),
-    ],
 ];
+
+/* Every page's section ends with that page's meta title, meta description and keywords */
+$seoBySection = [
+    'home' => [['home', 'Home page']],
+    'faith' => [['faith', 'Protect Our Faith page']],
+    'donate' => [['donate', 'Donate page']],
+    'events' => [['event', 'Event page', true]],
+    'about' => [['about', 'About Us page']],
+    'how' => [['how', 'How It Works page']],
+    'services' => [['services', 'Services page (all service cards)']],
+    'jyotirlinga' => [['jyotirlinga', 'All Jyotirlinga pages (used when a page has no keywords of its own)']],
+    'tithi' => [['tithi', 'Tithi & Utsav page']],
+    'booking' => [['booking', 'Booking page']],
+    'contact' => [['contact', 'Contact Us page']],
+    'site' => [['privacy', 'Privacy Policy page'], ['terms', 'Terms & Conditions page']],
+];
+foreach ($schema as $i => $section) {
+    foreach ($seoBySection[$section['id']] ?? [] as $page) {
+        $schema[$i]['groups'][] = $seoGroup(...$page);
+    }
+}
+return $schema;
