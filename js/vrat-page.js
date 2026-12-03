@@ -747,6 +747,13 @@
         cards.forEach(function (c, j) { c.classList.toggle('is-active', j === i); });
         Array.prototype.forEach.call(dots.children, function (d, j) { d.classList.toggle('is-on', j === i); });
       };
+      /* side space so the first and last cards can sit in the middle */
+      var centre = function () {
+        var w = cards[0] ? cards[0].offsetWidth : 0, side = Math.max(0, (track.clientWidth - w) / 2);
+        track.style.paddingLeft = track.style.paddingRight = side + 'px';
+      };
+      centre();
+      window.addEventListener('resize', centre);
       var t = 0;
       track.addEventListener('scroll', function () { clearTimeout(t); t = setTimeout(mark, 60); }, { passive: true });
       mark();
