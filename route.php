@@ -97,8 +97,41 @@ function route_page(string $file, int $status, array $seo): void
     http_response_code($status);
     header('Content-Type: text/html; charset=utf-8');
     header('X-Robots-Tag: ' . (!empty($seo['noindex']) ? 'noindex, follow' : 'index, follow'));
+    if (!empty($seo['schema'])) {
+        $ld = '<script type="application/ld+json">' . json_encode($seo['schema'], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) . '</script>';
+        $html = (string) preg_replace('~</head>~i', $ld . "
+</head>", $html, 1);
+    }
     echo $html;
     exit;
+}
+
+/** Structured data for a Tithi & Vrat page: Article, FAQ and breadcrumb (search engines only) */
+function route_vrat_schema(array $v, string $url): array
+{
+    $name = route_text($v['name'] ?? '');
+    $faqs = [];
+    foreach (is_array($v['faqs'] ?? null) ? $v['faqs'] : [] as $f) {
+        if (is_array($f) && route_text($f['q'] ?? '') !== '' && route_text($f['a'] ?? '') !== '') {
+            $faqs[] = ['@type' => 'Question', 'name' => route_text($f['q']), 'acceptedAnswer' => ['@type' => 'Answer', 'text' => route_text($f['a'])]];
+        }
+    }
+    $graph = [
+        ['@type' => 'Article', '@id' => $url . '#article', 'headline' => route_text($v['seoTitle'] ?? '') ?: $name,
+         'description' => route_text($v['seoDescription'] ?? '') ?: route_text($v['heroText'] ?? ''),
+         'image' => route_image((string) ($v['heroImage'] ?? '')), 'mainEntityOfPage' => $url, 'inLanguage' => 'en',
+         'about' => ['@type' => 'Thing', 'name' => $name],
+         'author' => ['@type' => 'Organization', 'name' => ROUTE_SITE, 'url' => ROUTE_ORIGIN],
+         'publisher' => ['@type' => 'Organization', 'name' => ROUTE_SITE, 'url' => ROUTE_ORIGIN, 'logo' => ['@type' => 'ImageObject', 'url' => ROUTE_ORIGIN . '/assets/images/brand/favicon-192.png']]],
+        ['@type' => 'BreadcrumbList', 'itemListElement' => [
+            ['@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => ROUTE_ORIGIN . '/'],
+            ['@type' => 'ListItem', 'position' => 2, 'name' => 'Tithi & Utsav', 'item' => ROUTE_ORIGIN . '/tithi-utsav'],
+            ['@type' => 'ListItem', 'position' => 3, 'name' => $name, 'item' => $url]]],
+    ];
+    if ($faqs) {
+        $graph[] = ['@type' => 'FAQPage', 'mainEntity' => $faqs];
+    }
+    return ['@context' => 'https://schema.org', '@graph' => $graph];
 }
 
 $path = (string) (parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/');
@@ -172,6 +205,7 @@ if ($slug !== '') {
                 'description' => route_text($v['seoDescription'] ?? '') ?: ($v['heroText'] ?? ''),
                 'url' => $url,
                 'image' => $v['heroImage'] ?? '',
+                'schema' => route_vrat_schema($v, $url),
             ]);
         }
     }
