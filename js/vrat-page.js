@@ -582,12 +582,166 @@
       row.setAttribute('data-count', String(shown));
     });
     renderFaq(document.getElementById('vp-faq'), v);
+    renderMore(data, v);
 
     list(v.styles).forEach(function (s) {
       var key = str(s.section);
       if (key === 'all') return;
       applyStyle(document.querySelector('[data-sec="' + key + '"]'), s);
     });
+  }
+
+  /* ---------- "Other Tithi & Vrat" carousel after the FAQ (designs: ?carousel=1|2|3; none = not shown yet) ---------- */
+  var CAR = (location.search.match(/[?&]carousel=([123])\b/) || [])[1] || '';
+  /* day of the lunar month (0 new moon … 15 full moon … 29) drawn on the moon badge; -1 = Sun (Sankranti) */
+  var MOON_DAY = { ekadashi: 11, purnima: 15, amavasya: 0, pradosh: 13, sankashti: 19, shivratri: 28, sankranti: -1 };
+  var MON3 = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+  function nextDates(keys, place) {
+    var P = window.Panchang, V = window.PanchangVrats, out = {};
+    if (!P || !V) return out;
+    try {
+      var today = isoOf(P.localDate(new Date(), place.tz)), f = today.split('-');
+      var end = new Date(Date.UTC(+f[0], +f[1] - 1, +f[2] + 75)).toISOString().slice(0, 10);
+      var all = V.list(place, today, end);
+      keys.forEach(function (k) { var x = (all[k] || []).filter(function (i) { return i.date >= today; })[0]; if (x) out[k] = x.date; });
+      out._today = today;
+    } catch (e) { /* Panchang not ready: cards show without dates */ }
+    return out;
+  }
+  function daysBetween(a, b) { return Math.round((dateOf(b) - dateOf(a)) / 864e5); }
+  function moonBadge(key) {
+    var d = MOON_DAY[key], b = el('span', 'vp-moon' + (d < 0 ? ' vp-moon--sun' : ''));
+    b.setAttribute('aria-hidden', 'true');
+    if (d >= 0) {
+      /* the shadow disc slides off the moon: waxing to the left, waning back in from the right */
+      var x = d <= 15 ? -(d / 15) * 100 : (1 - (d - 15) / 15) * 100;
+      b.style.setProperty('--vp-moon-x', x.toFixed(1) + '%');
+    }
+    return b;
+  }
+
+  function renderMore(data, v) {
+    if (!CAR) return;
+    var others = list(data.items).filter(function (x) { return x.show !== false && str(x.slug) && str(x.slug) !== str(v.slug); });
+    if (!others.length) return;
+    var place = PICK.place || savedPlace() || FALLBACK;
+    var dates = nextDates(others.map(function (x) { return str(x.vrat); }), place);
+    if (CAR === '3' && dates._today) {
+      others.sort(function (a, b) { return (dates[str(a.vrat)] || '9999') < (dates[str(b.vrat)] || '9999') ? -1 : 1; });
+    }
+
+    var sec = el('section', 'vp-more vp-more--d' + CAR);
+    sec.setAttribute('aria-labelledby', 'vp-more-title');
+    var wrap = el('div', 'container');
+    var head = el('div', 'vp-more__head');
+    var h = el('h2', 'vp-more__title');
+    h.id = 'vp-more-title';
+    h.appendChild(document.createTextNode('Other '));
+    h.appendChild(el('span', 'vp-more__accent', 'Tithi & Vrat'));
+    head.appendChild(h);
+    head.appendChild(el('p', 'vp-more__sub', CAR === '3' ? 'Coming up next for ' + place.name + ', soonest first' : 'Dates, puja vidhi and vrat katha for every sacred day'));
+    var nav = el('div', 'vp-more__nav');
+    var prev = el('button', 'vp-more__btn', '‹'), next = el('button', 'vp-more__btn', '›');
+    prev.type = next.type = 'button';
+    prev.setAttribute('aria-label', 'Previous'); next.setAttribute('aria-label', 'Next');
+    nav.appendChild(prev); nav.appendChild(next);
+    head.appendChild(nav);
+    wrap.appendChild(head);
+
+    var track = el('ul', 'vp-more__track');
+    others.forEach(function (x, i) {
+      var key = str(x.vrat), iso = dates[key];
+      var li = el('li', 'vp-mc');
+      li.style.setProperty('--i', i);
+      var a = el('a', 'vp-mc__link');
+      a.href = str(x.slug);
+      var media = el('span', 'vp-mc__media');
+      var img = image(str(x.heroImage) || str(x.aboutImage), '', 'vp-mc__img');
+      if (img) media.appendChild(img);
+      if (CAR === '1') media.appendChild(moonBadge(key));
+      if (CAR === '2') { var fl = el('span', 'vp-mc__diya'); fl.setAttribute('aria-hidden', 'true'); fl.appendChild(el('i')); media.appendChild(fl); }
+      if (CAR === '3' && iso) {
+        var d = dateOf(iso), leaf = el('span', 'vp-mc__leaf');
+        leaf.appendChild(el('b', null, MON3[d.getUTCMonth()]));
+        leaf.appendChild(el('strong', null, String(d.getUTCDate())));
+        leaf.appendChild(el('small', null, WD[d.getUTCDay()].slice(0, 3)));
+        media.appendChild(leaf);
+      }
+      a.appendChild(media);
+      var body = el('span', 'vp-mc__body');
+      body.appendChild(el('b', 'vp-mc__name', str(x.name)));
+      if (iso) {
+        var n = daysBetween(dates._today, iso);
+        body.appendChild(el('span', 'vp-mc__date', CAR === '3'
+          ? (n === 0 ? 'Today' : n === 1 ? 'Tomorrow' : 'In ' + n + ' days')
+          : 'Next: ' + weekday(iso).slice(0, 3) + ', ' + longDate(iso)));
+      }
+      body.appendChild(el('span', 'vp-mc__more', 'View details →'));
+      a.appendChild(body);
+      li.appendChild(a);
+      track.appendChild(li);
+    });
+    wrap.appendChild(track);
+    if (CAR === '3') wrap.appendChild(el('div', 'vp-more__line'));
+    var dots = null;
+    if (CAR === '2') {
+      dots = el('div', 'vp-more__dots');
+      others.forEach(function (x, i) {
+        var b = el('button'); b.type = 'button'; b.setAttribute('aria-label', str(x.name));
+        b.addEventListener('click', function () { go(i); });
+        dots.appendChild(b);
+      });
+      wrap.appendChild(dots);
+    }
+    sec.appendChild(wrap);
+    var faq = document.getElementById('vp-faq');
+    faq.parentNode.insertBefore(sec, faq.nextSibling);
+
+    var cards = Array.prototype.slice.call(track.children);
+    function step() { return cards[0] ? cards[0].getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap || 0) : 240; }
+    function go(i) {
+      var c = cards[(i + cards.length) % cards.length];
+      track.scrollTo({ left: c.offsetLeft - (CAR === '2' ? (track.clientWidth - c.offsetWidth) / 2 : 0), behavior: 'smooth' });
+    }
+    function active() {
+      var mid = track.scrollLeft + track.clientWidth / 2, best = 0, dist = 1e9;
+      cards.forEach(function (c, i) { var d = Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid); if (d < dist) { dist = d; best = i; } });
+      return best;
+    }
+    function move(dir) {
+      if (CAR === '2') return go(active() + dir);
+      var atEnd = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
+      if (dir > 0 && atEnd) track.scrollTo({ left: 0, behavior: 'smooth' });
+      else if (dir < 0 && track.scrollLeft <= 4) track.scrollTo({ left: track.scrollWidth, behavior: 'smooth' });
+      else track.scrollBy({ left: dir * step(), behavior: 'smooth' });
+    }
+    prev.addEventListener('click', function () { move(-1); });
+    next.addEventListener('click', function () { move(1); });
+
+    /* the animation starts when the carousel comes into view */
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (en) {
+        if (en[0].isIntersecting) { sec.classList.add('is-in'); io.disconnect(); }
+      }, { threshold: 0.25 });
+      io.observe(sec);
+    } else sec.classList.add('is-in');
+
+    if (CAR === '2') {
+      /* the centred card holds the lit diya; it moves on by itself like an aarti, pausing while touched */
+      var mark = function () {
+        var i = active();
+        cards.forEach(function (c, j) { c.classList.toggle('is-active', j === i); });
+        Array.prototype.forEach.call(dots.children, function (d, j) { d.classList.toggle('is-on', j === i); });
+      };
+      var t = 0;
+      track.addEventListener('scroll', function () { clearTimeout(t); t = setTimeout(mark, 60); }, { passive: true });
+      mark();
+      var paused = false, reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+      ['mouseenter', 'touchstart', 'focusin'].forEach(function (e) { sec.addEventListener(e, function () { paused = true; }, { passive: true }); });
+      ['mouseleave', 'focusout'].forEach(function (e) { sec.addEventListener(e, function () { paused = false; }); });
+      if (!reduce) setInterval(function () { if (!paused && sec.classList.contains('is-in') && !document.hidden) go(active() + 1); }, 3800);
+    }
   }
 
   function load(done) {
