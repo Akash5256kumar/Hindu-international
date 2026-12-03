@@ -89,6 +89,7 @@ function route_page(string $file, int $status, array $seo): void
     $html = route_meta($html, 'name', 'twitter:title', $title);
     $html = route_meta($html, 'name', 'twitter:description', $description);
     $html = route_meta($html, 'name', 'twitter:image', $image);
+    $html = route_meta($html, 'name', 'publisher', ROUTE_SITE);
     $html = route_meta($html, 'name', 'robots', !empty($seo['noindex']) ? 'noindex,follow' : 'index,follow');
     if ($url !== '') {
         $html = route_tag($html, '~<link\b(?=[^>]*\brel\s*=\s*["\']canonical["\'])[^>]*>~i', '<link rel="canonical" href="' . route_attr($url) . '">');
