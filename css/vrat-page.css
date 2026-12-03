@@ -338,7 +338,7 @@
 }
 
 /* ---------- Other Tithi & Vrat carousel (after the FAQ) ----------
-   Layers: .vp-more__bg (scene, haze, water, diyas, lotuses) → cards (picture → frosted glass → text, badge) → arrows */
+   Layers: .vp-more__bg (scene, haze, water, diyas) → cards (picture → frosted glass → text, badge) → arrows */
 .vp-more { position: relative; isolation: isolate; overflow: hidden; padding: 40px 0 46px; background: #F8DCC6; }
 .vp-more__bg { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
 .vp-more__scene { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: right center; }
@@ -361,9 +361,6 @@
 .vp-more__diya--2 i { animation-delay: -.4s !important; }
 .vp-more__diya--3 i { animation-delay: -.8s !important; }
 @keyframes vp-flame { 0% { transform: scale(1, 1) rotate(-3deg); } 50% { transform: scale(.9, 1.1) rotate(2deg); } 100% { transform: scale(1.06, .94) rotate(-1deg); } }
-.vp-more__lotus { position: absolute; bottom: 0; width: 120px; height: 120px; mix-blend-mode: multiply; opacity: .9; }
-.vp-more__lotus--l { left: 0; background: var(--vp-lotus-l, url("../assets/images/vrat/deco-lotus-left.jpg")) left bottom / contain no-repeat; }
-.vp-more__lotus--r { right: 0; background: var(--vp-lotus-r, url("../assets/images/vrat/deco-lotus-right.jpg")) right bottom / contain no-repeat; }
 
 .vp-more__inner { position: relative; }
 .vp-more__head { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 26px; margin: 0 0 22px; padding-left: 36px; }
@@ -403,7 +400,7 @@
   background: rgba(255, 250, 244, .62); -webkit-backdrop-filter: blur(8px) saturate(140%); backdrop-filter: blur(8px) saturate(140%);
   box-shadow: 0 6px 14px rgba(80, 30, 10, .22), inset 0 0 0 1px rgba(255, 255, 255, .7); }
 .vp-mc__badge b { display: block; padding: 2px 0 1px; background: linear-gradient(180deg, #E0762A, #B9521A); color: #fff;
-  font-size: .66rem; font-weight: 700; letter-spacing: .1em; }
+  font-size: .66rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
 .vp-mc__day { display: flex; align-items: baseline; justify-content: center; gap: 3px; padding: 1px 4px 3px; }
 .vp-mc__day strong { font-family: var(--vp-h-font, var(--font-serif)); font-size: 1.3rem; line-height: 1.1; color: #3A1D10; }
 .vp-mc__day small { font-size: .66rem; font-weight: 600; color: #5A3E2E; }
@@ -443,7 +440,6 @@
   .vp-more__btn { width: 38px; height: 38px; margin-top: -19px; }
   .vp-more__btn--prev { left: -4px; }
   .vp-more__btn--next { right: -4px; }
-  .vp-more__lotus { width: 80px; height: 80px; }
   .vp-mc__name { font-size: 1.25rem; }
 }
 @media (max-width: 480px) { .vp-more__track { --vp-per: 1.15; } }

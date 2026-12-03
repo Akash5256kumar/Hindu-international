@@ -594,7 +594,7 @@
   /* ---------- "Other Tithi & Vrat" carousel after the FAQ ----------
      The other vrat pages, soonest first, with the next date for the visitor's place from the same
      Panchang as "Upcoming" (js/panchang/vrats.js). No date is shown when the Panchang cannot give one.
-     Layers (each can be animated on its own): background scene → river glow → diyas and lotuses →
+     Layers (each can be animated on its own): background scene → river glow → diyas →
      card pictures → frosted glass → text and date badge → arrows. Endless loop, no dots. */
   var MON3 = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   var MORE_BG = 'assets/images/tithi/hero-banner.jpg';
@@ -636,8 +636,6 @@
     bg.appendChild(el('span', 'vp-more__haze'));
     bg.appendChild(el('span', 'vp-more__water'));
     [1, 2, 3].forEach(function (n) { var d = el('span', 'vp-more__diya vp-more__diya--' + n); d.appendChild(el('i')); bg.appendChild(d); });
-    bg.appendChild(el('span', 'vp-more__lotus vp-more__lotus--l'));
-    bg.appendChild(el('span', 'vp-more__lotus vp-more__lotus--r'));
     sec.appendChild(bg);
 
     var wrap = el('div', 'container vp-more__inner');
