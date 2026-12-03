@@ -847,6 +847,7 @@ $schema = [
                 ['key' => 'bellImage', 'label' => 'Decoration — bell (top-left of the banner)', 'type' => 'image', 'help' => 'All seven pages. 120 × 240 px, upright, transparent PNG or cream background. Laptop and tablet only (hidden on phones). Empty = the current bell.'],
                 ['key' => 'lotusLeft', 'label' => 'Decoration — lotus, left corner', 'type' => 'image', 'help' => 'All seven pages: bottom-left of the banner and of the FAQ. 300 × 300 px, transparent PNG or cream background. Laptop and phone. Empty = the current lotus.'],
                 ['key' => 'lotusRight', 'label' => 'Decoration — lotus, right corner', 'type' => 'image', 'help' => 'All seven pages: bottom-right of the FAQ. 300 × 300 px, transparent PNG or cream background. Laptop and phone. Empty = the current lotus.'],
+                ['key' => 'moreBackground', 'label' => '“Other Tithi & Vrat” carousel — background picture', 'type' => 'image', 'help' => 'All seven pages: the band with the cards after the FAQ. 1600 × 700 px (JPG, under 250 KB); keep the left side calm for the heading. Empty = the current temple and river.'],
             ]],
             ['path' => 'vratPages', 'title' => 'Tithi & Vrat pages', 'help' => 'Each page has its own address, e.g. hindu.international/ekadashi. Every section is edited on its own; a section left empty is not shown. The dates and timings in “Upcoming” are worked out for the visitor’s city by the website’s Panchang; type a value in a row only to show your own text instead.', 'fields' => [
                 ['key' => 'knownDefaults', 'label' => 'Default pages already seen', 'type' => 'hidden'],
@@ -861,6 +862,7 @@ $schema = [
                     ['key' => 'heroText', 'label' => 'Top banner — introduction', 'type' => 'textarea', 'rows' => 4, 'max' => 600],
                     ['key' => 'heroImage', 'label' => 'Top banner — laptop picture', 'type' => 'image', 'help' => 'Laptop, desktop and tablet: 1800 × 700 px (JPG, under 400 KB). It fills the right 60% of the banner and fades into the page on its left, so keep the deity or main subject in the right two-thirds and the left side plain.'],
                     ['key' => 'heroImageMobile', 'label' => 'Top banner — phone picture (optional)', 'type' => 'image', 'help' => 'Phone: 1080 × 600 px (JPG, under 250 KB). Shown full width above the heading; keep the subject in the middle. Empty = the laptop picture.'],
+                    ['key' => 'cardImage', 'label' => 'Card picture in “Other Tithi & Vrat” (shown on the other pages)', 'type' => 'image', 'help' => 'Square, 800 × 800 px (JPG, under 150 KB). Keep the subject in the upper half: the lower part sits under the frosted glass. Empty = the top banner picture.'],
                     ['key' => 'heroImageAlt', 'label' => 'Top banner — picture description', 'type' => 'text', 'max' => 200],
                     ['key' => 'heroFocus', 'label' => 'Top banner — picture position', 'type' => 'select', 'options' => ['' => 'Centre', 'left' => 'Left', 'right' => 'Right', 'top' => 'Top', 'bottom' => 'Bottom']],
 

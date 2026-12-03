@@ -591,11 +591,13 @@
     });
   }
 
-  /* ---------- "Other Tithi & Vrat" carousel after the FAQ (designs: ?carousel=1|2|3; none = not shown yet) ---------- */
-  var CAR = (location.search.match(/[?&]carousel=([123])\b/) || [])[1] || '';
-  /* day of the lunar month (0 new moon … 15 full moon … 29) drawn on the moon badge; -1 = Sun (Sankranti) */
-  var MOON_DAY = { ekadashi: 11, purnima: 15, amavasya: 0, pradosh: 13, sankashti: 19, shivratri: 28, sankranti: -1 };
+  /* ---------- "Other Tithi & Vrat" carousel after the FAQ ----------
+     The other vrat pages, soonest first, with the next date for the visitor's place from the same
+     Panchang as "Upcoming" (js/panchang/vrats.js). No date is shown when the Panchang cannot give one.
+     Layers (each can be animated on its own): background scene → river glow → diyas and lotuses →
+     card pictures → frosted glass → text and date badge → arrows. Endless loop, no dots. */
   var MON3 = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  var MORE_BG = 'assets/images/tithi/hero-banner.jpg';
 
   function nextDates(keys, place) {
     var P = window.Panchang, V = window.PanchangVrats, out = {};
@@ -606,162 +608,167 @@
       var all = V.list(place, today, end);
       keys.forEach(function (k) { var x = (all[k] || []).filter(function (i) { return i.date >= today; })[0]; if (x) out[k] = x.date; });
       out._today = today;
-    } catch (e) { /* Panchang not ready: cards show without dates */ }
+    } catch (e) { /* Panchang not ready: the cards show without dates */ }
     return out;
   }
   function daysBetween(a, b) { return Math.round((dateOf(b) - dateOf(a)) / 864e5); }
-  function moonBadge(key) {
-    var d = MOON_DAY[key], b = el('span', 'vp-moon' + (d < 0 ? ' vp-moon--sun' : ''));
-    b.setAttribute('aria-hidden', 'true');
-    if (d >= 0) {
-      /* the shadow disc slides off the moon: waxing to the left, waning back in from the right */
-      var x = d <= 15 ? -(d / 15) * 100 : (1 - (d - 15) / 15) * 100;
-      b.style.setProperty('--vp-moon-x', x.toFixed(1) + '%');
-    }
-    return b;
-  }
+  function svgIcon(html, cls) { var s = el('span', cls); s.setAttribute('aria-hidden', 'true'); s.innerHTML = html; return s; }
+  var ICON_CAL = '<svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h2M14 14h2M8 17h2"/></svg>';
 
   function renderMore(data, v) {
-    if (!CAR) return;
     var others = list(data.items).filter(function (x) { return x.show !== false && str(x.slug) && str(x.slug) !== str(v.slug); });
     if (!others.length) return;
     var place = PICK.place || savedPlace() || FALLBACK;
     var dates = nextDates(others.map(function (x) { return str(x.vrat); }), place);
-    if (CAR === '3' && dates._today) {
-      others.sort(function (a, b) { return (dates[str(a.vrat)] || '9999') < (dates[str(b.vrat)] || '9999') ? -1 : 1; });
-    }
+    others.sort(function (a, b) { return (dates[str(a.vrat)] || '9999') < (dates[str(b.vrat)] || '9999') ? -1 : 1; });
 
-    var sec = el('section', 'vp-more vp-more--d' + CAR);
+    var sec = el('section', 'vp-more');
     sec.setAttribute('aria-labelledby', 'vp-more-title');
-    var wrap = el('div', 'container');
+
+    /* background layers */
+    var bg = el('div', 'vp-more__bg');
+    bg.setAttribute('aria-hidden', 'true');
+    var style = (data && data.style) || {};
+    var scene = el('img', 'vp-more__scene');
+    scene.alt = '';
+    scene.setAttribute('data-src', isMedia(str(style.moreBackground)) ? str(style.moreBackground) : MORE_BG);
+    bg.appendChild(scene);
+    bg.appendChild(el('span', 'vp-more__haze'));
+    bg.appendChild(el('span', 'vp-more__water'));
+    [1, 2, 3].forEach(function (n) { var d = el('span', 'vp-more__diya vp-more__diya--' + n); d.appendChild(el('i')); bg.appendChild(d); });
+    bg.appendChild(el('span', 'vp-more__lotus vp-more__lotus--l'));
+    bg.appendChild(el('span', 'vp-more__lotus vp-more__lotus--r'));
+    sec.appendChild(bg);
+
+    var wrap = el('div', 'container vp-more__inner');
     var head = el('div', 'vp-more__head');
+    var tw = el('div', 'vp-more__titles');
     var h = el('h2', 'vp-more__title');
     h.id = 'vp-more-title';
     h.appendChild(document.createTextNode('Other '));
     h.appendChild(el('span', 'vp-more__accent', 'Tithi & Vrat'));
-    head.appendChild(h);
-    head.appendChild(el('p', 'vp-more__sub', CAR === '3' ? 'Coming up next for ' + place.name + ', soonest first' : 'Dates, puja vidhi and vrat katha for every sacred day'));
-    var nav = el('div', 'vp-more__nav');
-    var prev = el('button', 'vp-more__btn', '‹'), next = el('button', 'vp-more__btn', '›');
-    prev.type = next.type = 'button';
-    prev.setAttribute('aria-label', 'Previous'); next.setAttribute('aria-label', 'Next');
-    nav.appendChild(prev); nav.appendChild(next);
-    head.appendChild(nav);
+    tw.appendChild(h);
+    tw.appendChild(svgIcon('<svg viewBox="0 0 240 24"><path d="M0 12h92M148 12h92"/><circle cx="96" cy="12" r="2.4"/><circle cx="144" cy="12" r="2.4"/><path d="M120 4c3 3.6 3 10.8 0 15.6-3-4.8-3-12 0-15.6zM120 19.6c-1.2-5.4-4.8-9-8.4-9.6 0 4.8 3 8.4 8.4 9.6zM120 19.6c1.2-5.4 4.8-9 8.4-9.6 0 4.8-3 8.4-8.4 9.6z"/></svg>', 'vp-more__orn'));
+    head.appendChild(tw);
+    if (dates._today) head.appendChild(el('p', 'vp-more__sub', 'Coming up next for ' + place.name + ', soonest first'));
     wrap.appendChild(head);
 
+    var stage = el('div', 'vp-more__stage');
+    var prev = el('button', 'vp-more__btn vp-more__btn--prev'), next = el('button', 'vp-more__btn vp-more__btn--next');
+    prev.type = next.type = 'button';
+    prev.setAttribute('aria-label', 'Previous'); next.setAttribute('aria-label', 'Next');
+    prev.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
+    next.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
+    var view = el('div', 'vp-more__view');
     var track = el('ul', 'vp-more__track');
+
     others.forEach(function (x, i) {
-      var key = str(x.vrat), iso = dates[key];
-      var li = el('li', 'vp-mc');
+      var key = str(x.vrat), iso = dates[key], n = iso ? daysBetween(dates._today, iso) : -1;
+      var li = el('li', 'vp-mc' + (i === 0 && iso ? ' is-next' : ''));
       li.style.setProperty('--i', i);
       var a = el('a', 'vp-mc__link');
       a.href = str(x.slug);
+      a.setAttribute('aria-label', str(x.name) + (iso ? ', ' + weekday(iso) + ' ' + longDate(iso) : '') + ': view details');
       var media = el('span', 'vp-mc__media');
-      var img = image(str(x.heroImage) || str(x.aboutImage), '', 'vp-mc__img');
-      if (img) {
-        /* the pictures load when the carousel comes into view (set below), not with the page */
-        img.setAttribute('data-src', img.getAttribute('src'));
-        img.removeAttribute('src');
-        img.removeAttribute('loading');
-        media.appendChild(img);
-      }
-      if (CAR === '1') media.appendChild(moonBadge(key));
-      if (CAR === '2') { var fl = el('span', 'vp-mc__diya'); fl.setAttribute('aria-hidden', 'true'); fl.appendChild(el('i')); media.appendChild(fl); }
-      if (CAR === '3' && iso) {
-        var d = dateOf(iso), leaf = el('span', 'vp-mc__leaf');
-        leaf.appendChild(el('b', null, MON3[d.getUTCMonth()]));
-        leaf.appendChild(el('strong', null, String(d.getUTCDate())));
-        leaf.appendChild(el('small', null, WD[d.getUTCDay()].slice(0, 3)));
-        media.appendChild(leaf);
-      }
+      var pic = [str(x.cardImage), str(x.heroImage), str(x.aboutImage)].filter(isMedia)[0];
+      if (pic) { var im = el('img', 'vp-mc__img'); im.alt = ''; im.setAttribute('data-src', pic); media.appendChild(im); }
       a.appendChild(media);
-      var body = el('span', 'vp-mc__body');
-      body.appendChild(el('b', 'vp-mc__name', str(x.name)));
       if (iso) {
-        var n = daysBetween(dates._today, iso);
-        body.appendChild(el('span', 'vp-mc__date', CAR === '3'
-          ? (n === 0 ? 'Today' : n === 1 ? 'Tomorrow' : 'In ' + n + ' days')
-          : 'Next: ' + weekday(iso).slice(0, 3) + ', ' + longDate(iso)));
+        var d = dateOf(iso), badge = el('span', 'vp-mc__badge');
+        badge.appendChild(el('b', null, MON3[d.getUTCMonth()]));
+        var dd = el('span', 'vp-mc__day');
+        dd.appendChild(el('strong', null, String(d.getUTCDate())));
+        dd.appendChild(el('small', null, WD[d.getUTCDay()].slice(0, 3)));
+        badge.appendChild(dd);
+        a.appendChild(badge);
       }
-      body.appendChild(el('span', 'vp-mc__more', 'View details →'));
-      a.appendChild(body);
+      var glass = el('span', 'vp-mc__glass');
+      glass.appendChild(el('b', 'vp-mc__name', str(x.name)));
+      var row = el('span', 'vp-mc__row');
+      if (iso) {
+        var pill = el('span', 'vp-mc__count');
+        pill.appendChild(svgIcon(ICON_CAL, 'vp-mc__cal'));
+        pill.appendChild(document.createTextNode(n === 0 ? 'Today' : n === 1 ? 'Tomorrow' : 'In ' + n + ' days'));
+        row.appendChild(pill);
+      }
+      row.appendChild(el('span', 'vp-mc__more', 'View details →'));
+      glass.appendChild(row);
+      a.appendChild(glass);
       li.appendChild(a);
       track.appendChild(li);
     });
-    wrap.appendChild(track);
-    if (CAR === '3') wrap.appendChild(el('div', 'vp-more__line'));
-    var dots = null;
-    if (CAR === '2') {
-      dots = el('div', 'vp-more__dots');
-      others.forEach(function (x, i) {
-        var b = el('button'); b.type = 'button'; b.setAttribute('aria-label', str(x.name));
-        b.addEventListener('click', function () { go(i); });
-        dots.appendChild(b);
-      });
-      wrap.appendChild(dots);
-    }
+    view.appendChild(track);
+    stage.appendChild(prev);
+    stage.appendChild(view);
+    stage.appendChild(next);
+    wrap.appendChild(stage);
     sec.appendChild(wrap);
     var faq = document.getElementById('vp-faq');
     faq.parentNode.insertBefore(sec, faq.nextSibling);
 
-    var cards = Array.prototype.slice.call(track.children);
-    function step() { return cards[0] ? cards[0].getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap || 0) : 240; }
-    function go(i) {
-      var c = cards[(i + cards.length) % cards.length];
-      track.scrollTo({ left: c.offsetLeft - (CAR === '2' ? (track.clientWidth - c.offsetWidth) / 2 : 0), behavior: 'smooth' });
+    /* endless loop: slide one card, then move that card to the other end without a jump */
+    var busy = false;
+    function shift() {
+      var c = track.children[0];
+      return c ? c.getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap || getComputedStyle(track).gap || 0) : 0;
     }
-    function active() {
-      var mid = track.scrollLeft + track.clientWidth / 2, best = 0, dist = 1e9;
-      cards.forEach(function (c, i) { var d = Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid); if (d < dist) { dist = d; best = i; } });
-      return best;
+    function fits() { return track.children.length <= Math.round(view.clientWidth / Math.max(1, shift())); }
+    function slide(dir) {
+      if (busy || fits()) return;
+      busy = true;
+      var w = shift();
+      if (dir > 0) {
+        track.style.transition = '';
+        track.style.transform = 'translateX(' + (-w) + 'px)';
+        onEnd(function () {
+          track.style.transition = 'none';
+          track.appendChild(track.firstElementChild);
+          track.style.transform = 'translateX(0)';
+          void track.offsetWidth;
+          track.style.transition = '';
+          busy = false;
+        });
+      } else {
+        track.style.transition = 'none';
+        track.insertBefore(track.lastElementChild, track.firstElementChild);
+        track.style.transform = 'translateX(' + (-w) + 'px)';
+        void track.offsetWidth;
+        track.style.transition = '';
+        track.style.transform = 'translateX(0)';
+        onEnd(function () { busy = false; });
+      }
     }
-    function move(dir) {
-      if (CAR === '2') return go(active() + dir);
-      var atEnd = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
-      if (dir > 0 && atEnd) track.scrollTo({ left: 0, behavior: 'smooth' });
-      else if (dir < 0 && track.scrollLeft <= 4) track.scrollTo({ left: track.scrollWidth, behavior: 'smooth' });
-      else track.scrollBy({ left: dir * step(), behavior: 'smooth' });
+    function onEnd(fn) {
+      var done = false;
+      var finish = function () { if (done) return; done = true; track.removeEventListener('transitionend', finish); fn(); };
+      track.addEventListener('transitionend', finish);
+      setTimeout(finish, 900);   /* reduced motion or no transition */
     }
-    prev.addEventListener('click', function () { move(-1); });
-    next.addEventListener('click', function () { move(1); });
+    prev.addEventListener('click', function () { slide(-1); });
+    next.addEventListener('click', function () { slide(1); });
+    /* swipe on phones */
+    var x0 = null, y0 = 0;
+    view.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+    view.addEventListener('touchend', function (e) {
+      if (x0 == null) return;
+      var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+      x0 = null;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) slide(dx < 0 ? 1 : -1);
+    }, { passive: true });
+    function arrows() { stage.classList.toggle('is-static', fits()); }
+    arrows();
+    window.addEventListener('resize', arrows);
 
-    /* the animation starts when the carousel comes into view */
+    /* pictures load as the section comes near; the cards rise in when it is in view */
     function loadPictures() {
-      Array.prototype.forEach.call(track.querySelectorAll('img[data-src]'), function (im) { im.src = im.getAttribute('data-src'); im.removeAttribute('data-src'); });
+      Array.prototype.forEach.call(sec.querySelectorAll('img[data-src]'), function (im) { im.decoding = 'async'; im.src = im.getAttribute('data-src'); im.removeAttribute('data-src'); });
     }
     if ('IntersectionObserver' in window) {
-      var near = new IntersectionObserver(function (en) {
-        if (en[0].isIntersecting) { loadPictures(); near.disconnect(); }
-      }, { rootMargin: '600px 0px' });
+      var near = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { loadPictures(); near.disconnect(); } }, { rootMargin: '600px 0px' });
       near.observe(sec);
-      var io = new IntersectionObserver(function (en) {
-        if (en[0].isIntersecting) { sec.classList.add('is-in'); io.disconnect(); }
-      }, { threshold: 0.25 });
+      var io = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { sec.classList.add('is-in'); io.disconnect(); } }, { threshold: 0.2 });
       io.observe(sec);
     } else { loadPictures(); sec.classList.add('is-in'); }
-
-    if (CAR === '2') {
-      /* the centred card holds the lit diya; it moves on by itself like an aarti, pausing while touched */
-      var mark = function () {
-        var i = active();
-        cards.forEach(function (c, j) { c.classList.toggle('is-active', j === i); });
-        Array.prototype.forEach.call(dots.children, function (d, j) { d.classList.toggle('is-on', j === i); });
-      };
-      /* side space so the first and last cards can sit in the middle */
-      var centre = function () {
-        var w = cards[0] ? cards[0].offsetWidth : 0, side = Math.max(0, (track.clientWidth - w) / 2);
-        track.style.paddingLeft = track.style.paddingRight = side + 'px';
-      };
-      centre();
-      window.addEventListener('resize', centre);
-      var t = 0;
-      track.addEventListener('scroll', function () { clearTimeout(t); t = setTimeout(mark, 60); }, { passive: true });
-      mark();
-      var paused = false, reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-      ['mouseenter', 'touchstart', 'focusin'].forEach(function (e) { sec.addEventListener(e, function () { paused = true; }, { passive: true }); });
-      ['mouseleave', 'focusout'].forEach(function (e) { sec.addEventListener(e, function () { paused = false; }); });
-      if (!reduce) setInterval(function () { if (!paused && sec.classList.contains('is-in') && !document.hidden) go(active() + 1); }, 3800);
-    }
   }
 
   function load(done) {
