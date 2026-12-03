@@ -345,7 +345,7 @@
 .vp-more__haze { position: absolute; inset: 0;
   background: linear-gradient(90deg, rgba(252, 236, 222, .82) 0%, rgba(252, 236, 222, .45) 38%, rgba(252, 236, 222, .15) 70%, transparent 100%),
               linear-gradient(180deg, rgba(250, 222, 200, .35), transparent 30%, transparent 70%, rgba(248, 214, 190, .35)); }
-.vp-more__water { position: absolute; left: 0; right: 0; bottom: 0; height: 34%; opacity: .55; mix-blend-mode: soft-light;
+.vp-more__water { position: absolute; left: 0; right: 0; bottom: 0; height: 34%; opacity: .35;
   background: repeating-linear-gradient(180deg, rgba(255, 255, 255, .0) 0 9px, rgba(255, 255, 255, .55) 10px, rgba(255, 255, 255, 0) 12px);
   -webkit-mask: linear-gradient(180deg, transparent, #000 40%); mask: linear-gradient(180deg, transparent, #000 40%); }
 .vp-more.is-in .vp-more__water { animation: vp-water 7s linear infinite; }
@@ -377,7 +377,7 @@
 .vp-more__stage { position: relative; }
 .vp-more__view { overflow: hidden; margin: 0 -10px; padding: 10px; }
 .vp-more__track { --vp-per: 4; --vp-gap: 18px; display: flex; gap: var(--vp-gap); margin: 0; padding: 0; list-style: none;
-  transition: transform .6s cubic-bezier(.22, .7, .2, 1); will-change: transform; }
+  transition: transform .6s cubic-bezier(.22, .7, .2, 1); }
 .vp-mc { flex: 0 0 calc((100% - (var(--vp-per) - 1) * var(--vp-gap)) / var(--vp-per)); }
 .vp-more.is-in .vp-mc { animation: vp-rise .7s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(var(--i, 0) * .09s); }
 @keyframes vp-rise { from { opacity: 0; transform: translateY(26px); } }
