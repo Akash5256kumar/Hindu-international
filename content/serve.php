@@ -22,6 +22,27 @@ if (!is_file($dir . '/.auto-publish-tithi-20261129.json') && is_file($dir . '/si
 $live = $dir . '/site.js';
 $fallback = $dir . '/content.js';
 
+/* ?drop=services,jyotirlingas — a page that does not use these lists gets the content without them
+   (they are most of the file, and this script blocks the first paint, which matters most on phones) */
+$droppable = ['services', 'jyotirlingas', 'jaapServices', 'vratPages'];
+$drop = array_values(array_intersect($droppable, explode(',', (string) ($_GET['drop'] ?? ''))));
+$source = file_exists($live) ? $live : (file_exists($fallback) ? $fallback : '');
+
+if ($drop && $source !== '') {
+    $js = (string) file_get_contents($source);
+    $start = strpos($js, '{');
+    $end = strrpos($js, '}');
+    $data = ($start !== false && $end !== false) ? json_decode(substr($js, $start, $end - $start + 1), true) : null;
+    if (is_array($data)) {
+        foreach ($drop as $key) {
+            unset($data[$key]);
+        }
+        $flags = JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT;
+        echo 'window.SITE_CONTENT = ', json_encode($data, $flags), ";\n";
+        exit;
+    }
+}
+
 if (file_exists($live)) {
     readfile($live);
 } elseif (file_exists($fallback)) {
