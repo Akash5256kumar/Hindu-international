@@ -350,24 +350,26 @@
 /* ---- animation (?anim=1 and 2) ---- */
 /* the open water of the picture, gently displaced */
 .vp-more__ripple { filter: url(#vp-ripple);
-  -webkit-mask: linear-gradient(180deg, transparent 57%, #000 60%, #000 86%, transparent 91%), linear-gradient(90deg, transparent 15%, #000 19%, #000 81%, transparent 84%);
+  -webkit-mask: linear-gradient(180deg, transparent 56%, #000 60%), linear-gradient(90deg, transparent 14%, #000 18%, #000 81%, transparent 84%);
   -webkit-mask-composite: source-in;
-  mask: linear-gradient(180deg, transparent 57%, #000 60%, #000 86%, transparent 91%), linear-gradient(90deg, transparent 15%, #000 19%, #000 81%, transparent 84%);
+  mask: linear-gradient(180deg, transparent 56%, #000 60%), linear-gradient(90deg, transparent 14%, #000 18%, #000 81%, transparent 84%);
   mask-composite: intersect; }
 .vp-more__sun { border-radius: 50%; background: radial-gradient(circle, rgba(255, 240, 200, .95), rgba(255, 200, 120, .4) 30%, transparent 68%);
   mix-blend-mode: screen; animation: vp-sun 6s ease-in-out infinite; }
 @keyframes vp-sun { 0%, 100% { opacity: .5; transform: scale(.9); } 50% { opacity: 1; transform: scale(1.12); } }
-.vp-more--anim .vp-more__lotus { transform-origin: 50% 80%; animation: vp-lotus 5s ease-in-out infinite; }
-@keyframes vp-lotus { 0%, 100% { transform: rotate(-.8deg); } 50% { transform: translateY(-1px) rotate(.9deg); } }
+.vp-more--anim .vp-more__lotus { transform-origin: 50% 85%; animation: vp-lotus 4.5s ease-in-out infinite; }
+@keyframes vp-lotus { 0%, 100% { transform: translate(-4px, 0) rotate(-1.6deg); } 50% { transform: translate(4px, -3px) rotate(1.6deg); } }
 /* the diyas drift slowly to and fro on the water and bob */
-.vp-more--anim .vp-more__diya--2 { animation: vp-drift-2 22s ease-in-out infinite alternate; }
-.vp-more--anim .vp-more__diya--3 { animation: vp-drift-3 26s ease-in-out -9s infinite alternate; }
-.vp-more--anim .vp-more__diya--4 { animation: vp-drift-4 18s ease-in-out -4s infinite alternate; }
-@keyframes vp-drift-2 { from { translate: -6% 0; } to { translate: 188% 0; } }
-@keyframes vp-drift-3 { from { translate: -125% 0; } to { translate: 37% 0; } }
-@keyframes vp-drift-4 { from { translate: -50% 0; } to { translate: 9% 0; } }
-.vp-more--anim .vp-more__diya-img, .vp-more--anim .vp-more__diya .vp-more__fl { animation: vp-bob 3.2s ease-in-out infinite; }
-.vp-more--anim .vp-more__diya--3 .vp-more__diya-img { animation-duration: 3.8s; }
+.vp-more--anim .vp-more__diya--1 { animation: vp-bob-s 4s ease-in-out infinite; }
+@keyframes vp-bob-s { 0%, 100% { transform: translateY(0) rotate(-.4deg); } 50% { transform: translateY(-1.2%) rotate(.4deg); } }
+.vp-more--anim .vp-more__diya--2 { animation: vp-drift-2 22s ease-in-out infinite alternate, vp-bob 3.2s ease-in-out infinite; }
+.vp-more--anim .vp-more__diya--3 { animation: vp-drift-3 26s ease-in-out -9s infinite alternate, vp-bob 3.8s ease-in-out -1s infinite; }
+.vp-more--anim .vp-more__diya--4 { animation: vp-drift-4 18s ease-in-out -4s infinite alternate, vp-bob 2.9s ease-in-out -2s infinite; }
+@keyframes vp-drift-2 { from { translate: -10% 0; } to { translate: 188% 0; } }
+@keyframes vp-drift-3 { from { translate: -104% 0; } to { translate: 42% 0; } }
+@keyframes vp-drift-4 { from { translate: -38% 0; } to { translate: 5% 0; } }
+/* the warm light of each diya on the water travels with it */
+.vp-more__refl { border-radius: 50%; background: radial-gradient(ellipse at 50% 30%, rgba(255, 200, 110, .55), rgba(255, 170, 80, .18) 45%, transparent 70%); mix-blend-mode: screen; }
 @keyframes vp-bob { 0%, 100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(-3%) rotate(1deg); } }
 /* flames sway from the wick and flicker; their light breathes */
 .vp-more--anim .vp-more__fl { transform-origin: 50% 96%; animation: vp-flame 1.9s ease-in-out infinite; }

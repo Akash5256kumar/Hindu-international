@@ -625,10 +625,10 @@
     var sec = el('section', 'vp-more');
     sec.setAttribute('aria-labelledby', 'vp-more-title');
 
-    /* background: the picture, its lower part (river, ledge) behind the cards; its own diyas and bells
-       are cut out so they stay in view: the diyas sit on a strip below the cards, the bells hang in the
-       top-right corner. By default (demo 1) the diyas drift on the water, flames flicker, the water ripples, the bells
-       swing, the lotus sways; ?anim=2 all of that, and petals drift down. */
+    /* background: the picture, its lower part (river) behind the cards. Its own diyas, lotus and bells
+       are cut out so they stay in view and can move: the diyas float on a strip of water below the cards,
+       the bells hang in the top-right corner. The diyas drift on the water, flames flicker, the water
+       ripples, the lotus sways, the bells swing and petals drift down. Nothing is drawn on top. */
     var bg = el('div', 'vp-more__bg');
     bg.setAttribute('aria-hidden', 'true');
     var style = (data && data.style) || {};
@@ -644,7 +644,7 @@
       (parent || art).appendChild(n);
       return n;
     }
-    var BELLS = [[1314, 0, 78, 120], [1379, 0, 74, 148], [1437, 0, 76, 110]], bells = [];
+    var BELLS = [[1298, 0, 74, 118], [1359, 0, 74, 146], [1420, 0, 74, 110]], BR = 1494, bells = [];
     layer('img', 'vp-more__scene', own || IMG + 'bg-clean.jpg');
     if (!own) {
       if (anim) {
@@ -652,28 +652,27 @@
         if (!document.getElementById('vp-ripple')) {
           var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
           svg.setAttribute('class', 'vp-more__svg');
-          svg.innerHTML = '<filter id="vp-ripple" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.004 0.06" numOctaves="2" seed="4"><animate attributeName="baseFrequency" dur="14s" values="0.004 0.06;0.005 0.075;0.004 0.06" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" scale="8" xChannelSelector="R" yChannelSelector="G"/></filter>';
+          svg.innerHTML = '<filter id="vp-ripple" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.005 0.07" numOctaves="2" seed="4"><animate attributeName="baseFrequency" dur="9s" values="0.005 0.07;0.006 0.09;0.005 0.07" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" scale="12" xChannelSelector="R" yChannelSelector="G"/></filter>';
           document.body.appendChild(svg);
         }
         layer('img', 'vp-more__ripple', IMG + 'bg-clean.jpg');
         layer('span', 'vp-more__sun', '', [333, 243, 140, 140]);
       }
-      layer('img', 'vp-more__lotus', IMG + 'lotus.png', [1330, 528, 268, 160]);
-      /* the big diya with the flowers stays in place; its flame flickers */
-      layer('span', 'vp-more__glow', '', [107, 478, 108, 108]);
-      layer('img', 'vp-more__fl', IMG + 'flame-1.png', [144, 480, 34, 104]);
-      /* the three small diyas, a little lower so they show below the cards; they drift on the water */
-      [[2, [310, 572, 154, 122], [65, 14, 24, 60]], [3, [896, 570, 172, 124], [73, 13, 26, 63]], [4, [1199, 592, 116, 100], [48, 10, 20, 46]]].forEach(function (d) {
+      layer('img', 'vp-more__lotus', IMG + 'lotus.png', [1328, 522, 270, 140]);
+      /* the picture's four diyas: the big one with the flowers bobs in place, the three small ones
+         sit a little lower (on the water below the cards) and drift to and fro */
+      [[1, [60, 480, 200, 170], [85, 8, 28, 104]], [2, [306, 582, 156, 146], [66, 8, 22, 62]], [3, [885, 570, 178, 158], [78, 12, 24, 68]], [4, [1194, 598, 116, 130], [52, 9, 18, 47]]].forEach(function (d) {
         var b = d[1], f = d[2];
         var w = layer('span', 'vp-more__diya vp-more__diya--' + d[0], '', b);
+        if (d[0] > 1) w.appendChild(pos(el('span', 'vp-more__refl'), [b[2] * .1, b[3] * .58, b[2] * .8, b[3] * .4], b[2], b[3]));
         layer('img', 'vp-more__diya-img', IMG + 'diya-' + d[0] + '.png', null, w);
         var g = f[2] * 3.4;
         w.appendChild(pos(el('span', 'vp-more__glow'), [f[0] + f[2] / 2 - g / 2, f[1] + f[3] * .45 - g / 2, g, g], b[2], b[3]));
         var fl = el('img', 'vp-more__fl'); fl.alt = ''; fl.setAttribute('data-src', IMG + 'flame-' + d[0] + '.png');
         w.appendChild(pos(fl, f, b[2], b[3]));
       });
-      if (anim === '2') {
-        /* petals of the picture drifting down */
+      if (anim) {
+        /* petals drifting down */
         [[60, 1, 0], [230, 2, -4], [1080, 1, -7], [1260, 2, -2.5], [420, 1, -9.5], [1500, 1, -5.5], [150, 2, -12]].forEach(function (p, i) {
           var fall = el('span', 'vp-more__fall vp-more__fall--' + (i % 3 + 1));
           fall.style.left = (p[0] / 16) + '%';
@@ -707,10 +706,10 @@
       }
       var w = 1600 * s, h = 700 * s, left = !own && w > 2 * W ? W - w : (W - w) / 2, top = own ? (H - h) * 0.22 : H - h;
       art.style.cssText = 'width:' + w + 'px;height:' + h + 'px;left:' + left + 'px;top:' + top + 'px';
-      var q = (W < 761 ? .55 : .85) * s, R = Math.min(W, left + 1513 * s);
+      var q = (W < 761 ? .55 : .85) * s, R = Math.min(W, left + BR * s);
       bells.forEach(function (n, i) {
         var b = BELLS[i];
-        n.style.cssText = 'left:' + (R - (1513 - b[0]) * q) + 'px;top:0;width:' + (b[2] * q) + 'px;height:' + (b[3] * q) + 'px';
+        n.style.cssText = 'left:' + (R - (BR - b[0]) * q) + 'px;top:0;width:' + (b[2] * q) + 'px;height:' + (b[3] * q) + 'px';
       });
     }
 
