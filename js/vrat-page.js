@@ -706,7 +706,7 @@
       }
       var w = 1600 * s, h = 700 * s, left = !own && w > 2 * W ? W - w : (W - w) / 2, top = own ? (H - h) * 0.22 : H - h;
       art.style.cssText = 'width:' + w + 'px;height:' + h + 'px;left:' + left + 'px;top:' + top + 'px';
-      var q = (W < 761 ? .55 : .85) * s, R = Math.min(W, left + BR * s);
+      var q = (W < 761 ? .5 : .85) * s, R = W < 761 ? W - 4 : Math.min(W, left + BR * s);
       bells.forEach(function (n, i) {
         var b = BELLS[i];
         n.style.cssText = 'left:' + (R - (BR - b[0]) * q) + 'px;top:0;width:' + (b[2] * q) + 'px;height:' + (b[3] * q) + 'px';
