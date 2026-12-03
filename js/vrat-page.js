@@ -662,8 +662,8 @@
       });
     }
     bg.appendChild(art);
-    /* the band shows the river part of the picture; its bells and leaves hang in the top corners */
-    var corners = own ? [] : [['bells', 620], ['leaves', 150]].map(function (c) {
+    /* the band shows the river part of the picture; its bells hang in the top-right corner */
+    var corners = own ? [] : [['bells', 330]].map(function (c) {
       var im = el('img', 'vp-more__corner vp-more__corner--' + c[0]);
       im.alt = '';
       im.setAttribute('data-src', 'assets/images/vrat/more-' + c[0] + '.png');
