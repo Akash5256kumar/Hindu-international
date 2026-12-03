@@ -340,27 +340,35 @@
 /* ---------- Other Tithi & Vrat carousel (above the FAQ) ----------
    Layers: .vp-more__bg (scene, haze, water, diyas) → cards (picture → frosted glass → text, badge) → arrows */
 .vp-more { position: relative; isolation: isolate; overflow: hidden; padding: 26px 0 30px; margin-bottom: 26px; background: #F8DCC6; }
-.vp-more__bg { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
-.vp-more__scene { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 22%; }
-.vp-more__haze { position: absolute; inset: 0;
-  background: linear-gradient(90deg, rgba(252, 236, 222, .82) 0%, rgba(252, 236, 222, .45) 38%, rgba(252, 236, 222, .15) 70%, transparent 100%),
-              linear-gradient(180deg, rgba(250, 222, 200, .35), transparent 30%, transparent 70%, rgba(248, 214, 190, .35)); }
-.vp-more__water { position: absolute; left: 0; right: 0; bottom: 0; height: 34%; opacity: .35;
-  background: repeating-linear-gradient(180deg, rgba(255, 255, 255, .0) 0 9px, rgba(255, 255, 255, .55) 10px, rgba(255, 255, 255, 0) 12px);
-  -webkit-mask: linear-gradient(180deg, transparent, #000 40%); mask: linear-gradient(180deg, transparent, #000 40%); }
-.vp-more.is-in .vp-more__water { animation: vp-water 7s linear infinite; }
-@keyframes vp-water { to { background-position: 0 48px; } }
-.vp-more__diya { position: absolute; bottom: 14px; width: 40px; height: 16px; border-radius: 4px 4px 50% 50% / 4px 4px 100% 100%;
-  background: linear-gradient(180deg, #D99A3A, #8A4A12); box-shadow: 0 6px 16px rgba(240, 140, 40, .45); }
-.vp-more__diya i { position: absolute; left: 50%; bottom: 12px; width: 10px; height: 20px; margin-left: -5px; border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
-  background: radial-gradient(ellipse at 50% 80%, #FFF7CF, #FFC33D 45%, #F2701A 82%); box-shadow: 0 0 16px 6px rgba(255, 175, 70, .6); transform-origin: 50% 100%; }
-.vp-more.is-in .vp-more__diya i { animation: vp-flame 1.2s ease-in-out infinite alternate; }
-.vp-more__diya--1 { left: 13%; }
-.vp-more__diya--2 { left: 58%; bottom: 8px; transform: scale(.8); }
-.vp-more__diya--3 { left: 86%; bottom: 18px; transform: scale(.7); }
-.vp-more__diya--2 i { animation-delay: -.4s !important; }
-.vp-more__diya--3 i { animation-delay: -.8s !important; }
-@keyframes vp-flame { 0% { transform: scale(1, 1) rotate(-3deg); } 50% { transform: scale(.9, 1.1) rotate(2deg); } 100% { transform: scale(1.06, .94) rotate(-1deg); } }
+.vp-more__bg { position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+.vp-more__art { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+.vp-more__art > * { position: absolute; }
+.vp-more__scene, .vp-more__ripple { left: 0; top: 0; width: 100%; height: 100%; display: block; }
+.vp-more__svg { position: absolute; width: 0; height: 0; }
+/* the water of the same picture, gently displaced */
+.vp-more__ripple { filter: url(#vp-ripple); -webkit-mask: linear-gradient(180deg, transparent 58%, #000 66%); mask: linear-gradient(180deg, transparent 58%, #000 66%); }
+/* the picture's own diyas, cut out: they drift on the water and bob */
+.vp-more__float img { display: block; width: 100%; height: 100%; }
+.vp-more__float--a { animation: vp-drift-a 18s ease-in-out infinite alternate, vp-bob 3.4s ease-in-out infinite; }
+.vp-more__float--b { animation: vp-drift-b 15s ease-in-out infinite alternate, vp-bob 3s ease-in-out -1.2s infinite; }
+@keyframes vp-drift-a { from { translate: -70px 0; } to { translate: 80px 0; } }
+@keyframes vp-drift-b { from { translate: -10px 0; } to { translate: 70px 0; } }
+@keyframes vp-bob { 0%, 100% { transform: translateY(0) rotate(-1.2deg); } 50% { transform: translateY(-2px) rotate(1.2deg); } }
+/* flame light: a warm glow over each real flame that flickers like a wick */
+.vp-more__flame { position: absolute; left: 50%; top: 22%; width: 70%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 214, 140, .75), rgba(255, 170, 70, .3) 40%, transparent 70%); mix-blend-mode: screen;
+  animation: vp-flicker 2.3s steps(1, end) infinite; }
+.vp-more__flame--big { left: auto; top: auto; translate: none; width: auto; }
+.vp-more__float--b .vp-more__flame { animation-delay: -.7s; }
+@keyframes vp-flicker { 0% { opacity: .85; } 12% { opacity: .6; } 20% { opacity: 1; } 33% { opacity: .7; } 47% { opacity: .95; } 58% { opacity: .65; } 71% { opacity: 1; } 86% { opacity: .75; } }
+/* the lotus sways on the ripples */
+.vp-more__lotus { transform-origin: 50% 85%; animation: vp-lotus 5s ease-in-out infinite; }
+@keyframes vp-lotus { 0%, 100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(-2px) rotate(1.2deg); } }
+/* the setting sun breathes */
+.vp-more__sun { border-radius: 50%; background: radial-gradient(circle, rgba(255, 236, 180, .9), rgba(255, 190, 110, .35) 35%, transparent 68%);
+  mix-blend-mode: screen; animation: vp-sun 6s ease-in-out infinite; }
+@keyframes vp-sun { 0%, 100% { opacity: .55; transform: scale(.92); } 50% { opacity: 1; transform: scale(1.08); } }
+@media (max-width: 760px) { .vp-more__ripple { display: none; } }
 
 .vp-more__inner { position: relative; }
 .vp-more__head { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 26px; margin: 0 0 12px; padding-left: 36px; }
@@ -428,48 +436,6 @@
 .vp-more__btn--prev { left: -62px; }
 .vp-more__btn--next { right: -62px; }
 .vp-more__stage.is-static .vp-more__btn { display: none; }
-
-/* Demo animation 1 (?anim=1) — Deep Daan: diyas float along the river */
-.vp-more__float { position: absolute; left: -60px; width: 34px; height: 30px; transform: scale(var(--s, 1)); animation: vp-drift 28s linear infinite; }
-.vp-more__fdiya { position: absolute; left: 0; bottom: 8px; width: 34px; height: 13px; border-radius: 3px 3px 50% 50% / 3px 3px 100% 100%;
-  background: linear-gradient(180deg, #E0A040, #8A4A12); animation: vp-bob 3s ease-in-out infinite; }
-.vp-more__fdiya i { position: absolute; left: 50%; bottom: 10px; width: 8px; height: 16px; margin-left: -4px; border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
-  background: radial-gradient(ellipse at 50% 80%, #FFF7CF, #FFC33D 45%, #F2701A 82%); box-shadow: 0 0 14px 5px rgba(255, 175, 70, .6);
-  transform-origin: 50% 100%; animation: vp-flame 1.1s ease-in-out infinite alternate; }
-.vp-more__frefl { position: absolute; left: 6px; bottom: -6px; width: 22px; height: 14px; border-radius: 50%;
-  background: radial-gradient(ellipse, rgba(255, 190, 90, .55), transparent 70%); filter: blur(2px); animation: vp-bob 3s ease-in-out infinite reverse; }
-@keyframes vp-drift { from { transform: translateX(0) scale(var(--s, 1)); } to { transform: translateX(calc(100vw + 120px)) scale(var(--s, 1)); } }
-@keyframes vp-bob { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-3px) rotate(2deg); } }
-
-/* Demo animation 2 (?anim=2) — Pushpa Varsha: petals drift down over the cards */
-.vp-more__petals { position: absolute; inset: 0; z-index: 3; pointer-events: none; overflow: hidden; }
-.vp-more__petal { position: absolute; top: -24px; width: 12px; height: 16px; border-radius: 80% 10% 80% 10%; opacity: 0;
-  animation: vp-petal 11s linear infinite; }
-.vp-more__petal--0 { background: linear-gradient(135deg, #FFB321, #F07A10); }
-.vp-more__petal--1 { background: linear-gradient(135deg, #FF8FA8, #E0436A); width: 11px; height: 14px; }
-.vp-more__petal--2 { background: linear-gradient(135deg, #FFD452, #F2A00F); width: 9px; height: 12px; }
-/* 2: petals settle on the river and fade; 3: a breeze from the bells carries them to the left */
-.vp-more--a2 .vp-more__petal { animation-name: vp-petal-land; }
-.vp-more--a3 .vp-more__petal { animation-name: vp-petal-wind; }
-@keyframes vp-petal-land {
-  0% { opacity: 0; transform: translate(0, 0) rotate(var(--r, 0deg)); }
-  8% { opacity: .9; }
-  60% { opacity: .9; transform: translate(var(--x, 30px), 300px) rotate(calc(var(--r, 0deg) + 220deg)); }
-  100% { opacity: 0; transform: translate(calc(var(--x, 30px) * 1.6), 318px) rotate(calc(var(--r, 0deg) + 240deg)) scaleY(.5); }
-}
-@keyframes vp-petal-wind {
-  0% { opacity: 0; transform: translate(0, 0) rotate(var(--r, 0deg)); }
-  10% { opacity: .9; }
-  90% { opacity: .85; }
-  100% { opacity: 0; transform: translate(-520px, 420px) rotate(calc(var(--r, 0deg) + 420deg)); }
-}
-@keyframes vp-petal {
-  0% { opacity: 0; transform: translate(0, 0) rotate(var(--r, 0deg)); }
-  8% { opacity: .9; }
-  50% { transform: translate(var(--x, 30px), 260px) rotate(calc(var(--r, 0deg) + 180deg)); }
-  90% { opacity: .85; }
-  100% { opacity: 0; transform: translate(0, 540px) rotate(calc(var(--r, 0deg) + 360deg)); }
-}
 
 @media (max-width: 1340px) { .vp-more__btn--prev { left: -8px; } .vp-more__btn--next { right: -8px; } }
 @media (max-width: 1100px) { .vp-more__track { --vp-per: 3; } }

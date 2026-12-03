@@ -625,39 +625,49 @@
     var sec = el('section', 'vp-more');
     sec.setAttribute('aria-labelledby', 'vp-more-title');
 
-    /* background layers */
+    /* background: the picture itself, in layers that can move (no drawn shapes on top).
+       ?anim=1 its floating diyas drift on the water and every flame flickers;
+       ?anim=2 + the water ripples and the lotus sways; ?anim=3 + the setting sun glows. */
     var bg = el('div', 'vp-more__bg');
     bg.setAttribute('aria-hidden', 'true');
     var style = (data && data.style) || {};
-    var scene = el('img', 'vp-more__scene');
-    scene.alt = '';
-    scene.setAttribute('data-src', isMedia(str(style.moreBackground)) ? str(style.moreBackground) : MORE_BG);
-    bg.appendChild(scene);
-    bg.appendChild(el('span', 'vp-more__haze'));
-    bg.appendChild(el('span', 'vp-more__water'));
-    /* demo animations (?anim=1|2|3): floating diyas + falling petals, combined three ways */
-    var anim = (location.search.match(/[?&]anim=([123])\b/) || [])[1] || '';
-    var A = { '1': { diyas: 5, petals: 10 }, '2': { diyas: 3, petals: 14 }, '3': { diyas: 4, petals: 12 } }[anim];
-    if (A) {
-      sec.classList.add('vp-more--a' + anim);
-      [[0, 30, 1], [-11, 36, .8], [-20, 28, .9], [-5, 40, .7], [-26, 33, .85]].slice(0, A.diyas).forEach(function (f, i) {
-        var d = el('span', 'vp-more__float');
-        d.style.cssText = 'animation-delay:' + f[0] + 's;animation-duration:' + f[1] + 's;bottom:' + (8 + i * 7) + 'px;--s:' + f[2];
-        var dy = el('span', 'vp-more__fdiya'); dy.appendChild(el('i')); d.appendChild(dy);
-        d.appendChild(el('span', 'vp-more__frefl'));
-        bg.appendChild(d);
-      });
-      var petals = el('div', 'vp-more__petals');
-      petals.setAttribute('aria-hidden', 'true');
-      for (var p = 0; p < A.petals; p++) {
-        var pe = el('span', 'vp-more__petal vp-more__petal--' + (p % 3));
-        var left = anim === '3' ? 45 + (p * 29) % 60 : (p * 37) % 100;
-        pe.style.cssText = 'left:' + left + '%;animation-delay:' + (-(p * 1.7) % 13).toFixed(1) + 's;animation-duration:' + (11 + (p % 5) * 1.8) + 's;--r:' + ((p * 47) % 360) + 'deg;--x:' + ((p % 2 ? 1 : -1) * (30 + (p * 13) % 50)) + 'px';
-        petals.appendChild(pe);
-      }
-      sec.appendChild(petals);
+    var own = isMedia(str(style.moreBackground)) ? str(style.moreBackground) : '';
+    var anim = own ? '' : (location.search.match(/[?&]anim=([123])\b/) || [])[1] || '';
+    var art = el('div', 'vp-more__art');
+    function layer(tag, cls, src, box) {
+      var n = el(tag, cls);
+      if (src) { n.alt = ''; n.setAttribute('data-src', src); }
+      if (box) n.style.cssText = 'left:' + (box[0] / 16) + '%;top:' + (box[1] / 7) + '%;width:' + (box[2] / 16) + '%;height:' + (box[3] / 7) + '%';
+      art.appendChild(n);
+      return n;
     }
+    layer('img', 'vp-more__scene', own || (anim ? 'assets/images/vrat/more-bg-clean.jpg' : MORE_BG));
+    if (anim) {
+      sec.classList.add('vp-more--a' + anim);
+      if (anim !== '1' && !document.getElementById('vp-ripple')) {
+        var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        svg.setAttribute('class', 'vp-more__svg');
+        svg.innerHTML = '<filter id="vp-ripple" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.004 0.06" numOctaves="2" seed="4"><animate attributeName="baseFrequency" dur="16s" values="0.004 0.06;0.005 0.075;0.004 0.06" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" scale="9" xChannelSelector="R" yChannelSelector="G"/></filter>';
+        document.body.appendChild(svg);
+      }
+      if (anim !== '1') layer('img', 'vp-more__ripple', 'assets/images/vrat/more-bg-clean.jpg');
+      if (anim === '3') layer('span', 'vp-more__sun', '', [344, 254, 120, 120]);
+      layer('span', 'vp-more__flame vp-more__flame--big', '', [40, 500, 72, 72]);
+      if (anim !== '1') layer('img', 'vp-more__lotus', 'assets/images/vrat/more-lotus.png', [1372, 548, 222, 108]);
+      [['a', [966, 586, 116, 70]], ['b', [252, 588, 104, 68]]].forEach(function (d) {
+        var w = layer('span', 'vp-more__float vp-more__float--' + d[0], '', d[1]);
+        var im = el('img'); im.alt = ''; im.setAttribute('data-src', 'assets/images/vrat/more-diya-' + d[0] + '.png');
+        w.appendChild(im);
+        w.appendChild(el('span', 'vp-more__flame'));
+      });
+    }
+    bg.appendChild(art);
     sec.appendChild(bg);
+    /* the picture fills the band like "cover", kept a little above the middle so the bells stay in view */
+    function fit() {
+      var W = sec.clientWidth, H = sec.clientHeight, s = Math.max(W / 1600, H / 700), w = 1600 * s, h = 700 * s;
+      art.style.cssText = 'width:' + w + 'px;height:' + h + 'px;left:' + ((W - w) / 2) + 'px;top:' + ((H - h) * 0.22) + 'px';
+    }
 
     var wrap = el('div', 'container vp-more__inner');
     var head = el('div', 'vp-more__head');
@@ -723,6 +733,8 @@
     sec.appendChild(wrap);
     var faq = document.getElementById('vp-faq');
     faq.parentNode.insertBefore(sec, faq);
+    fit();
+    window.addEventListener('resize', fit);
 
     /* endless loop: slide one card, then move that card to the other end without a jump */
     var busy = false;
