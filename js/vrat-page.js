@@ -658,7 +658,13 @@
       a.href = str(x.slug);
       var media = el('span', 'vp-mc__media');
       var img = image(str(x.heroImage) || str(x.aboutImage), '', 'vp-mc__img');
-      if (img) media.appendChild(img);
+      if (img) {
+        /* the pictures load when the carousel comes into view (set below), not with the page */
+        img.setAttribute('data-src', img.getAttribute('src'));
+        img.removeAttribute('src');
+        img.removeAttribute('loading');
+        media.appendChild(img);
+      }
       if (CAR === '1') media.appendChild(moonBadge(key));
       if (CAR === '2') { var fl = el('span', 'vp-mc__diya'); fl.setAttribute('aria-hidden', 'true'); fl.appendChild(el('i')); media.appendChild(fl); }
       if (CAR === '3' && iso) {
@@ -720,12 +726,19 @@
     next.addEventListener('click', function () { move(1); });
 
     /* the animation starts when the carousel comes into view */
+    function loadPictures() {
+      Array.prototype.forEach.call(track.querySelectorAll('img[data-src]'), function (im) { im.src = im.getAttribute('data-src'); im.removeAttribute('data-src'); });
+    }
     if ('IntersectionObserver' in window) {
+      var near = new IntersectionObserver(function (en) {
+        if (en[0].isIntersecting) { loadPictures(); near.disconnect(); }
+      }, { rootMargin: '600px 0px' });
+      near.observe(sec);
       var io = new IntersectionObserver(function (en) {
         if (en[0].isIntersecting) { sec.classList.add('is-in'); io.disconnect(); }
       }, { threshold: 0.25 });
       io.observe(sec);
-    } else sec.classList.add('is-in');
+    } else { loadPictures(); sec.classList.add('is-in'); }
 
     if (CAR === '2') {
       /* the centred card holds the lit diya; it moves on by itself like an aarti, pausing while touched */
