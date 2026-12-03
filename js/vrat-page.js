@@ -597,7 +597,7 @@
      Layers (each can be animated on its own): background scene → river glow → diyas →
      card pictures → frosted glass → text and date badge → arrows. Endless loop, no dots. */
   var MON3 = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-  var MORE_BG = 'assets/images/tithi/hero-banner.jpg';
+  var MORE_BG = 'assets/images/vrat/more-bg.jpg';
 
   function nextDates(keys, place) {
     var P = window.Panchang, V = window.PanchangVrats, out = {};
@@ -635,26 +635,24 @@
     bg.appendChild(scene);
     bg.appendChild(el('span', 'vp-more__haze'));
     bg.appendChild(el('span', 'vp-more__water'));
-    [1, 2, 3].forEach(function (n) { var d = el('span', 'vp-more__diya vp-more__diya--' + n); d.appendChild(el('i')); bg.appendChild(d); });
-    var anim = (location.search.match(/[?&]anim=([12])\b/) || [])[1] || '';
-    if (anim === '1') {
-      /* Deep Daan: lit diyas float slowly down the river, each with its reflection */
-      sec.classList.add('vp-more--a1');
-      [[0, 26, 1], [-9, 31, .8], [-17, 24, .9], [-4, 34, .7], [-22, 29, .85]].forEach(function (f, i) {
+    /* demo animations (?anim=1|2|3): floating diyas + falling petals, combined three ways */
+    var anim = (location.search.match(/[?&]anim=([123])\b/) || [])[1] || '';
+    var A = { '1': { diyas: 5, petals: 10 }, '2': { diyas: 3, petals: 14 }, '3': { diyas: 4, petals: 12 } }[anim];
+    if (A) {
+      sec.classList.add('vp-more--a' + anim);
+      [[0, 30, 1], [-11, 36, .8], [-20, 28, .9], [-5, 40, .7], [-26, 33, .85]].slice(0, A.diyas).forEach(function (f, i) {
         var d = el('span', 'vp-more__float');
-        d.style.cssText = 'animation-delay:' + f[0] + 's;animation-duration:' + f[1] + 's;bottom:' + (6 + i * 5) + 'px;--s:' + f[2];
+        d.style.cssText = 'animation-delay:' + f[0] + 's;animation-duration:' + f[1] + 's;bottom:' + (8 + i * 7) + 'px;--s:' + f[2];
         var dy = el('span', 'vp-more__fdiya'); dy.appendChild(el('i')); d.appendChild(dy);
         d.appendChild(el('span', 'vp-more__frefl'));
         bg.appendChild(d);
       });
-    } else if (anim === '2') {
-      /* Pushpa Varsha: marigold and rose petals drift down over the cards, like an offering */
-      sec.classList.add('vp-more--a2');
       var petals = el('div', 'vp-more__petals');
       petals.setAttribute('aria-hidden', 'true');
-      for (var p = 0; p < 16; p++) {
+      for (var p = 0; p < A.petals; p++) {
         var pe = el('span', 'vp-more__petal vp-more__petal--' + (p % 3));
-        pe.style.cssText = 'left:' + ((p * 37) % 100) + '%;animation-delay:' + (-(p * 1.3) % 11).toFixed(1) + 's;animation-duration:' + (9 + (p % 5) * 1.6) + 's;--r:' + ((p * 47) % 360) + 'deg;--x:' + ((p % 2 ? 1 : -1) * (30 + (p * 13) % 50)) + 'px';
+        var left = anim === '3' ? 45 + (p * 29) % 60 : (p * 37) % 100;
+        pe.style.cssText = 'left:' + left + '%;animation-delay:' + (-(p * 1.7) % 13).toFixed(1) + 's;animation-duration:' + (11 + (p % 5) * 1.8) + 's;--r:' + ((p * 47) % 360) + 'deg;--x:' + ((p % 2 ? 1 : -1) * (30 + (p * 13) % 50)) + 'px';
         petals.appendChild(pe);
       }
       sec.appendChild(petals);
@@ -671,7 +669,6 @@
     tw.appendChild(h);
     tw.appendChild(svgIcon('<svg viewBox="0 0 240 24"><path d="M0 12h92M148 12h92"/><circle cx="96" cy="12" r="2.4"/><circle cx="144" cy="12" r="2.4"/><path d="M120 4c3 3.6 3 10.8 0 15.6-3-4.8-3-12 0-15.6zM120 19.6c-1.2-5.4-4.8-9-8.4-9.6 0 4.8 3 8.4 8.4 9.6zM120 19.6c1.2-5.4 4.8-9 8.4-9.6 0 4.8-3 8.4-8.4 9.6z"/></svg>', 'vp-more__orn'));
     head.appendChild(tw);
-    if (dates._today) head.appendChild(el('p', 'vp-more__sub', 'Coming up next for ' + place.name + ', soonest first'));
     wrap.appendChild(head);
 
     var stage = el('div', 'vp-more__stage');

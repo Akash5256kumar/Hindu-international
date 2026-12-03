@@ -341,7 +341,7 @@
    Layers: .vp-more__bg (scene, haze, water, diyas) → cards (picture → frosted glass → text, badge) → arrows */
 .vp-more { position: relative; isolation: isolate; overflow: hidden; padding: 26px 0 30px; margin-bottom: 26px; background: #F8DCC6; }
 .vp-more__bg { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
-.vp-more__scene { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: right center; }
+.vp-more__scene { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 58%; }
 .vp-more__haze { position: absolute; inset: 0;
   background: linear-gradient(90deg, rgba(252, 236, 222, .82) 0%, rgba(252, 236, 222, .45) 38%, rgba(252, 236, 222, .15) 70%, transparent 100%),
               linear-gradient(180deg, rgba(250, 222, 200, .35), transparent 30%, transparent 70%, rgba(248, 214, 190, .35)); }
@@ -448,6 +448,21 @@
 .vp-more__petal--0 { background: linear-gradient(135deg, #FFB321, #F07A10); }
 .vp-more__petal--1 { background: linear-gradient(135deg, #FF8FA8, #E0436A); width: 11px; height: 14px; }
 .vp-more__petal--2 { background: linear-gradient(135deg, #FFD452, #F2A00F); width: 9px; height: 12px; }
+/* 2: petals settle on the river and fade; 3: a breeze from the bells carries them to the left */
+.vp-more--a2 .vp-more__petal { animation-name: vp-petal-land; }
+.vp-more--a3 .vp-more__petal { animation-name: vp-petal-wind; }
+@keyframes vp-petal-land {
+  0% { opacity: 0; transform: translate(0, 0) rotate(var(--r, 0deg)); }
+  8% { opacity: .9; }
+  60% { opacity: .9; transform: translate(var(--x, 30px), 300px) rotate(calc(var(--r, 0deg) + 220deg)); }
+  100% { opacity: 0; transform: translate(calc(var(--x, 30px) * 1.6), 318px) rotate(calc(var(--r, 0deg) + 240deg)) scaleY(.5); }
+}
+@keyframes vp-petal-wind {
+  0% { opacity: 0; transform: translate(0, 0) rotate(var(--r, 0deg)); }
+  10% { opacity: .9; }
+  90% { opacity: .85; }
+  100% { opacity: 0; transform: translate(-520px, 420px) rotate(calc(var(--r, 0deg) + 420deg)); }
+}
 @keyframes vp-petal {
   0% { opacity: 0; transform: translate(0, 0) rotate(var(--r, 0deg)); }
   8% { opacity: .9; }
