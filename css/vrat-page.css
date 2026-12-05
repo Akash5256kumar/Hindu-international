@@ -487,3 +487,9 @@
 @media (prefers-reduced-motion: reduce) {
   .vp-more *, .vp-more *::before, .vp-more *::after { animation: none !important; transition-duration: .01s !important; }
 }
+
+/* Masik Shivratri, Sankranti, Sankashti Chaturthi: the "Significance" box ends after its picture
+   instead of stretching to the height of the "Upcoming" box next to it */
+.vp-page--masik-shivratri .vp-card--about,
+.vp-page--sankranti .vp-card--about,
+.vp-page--sankashti-chaturthi .vp-card--about { align-self: start; }

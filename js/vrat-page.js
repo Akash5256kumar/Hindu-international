@@ -556,6 +556,7 @@
     list(v.styles).filter(function (s) { return str(s.section) === 'all'; }).forEach(function (s) { applyStyle(main, s); });
     main.classList.add('vp-tone--' + (v.tone === 'navy' ? 'navy' : 'maroon'));
     if (DEMO) main.classList.add('vp-demo', 'vp-demo--' + DEMO);
+    main.classList.add('vp-page--' + str(v.slug).replace(/[^a-z0-9-]/g, ''));
 
     renderHero(document.getElementById('vp-hero'), v);
     var renderers = {
