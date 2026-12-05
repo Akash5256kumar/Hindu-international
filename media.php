@@ -22,8 +22,10 @@ function media_fail(int $code): void
 
 $src = (string) ($_GET['src'] ?? '');
 $width = (int) ($_GET['w'] ?? 0);
+// f=webp: the same picture as a WebP (transparency kept); w=0 keeps its own size
+$webp = ($_GET['f'] ?? '') === 'webp';
 
-if (!in_array($width, MEDIA_WIDTHS, true)
+if (!(in_array($width, MEDIA_WIDTHS, true) || ($webp && $width === 0))
     || !preg_match('#^(uploads|assets/images)/[\w\-./]+\.(jpe?g|png|webp)$#i', $src)
     || strpos($src, '..') !== false) {
     media_fail(400);
@@ -58,7 +60,54 @@ function media_send(string $file, string $type): void
     exit;
 }
 
+/** WebP copy, same look (quality 90, alpha kept), at its own size or a smaller width */
+function media_webp(string $path, string $src, array $info, int $width, string $type): void
+{
+    if ($width >= $info[0]) {
+        $width = 0;
+    }
+    if (!function_exists('imagewebp') || !function_exists('imagecreatetruecolor') || $info[2] === IMAGETYPE_WEBP) {
+        media_send($path, $type);
+    }
+    $cacheFile = MEDIA_CACHE_DIR . '/' . sha1($src . '|' . filemtime($path) . '|' . $width . '|webp') . '.webp';
+    if (is_file($cacheFile)) {
+        media_send($cacheFile, 'image/webp');
+    }
+    $load = $info[2] === IMAGETYPE_PNG ? 'imagecreatefrompng' : 'imagecreatefromjpeg';
+    $image = function_exists($load) ? @$load($path) : false;
+    if (!$image) {
+        media_send($path, $type);
+    }
+    if (!imageistruecolor($image)) {
+        imagepalettetotruecolor($image);
+    }
+    imagealphablending($image, false);
+    imagesavealpha($image, true);
+    if ($width) {
+        $height = (int) round($info[1] * $width / $info[0]);
+        $small = imagecreatetruecolor($width, $height);
+        imagealphablending($small, false);
+        imagesavealpha($small, true);
+        imagefill($small, 0, 0, imagecolorallocatealpha($small, 0, 0, 0, 127));
+        imagecopyresampled($small, $image, 0, 0, 0, 0, $width, $height, $info[0], $info[1]);
+        $image = $small;
+    }
+    if (!is_dir(MEDIA_CACHE_DIR)) {
+        @mkdir(MEDIA_CACHE_DIR, 0755, true);
+    }
+    $tmp = $cacheFile . '.' . bin2hex(random_bytes(4)) . '.tmp';
+    if (is_dir(MEDIA_CACHE_DIR) && @imagewebp($image, $tmp, 90) && filesize($tmp) > 0
+        && filesize($tmp) < filesize($path) && @rename($tmp, $cacheFile)) {
+        media_send($cacheFile, 'image/webp');
+    }
+    @unlink($tmp);
+    media_send($path, $type);   // no gain or could not save: the original
+}
+
 $type = $types[$info[2]];
+if ($webp) {
+    media_webp($path, $src, $info, $width, $type);
+}
 $gd = function_exists('imagecreatetruecolor') && function_exists('imagejpeg');
 if (!$gd || $info[0] <= $width) {
     media_send($path, $type);

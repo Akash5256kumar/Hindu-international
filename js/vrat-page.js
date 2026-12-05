@@ -35,10 +35,18 @@
     });
     return node;
   }
+  /* a PNG comes as a much lighter WebP copy (same size, same transparency, made by media.php);
+     if that copy cannot load, the original PNG is used */
+  function light(path) { return /.png$/i.test(path) ? 'media.php?src=' + encodeURIComponent(path) + '&w=0&f=webp' : path; }
+  function setLight(img, path) {
+    var w = light(path);
+    if (w !== path) img.onerror = function () { img.onerror = null; img.removeAttribute('srcset'); img.src = path; };
+    img.src = w;
+  }
   function image(path, alt, cls) {
     if (!isMedia(path)) return null;
     var img = el('img', cls);
-    img.src = path;
+    setLight(img, path);
     img.alt = str(alt);
     img.loading = 'lazy';
     img.decoding = 'async';
@@ -214,7 +222,7 @@
       /* phones get a lighter copy of the same banner (media.php), big screens the original */
       if (/\.(jpe?g|png|webp)$/i.test(str(v.heroImage))) {
         var sized = function (w) { return 'media.php?src=' + encodeURIComponent(str(v.heroImage)) + '&w=' + w; };
-        img.srcset = sized(480) + ' 480w, ' + sized(828) + ' 828w, ' + str(v.heroImage) + ' 1600w';
+        img.srcset = sized(480) + ' 480w, ' + sized(828) + ' 828w, ' + light(str(v.heroImage)) + ' 1600w';
         img.sizes = '100vw';
       }
       if (isMedia(v.heroImageMobile)) {          /* own picture for phones */
@@ -223,7 +231,7 @@
         src.srcset = v.heroImageMobile;
         if (/\.(jpe?g|png|webp)$/i.test(str(v.heroImageMobile))) {
           var msized = function (w) { return 'media.php?src=' + encodeURIComponent(str(v.heroImageMobile)) + '&w=' + w; };
-          src.srcset = msized(480) + ' 480w, ' + msized(828) + ' 828w, ' + str(v.heroImageMobile) + ' 1600w';
+          src.srcset = msized(480) + ' 480w, ' + msized(828) + ' 828w, ' + light(str(v.heroImageMobile)) + ' 1600w';
           src.sizes = '100vw';
         }
         pic.appendChild(src);
@@ -873,7 +881,7 @@
 
     /* pictures load as the section comes near; the cards rise in when it is in view */
     function loadPictures() {
-      Array.prototype.forEach.call(sec.querySelectorAll('img[data-src]'), function (im) { im.decoding = 'async'; im.src = im.getAttribute('data-src'); im.removeAttribute('data-src'); });
+      Array.prototype.forEach.call(sec.querySelectorAll('img[data-src]'), function (im) { im.decoding = 'async'; setLight(im, im.getAttribute('data-src')); im.removeAttribute('data-src'); });
     }
     if ('IntersectionObserver' in window) {
       var near = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { loadPictures(); near.disconnect(); } }, { rootMargin: '600px 0px' });
