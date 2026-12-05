@@ -1,6 +1,6 @@
 /* Scene FX (js/scene-fx.js): the photo's own water, flames and bells, moving */
 .sfx-defs { position: absolute; width: 0; height: 0; }
-.sfx { position: absolute; overflow: hidden; pointer-events: none; z-index: 1; }
+.sfx { position: absolute; overflow: hidden; pointer-events: none; }
 .sfx__art { position: absolute; }
 .sfx__art > * { position: absolute; }
 .sfx__ripple { left: 0; top: 0; width: 100%; height: 100%; max-width: none; display: block; }
@@ -8,7 +8,7 @@
 .sfx__flame, .sfx__sway { overflow: hidden; }
 .sfx-copy { position: absolute; display: block; max-width: none; }
 
-/* flames: a copy of the real flame grows and leans from its wick, never smaller than the photo's own */
+/* flames: a copy of the real flame rises and leans from its wick, never smaller than the photo's own */
 .sfx__flame { transform-origin: 50% 92%;
   -webkit-mask-image: radial-gradient(50% 50% at 50% 52%, #000 58%, transparent 100%); mask-image: radial-gradient(50% 50% at 50% 52%, #000 58%, transparent 100%);
   animation: sfx-flame 1.8s ease-in-out infinite; }
@@ -16,10 +16,10 @@
 .sfx__flame--3 { animation-duration: 2.1s; animation-delay: -1.2s; }
 .sfx__flame--4 { animation-duration: 1.7s; animation-delay: -.3s; }
 @keyframes sfx-flame {
-  0%, 100% { transform: scale(1.02, 1.03) skewX(0); }
-  25% { transform: scale(1.04, 1.12) skewX(-3deg); }
-  50% { transform: scale(1.01, 1.05) skewX(2deg); }
-  75% { transform: scale(1.03, 1.14) skewX(-1.5deg); }
+  0%, 100% { transform: scale(1.02, 1.04) skewX(0); }
+  20% { transform: scale(1.06, 1.2) skewX(-5deg); }
+  45% { transform: scale(1.01, 1.06) skewX(3deg); }
+  70% { transform: scale(1.05, 1.22) skewX(-2deg); }
 }
 .sfx__glow { border-radius: 50%; background: radial-gradient(circle, rgba(255, 210, 130, .55), rgba(255, 165, 60, .2) 42%, transparent 70%);
   mix-blend-mode: screen; animation: sfx-flicker 2.4s steps(1, end) infinite; }

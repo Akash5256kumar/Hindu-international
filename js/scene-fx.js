@@ -65,8 +65,15 @@
   }
 
   function apply(img, demo) {
-    if (!img || img.getAttribute('data-sfx')) return;
+    if (!img) return;
     var src = img.currentSrc || img.src || '', S = null;
+    try { src = decodeURIComponent(src); } catch (e) { /* keep as is */ }
+    if (img._sfx) {
+      if (img._sfx.src === src) return;
+      /* the picture was changed (e.g. the admin picture replaced the default): start again */
+      img._sfx.lay.parentNode.removeChild(img._sfx.lay);
+      img._sfx = null; img.removeAttribute('data-sfx');
+    }
     SCENES.forEach(function (s) { if (src.indexOf(s.match) >= 0) S = s; });
     if (!S || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
     img.setAttribute('data-sfx', demo);
@@ -109,6 +116,7 @@
       art.appendChild(wrap);
     });
     host.insertBefore(lay, img.nextSibling);
+    img._sfx = { src: src, lay: lay };
 
     /* place the layers exactly over the photo as it is drawn (object-fit / object-position) */
     function fit() {
@@ -134,4 +142,14 @@
   }
 
   window.SceneFx = { apply: apply };
+
+  /* pictures marked data-fx="1" come alive once they have loaded (after the admin picture is set) */
+  function init() {
+    Array.prototype.forEach.call(document.querySelectorAll('img[data-fx]'), function (im) {
+      function go() { if (im.naturalWidth) apply(im, im.getAttribute('data-fx')); }
+      im.addEventListener('load', go);
+      if (im.complete) go();
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
