@@ -408,6 +408,35 @@
 
   /* testing only, on the local preview server: ?asof=2027-01-16 shows the page as on that date */
   var ASOF = location.hostname === '127.0.0.1' ? (location.search.match(/asof=(\d{4})-(\d\d)-(\d\d)/) || null) : null;
+  /* The year of vrat and festival dates takes a second or more to work out (several on a phone).
+     It is worked out in the background (js/panchang/worker.js) so the page shows at once, and kept in
+     this browser for the day, so the next visit shows the dates straight away. */
+  var CALC_VER = 'jpl-20261130.fest2-20261130', CALC_KEY = 'tu-calc-v1', CALC_ID = 0, CALC_PENDING = false, WORKER = null, WREQ = 0, WWAIT = {};
+  function calcKey() { return [CALC_VER, (+PLACE.lat).toFixed(3), (+PLACE.lon).toFixed(3), +PLACE.elev || 0, PLACE.tz, TODAY, END].join('|'); }
+  var ISO_TIME = /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(\.\d+)?Z$/;
+  function cacheGet(k) {
+    try {
+      var raw = localStorage.getItem(CALC_KEY); if (!raw) return null;
+      var c = JSON.parse(raw, function (key, val) { return typeof val === 'string' && ISO_TIME.test(val) ? new Date(val) : val; });
+      return c && c.k === k ? c : null;
+    } catch (e) { return null; }
+  }
+  function cacheSet(k, v, f) { try { localStorage.setItem(CALC_KEY, JSON.stringify({ k: k, v: v, f: f })); } catch (e) { /* storage full or off */ } }
+  function calcLists(place, from, to, done) {
+    function here() { var v = null, f = null; try { v = window.PanchangVrats.list(place, from, to); } catch (e) {} try { f = window.PanchangFestivals.list(place, from, to); } catch (e) {} done(v, f); }
+    if (!window.Worker) { setTimeout(here, 20); return; }
+    try {
+      if (!WORKER) {
+        WORKER = new Worker('js/panchang/worker.js?v=' + CALC_VER);
+        WORKER.onmessage = function (e) { var cb = WWAIT[e.data.id]; delete WWAIT[e.data.id]; if (cb) cb(e.data.v, e.data.f); };
+        WORKER.onerror = function () { var w = WWAIT; WWAIT = {}; WORKER = null; Object.keys(w).forEach(function (id) { w[id].fallback(); }); };
+      }
+    } catch (e) { setTimeout(here, 20); return; }
+    var id = ++WREQ, cb = function (v, f) { if (v == null && f == null) here(); else done(v, f); };
+    cb.fallback = here;
+    WWAIT[id] = cb;
+    WORKER.postMessage({ id: id, place: JSON.parse(JSON.stringify(place)), from: from, to: to });
+  }
   function renderForPlace() {
     var ld = ASOF ? { y: +ASOF[1], m: +ASOF[2], d: +ASOF[3] } : P.localDate(new Date(), PLACE.tz);
     TODAY = isoOf(ld);
@@ -415,8 +444,20 @@
     TODAY_P = P.day(ld.y, ld.m, ld.d, PLACE);
     renderPanchang();
     computeHighlight();
-    computeVrats();
-    computeFestivals();
+    var k = calcKey(), hit = cacheGet(k), my = ++CALC_ID;
+    if (hit) { CALC_PENDING = false; applyCalc(hit.v, hit.f); return; }
+    CALC_PENDING = true;
+    applyCalc(null, null);
+    calcLists(PLACE, addDays(TODAY, -2), END, function (v, f) {
+      if (my !== CALC_ID) return;
+      CALC_PENDING = false;
+      if (v || f) cacheSet(k, v, f);
+      applyCalc(v, f);
+    });
+  }
+  function applyCalc(L, FL) {
+    computeVrats(L);
+    computeFestivals(FL);
     renderHighlight();
     buildByDay();
     /* open the calendar on this month, or on next month when nothing is left in this one */
@@ -498,13 +539,12 @@
     F.push(['Chaturdashi Begins', T(it.tithi.start, day)], ['Chaturdashi Ends', T(it.tithi.end, day)]);
     return { date: it.date, facts: F };
   }
-  function computeFestivals() {
+  function computeFestivals(FL) {
     FCALC = {};
     try { FCALC['vasant-panchami'] = calcVasant(); } catch (e) { FCALC['vasant-panchami'] = null; }
     try { FCALC.mahashivratri = calcShivratri(); } catch (e) { FCALC.mahashivratri = null; }
     FESTIVALS.forEach(function (f) { if (FCALC[f.key]) f.date = FCALC[f.key].date; });
-    var FL = null, C = window.TU_FESTIVALS || {};
-    try { FL = window.PanchangFestivals.list(PLACE, addDays(TODAY, -2), END); } catch (e) { FL = null; }
+    var C = window.TU_FESTIVALS || {};
     var list = FEST_BASE.slice();
     if (FL) Object.keys(FL).forEach(function (k) {
       var r = (FL[k] || []).filter(function (x) { return x.date >= TODAY; })[0];
@@ -612,9 +652,7 @@
   });
 
   /* ---------- Vrat dates for the visitor's place (Drik rules: js/panchang/vrats.js) ---------- */
-  function computeVrats() {
-    var L = null;
-    try { L = window.PanchangVrats.list(PLACE, addDays(TODAY, -2), END); } catch (e) { L = null; }
+  function computeVrats(L) {
     /* Only vrats still to come. An Ekadashi stays until its Parana time is over, so people can see when to break the fast. */
     var now = new Date();
     VRATS.forEach(function (v) {
@@ -725,14 +763,14 @@
       var n = nextOf(v.dates);
       return '<li><a class="tu-vc tu-vc--' + v.key + '" href="' + VRAT_PAGE[v.key] + '">' +
         '<span class="tu-vc__icon"><img src="assets/images/tithi/vr-' + v.key + '.png?v=2" width="190" height="144" alt=""></span>' +
-        '<b class="tu-vc__name">' + esc(v.name) + '</b><span class="tu-vc__next">Next: ' + (n ? esc(fmt(n.date)) : '—') + '</span>' +
+        '<b class="tu-vc__name">' + esc(v.name) + '</b><span class="tu-vc__next">Next: ' + (n ? esc(fmt(n.date)) : CALC_PENDING ? '…' : '—') + '</span>' +
         '<i class="tu-vc__go">' + icon('t-arrow') + '</i></a></li>';
     }).join('');
     $('tu-vlist').innerHTML = VRATS.map(function (v) {
       var n = nextOf(v.dates);
       return '<li><a href="' + VRAT_PAGE[v.key] + '">' +
         '<img src="assets/images/tithi/' + v.icon + '" width="112" height="96" alt="">' +
-        '<b>' + esc(v.name) + ' ' + YEARS + '</b><small>Next: ' + (n ? esc(fmt(n.date)) : '—') + '</small>' +
+        '<b>' + esc(v.name) + ' ' + YEARS + '</b><small>Next: ' + (n ? esc(fmt(n.date)) : CALC_PENDING ? '…' : '—') + '</small>' +
         icon('t-arrow') + '</a></li>';
     }).join('');
   }
