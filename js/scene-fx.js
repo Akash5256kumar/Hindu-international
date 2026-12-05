@@ -77,7 +77,7 @@
     SCENES.forEach(function (s) { if (src.indexOf(s.match) >= 0) S = s; });
     if (!S || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
     img.setAttribute('data-sfx', demo);
-    var W = S.w, H = S.h, full = img.getAttribute('src') || src;
+    var W = S.w, H = S.h, full = img.currentSrc || img.getAttribute('src');
     var host = img.parentNode;
     if (getComputedStyle(host).position === 'static') host.style.position = 'relative';
     var lay = el('div', 'sfx sfx--d' + demo);
