@@ -120,16 +120,41 @@
   function longDate(iso) { var d = dateOf(iso); return d.getUTCDate() + ' ' + MON[d.getUTCMonth()] + ' ' + d.getUTCFullYear(); }
   function weekday(iso) { return WD[dateOf(iso).getUTCDay()]; }
 
+  /* Vrat dates from two days before 'from' to 75 days after, worked out once per page and kept in this
+     browser for the day (the Tithi & Utsav page keeps a whole year, used here when it is there) */
+  var LISTS = {}, ISO_TIME = /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(\.\d+)?Z$/;
+  function stored(name, test) {
+    try {
+      var raw = localStorage.getItem(name); if (!raw) return null;
+      var c = JSON.parse(raw, function (k, val) { return typeof val === 'string' && ISO_TIME.test(val) ? new Date(val) : val; });
+      return c && typeof c.k === 'string' && test(c.k) ? c.v : null;
+    } catch (e) { return null; }
+  }
+  function vratList(place, fromIso, todayIso) {
+    var here = [(+place.lat).toFixed(3), (+place.lon).toFixed(3), +place.elev || 0, place.tz].join('|');
+    var key = here + '|' + fromIso;
+    if (LISTS[key]) return LISTS[key];
+    var all = null;
+    if (fromIso === todayIso) {
+      all = stored('tu-calc-v1', function (k) { return k.indexOf('jpl-20261130.fest2-20261130|' + here + '|' + todayIso + '|') === 0; })
+        || stored('vp-calc-v1', function (k) { return k === 'jpl-20261130|' + key; });
+    }
+    if (!all) {
+      var f = fromIso.split('-');
+      var start = new Date(Date.UTC(+f[0], +f[1] - 1, +f[2] - 2)), end = new Date(Date.UTC(+f[0], +f[1] - 1, +f[2] + 75));
+      all = window.PanchangVrats.list(place, start.toISOString().slice(0, 10), end.toISOString().slice(0, 10));
+      if (fromIso === todayIso) { try { localStorage.setItem('vp-calc-v1', JSON.stringify({ k: 'jpl-20261130|' + key, v: all })); } catch (e) { /* storage off */ } }
+    }
+    return (LISTS[key] = all);
+  }
+
   function nextOccurrence(key, place, fromIso) {
     var P = window.Panchang, V = window.PanchangVrats;
     if (!P || !V) return null;
     var today = P.localDate(new Date(), place.tz);
     var todayIso = isoOf(today);
     var from = fromIso && fromIso > todayIso ? fromIso : todayIso;
-    var f = from.split('-');
-    var start = new Date(Date.UTC(+f[0], +f[1] - 1, +f[2] - 2));
-    var end = new Date(Date.UTC(+f[0], +f[1] - 1, +f[2] + 75));
-    var all = V.list(place, start.toISOString().slice(0, 10), end.toISOString().slice(0, 10));
+    var all = vratList(place, from, todayIso);
     var now = new Date();
     var found = (all[key] || []).filter(function (x) {
       return x.date >= from || (from === todayIso && x.type === 'ekadashi' && x.parana && x.parana.end > now);
@@ -186,6 +211,12 @@
     if (img) {
       img.loading = 'eager';
       img.setAttribute('fetchpriority', 'high');
+      /* phones get a lighter copy of the same banner (media.php), big screens the original */
+      if (/\.(jpe?g|png|webp)$/i.test(str(v.heroImage))) {
+        var sized = function (w) { return 'media.php?src=' + encodeURIComponent(str(v.heroImage)) + '&w=' + w; };
+        img.srcset = sized(480) + ' 480w, ' + sized(828) + ' 828w, ' + str(v.heroImage) + ' 1600w';
+        img.sizes = '100vw';
+      }
       if (isMedia(v.heroImageMobile)) {          /* own picture for phones */
         var pic = el('picture'), src = el('source');
         src.media = '(max-width: 680px)';
@@ -604,9 +635,8 @@
     var P = window.Panchang, V = window.PanchangVrats, out = {};
     if (!P || !V) return out;
     try {
-      var today = isoOf(P.localDate(new Date(), place.tz)), f = today.split('-');
-      var end = new Date(Date.UTC(+f[0], +f[1] - 1, +f[2] + 75)).toISOString().slice(0, 10);
-      var all = V.list(place, today, end);
+      var today = isoOf(P.localDate(new Date(), place.tz));
+      var all = vratList(place, today, today);
       keys.forEach(function (k) { var x = (all[k] || []).filter(function (i) { return i.date >= today; })[0]; if (x) out[k] = x.date; });
       out._today = today;
     } catch (e) { /* Panchang not ready: the cards show without dates */ }
