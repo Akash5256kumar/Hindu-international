@@ -37,7 +37,7 @@
   }
   /* a PNG comes as a much lighter WebP copy (same size, same transparency, made by media.php);
      if that copy cannot load, the original PNG is used */
-  function light(path) { return /.png$/i.test(path) ? 'media.php?src=' + encodeURIComponent(path) + '&w=0&f=webp' : path; }
+  function light(path) { return /\.png$/i.test(path) ? 'media.php?src=' + encodeURIComponent(path) + '&w=0&f=webp' : path; }
   function setLight(img, path) {
     var w = light(path);
     if (w !== path) img.onerror = function () { img.onerror = null; img.removeAttribute('srcset'); img.src = path; };
