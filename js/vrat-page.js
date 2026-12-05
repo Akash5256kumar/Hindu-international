@@ -221,6 +221,11 @@
         var pic = el('picture'), src = el('source');
         src.media = '(max-width: 680px)';
         src.srcset = v.heroImageMobile;
+        if (/\.(jpe?g|png|webp)$/i.test(str(v.heroImageMobile))) {
+          var msized = function (w) { return 'media.php?src=' + encodeURIComponent(str(v.heroImageMobile)) + '&w=' + w; };
+          src.srcset = msized(480) + ' 480w, ' + msized(828) + ' 828w, ' + str(v.heroImageMobile) + ' 1600w';
+          src.sizes = '100vw';
+        }
         pic.appendChild(src);
         pic.appendChild(img);
         media.appendChild(pic);
