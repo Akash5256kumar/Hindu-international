@@ -1,0 +1,54 @@
+/* Scene FX (js/scene-fx.js): the photo's own water, flames and bells, moving */
+.sfx-defs { position: absolute; width: 0; height: 0; }
+.sfx { position: absolute; overflow: hidden; pointer-events: none; z-index: 1; }
+.sfx__art { position: absolute; }
+.sfx__art > * { position: absolute; }
+.sfx__ripple { left: 0; top: 0; width: 100%; height: 100%; max-width: none; display: block; }
+.sfx__plate, .sfx__bell { display: block; max-width: none; }
+.sfx__flame, .sfx__sway { overflow: hidden; }
+.sfx-copy { position: absolute; display: block; max-width: none; }
+
+/* flames: a copy of the real flame grows and leans from its wick, never smaller than the photo's own */
+.sfx__flame { transform-origin: 50% 92%;
+  -webkit-mask-image: radial-gradient(50% 50% at 50% 52%, #000 58%, transparent 100%); mask-image: radial-gradient(50% 50% at 50% 52%, #000 58%, transparent 100%);
+  animation: sfx-flame 1.8s ease-in-out infinite; }
+.sfx__flame--2 { animation-duration: 1.5s; animation-delay: -.6s; }
+.sfx__flame--3 { animation-duration: 2.1s; animation-delay: -1.2s; }
+.sfx__flame--4 { animation-duration: 1.7s; animation-delay: -.3s; }
+@keyframes sfx-flame {
+  0%, 100% { transform: scale(1.02, 1.03) skewX(0); }
+  25% { transform: scale(1.04, 1.12) skewX(-3deg); }
+  50% { transform: scale(1.01, 1.05) skewX(2deg); }
+  75% { transform: scale(1.03, 1.14) skewX(-1.5deg); }
+}
+.sfx__glow { border-radius: 50%; background: radial-gradient(circle, rgba(255, 210, 130, .55), rgba(255, 165, 60, .2) 42%, transparent 70%);
+  mix-blend-mode: screen; animation: sfx-flicker 2.4s steps(1, end) infinite; }
+.sfx__glow--2 { animation-delay: -.7s; } .sfx__glow--3 { animation-delay: -1.5s; } .sfx__glow--4 { animation-delay: -1.9s; }
+@keyframes sfx-flicker { 0% { opacity: .75; } 14% { opacity: .5; } 22% { opacity: 1; } 36% { opacity: .6; } 50% { opacity: .9; } 62% { opacity: .55; } 76% { opacity: 1; } 88% { opacity: .7; } }
+
+/* bells swing from the top of their chains */
+.sfx__bell { animation: sfx-swing 4.2s ease-in-out infinite; }
+.sfx__bell--2 { animation-duration: 3.6s; animation-delay: -1.4s; }
+.sfx__sway { animation: sfx-swing-s 4.8s ease-in-out -2s infinite; }
+@keyframes sfx-swing { 0%, 100% { transform: rotate(-2.6deg); } 50% { transform: rotate(2.6deg); } }
+@keyframes sfx-swing-s { 0%, 100% { transform: rotate(-1deg); } 50% { transform: rotate(1deg); } }
+
+/* demo 2: livelier — bigger swing, taller flames, light gliding over the water */
+.sfx--d2 .sfx__bell { animation-name: sfx-swing-2; animation-duration: 3.2s; }
+.sfx--d2 .sfx__bell--2 { animation-duration: 2.8s; }
+.sfx--d2 .sfx__sway { animation-name: sfx-swing-s2; }
+@keyframes sfx-swing-2 { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(5deg); } }
+@keyframes sfx-swing-s2 { 0%, 100% { transform: rotate(-1.8deg); } 50% { transform: rotate(1.8deg); } }
+.sfx--d2 .sfx__flame { animation-name: sfx-flame-2; }
+@keyframes sfx-flame-2 {
+  0%, 100% { transform: scale(1.02, 1.04) skewX(0); }
+  20% { transform: scale(1.06, 1.2) skewX(-5deg); }
+  45% { transform: scale(1.01, 1.06) skewX(3deg); }
+  70% { transform: scale(1.05, 1.22) skewX(-2deg); }
+}
+.sfx__shimmer { left: 0; top: 0; width: 100%; height: 100%;
+  background: linear-gradient(100deg, transparent 30%, rgba(255, 230, 170, .35) 45%, transparent 60%) 0 0 / 220% 100%;
+  mix-blend-mode: screen; animation: sfx-shimmer 9s linear infinite; }
+@keyframes sfx-shimmer { from { background-position: 120% 0; } to { background-position: -120% 0; } }
+
+@media (prefers-reduced-motion: reduce) { .sfx { display: none; } }
