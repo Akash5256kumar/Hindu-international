@@ -199,7 +199,8 @@
 
       if (idx === 18) {                                                   /* Sankashti: moonrise in Krishna Chaturthi */
         var c0 = ctx.dayOf(seg.start), cd = null, mr = null;
-        for (var c = 0; c < 3; c++) { var oc = addDays(c0, c), t = ctx.moonrise(oc); if (within(t, seg)) { cd = oc; mr = t; break; } }
+        /* a moonrise after midnight belongs to the Panchang day (sunrise to sunrise) it falls in (Drik: London, 23 Apr 2027) */
+        for (var c = -1; c < 3; c++) { var oc = addDays(c0, c), t = ctx.moonrise(oc); if (within(t, seg)) { cd = ctx.dayOf(t); mr = t; break; } }
         if (!cd) {   /* no moonrise inside Chaturthi: the day Chaturthi is at sunrise (Drik: 24 Feb 2027) */
           cd = c0;
           for (var c2 = 0; c2 < 3; c2++) { var oc2 = addDays(c0, c2); if (within(ctx.sun(oc2).rise, seg)) { cd = oc2; break; } }
@@ -214,18 +215,27 @@
       }
 
       if (idx === 28) {                                                   /* Masik Shivaratri: Chaturdashi at Nishita */
-        var s0 = ctx.dayOf(seg.start);
-        for (var q = 0; q < 3; q++) {
+        /* the last night whose whole Nishita is in Chaturdashi (Drik: Delhi 25 Dec 2027, Singapore 6 Jan 2027); if none,
+           the last night Chaturdashi touches (Drik: Kolkata 26 Dec, London 5 Apr 2027). Nishita shown only while
+           Chaturdashi lasts (Drik: Sydney 4 May 2027). No Nishita in Chaturdashi at all: the day Chaturdashi is at
+           sunrise, with that night's Nishita (Drik: London 3 Jun 2027) */
+        var s0 = ctx.dayOf(seg.start), sd = null, sn = null, full = false;
+        for (var q = -1; q < 3; q++) {
           var os = addDays(s0, q), ss = ctx.sun(os);
           if (ss.nishita && overlap(ss.nishita, seg)) {
-            if (inRange(os)) {
-              var ms = monthOf(ctx, os), pm = MASA[ms.purnimanta.index];
-              var special = pm === 'Phalguna' ? 'Maha Shivaratri' : pm === 'Shravana' ? 'Sawan Shivaratri' : '';
-              out.shivratri.push({ type: 'shivratri', date: key(os), name: special || 'Masik Shivaratri', special: special,
-                month: pm, paksha: 'Krishna', tithi: { start: seg.start, end: seg.end }, nishita: ss.nishita });
-            }
-            break;
+            var isFull = ss.nishita.start >= seg.start && ss.nishita.end <= seg.end;
+            if (isFull || !full) { sd = os; sn = clip(ss.nishita, seg); full = isFull; }
           }
+        }
+        if (!sd) {
+          for (var q2 = 0; q2 < 3; q2++) { var os2 = addDays(s0, q2); if (within(ctx.sun(os2).rise, seg)) { sd = os2; break; } }
+          if (sd) sn = ctx.sun(sd).nishita;
+        }
+        if (sd && sn && inRange(sd)) {
+          var ms = monthOf(ctx, sd), pm = MASA[ms.purnimanta.index];
+          var special = pm === 'Phalguna' ? 'Maha Shivaratri' : pm === 'Shravana' ? 'Sawan Shivaratri' : '';
+          out.shivratri.push({ type: 'shivratri', date: key(sd), name: special || 'Masik Shivaratri', special: special,
+            month: pm, paksha: 'Krishna', tithi: { start: seg.start, end: seg.end }, nishita: sn });
         }
       }
 

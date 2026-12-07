@@ -144,14 +144,14 @@
     if (LISTS[key]) return LISTS[key];
     var all = null;
     if (fromIso === todayIso) {
-      all = stored('tu-calc-v1', function (k) { return k.indexOf('jpl-20261130.fest2-20261130|' + here + '|' + todayIso + '|') === 0; })
-        || stored('vp-calc-v1', function (k) { return k === 'jpl-20261130|' + key; });
+      all = stored('tu-calc-v1', function (k) { return k.indexOf('vr-20261207.fest2-20261130|' + here + '|' + todayIso + '|') === 0; })
+        || stored('vp-calc-v1', function (k) { return k === 'vr-20261207|' + key; });
     }
     if (!all) {
       var f = fromIso.split('-');
       var start = new Date(Date.UTC(+f[0], +f[1] - 1, +f[2] - 2)), end = new Date(Date.UTC(+f[0], +f[1] - 1, +f[2] + 75));
       all = window.PanchangVrats.list(place, start.toISOString().slice(0, 10), end.toISOString().slice(0, 10));
-      if (fromIso === todayIso) { try { localStorage.setItem('vp-calc-v1', JSON.stringify({ k: 'jpl-20261130|' + key, v: all })); } catch (e) { /* storage off */ } }
+      if (fromIso === todayIso) { try { localStorage.setItem('vp-calc-v1', JSON.stringify({ k: 'vr-20261207|' + key, v: all })); } catch (e) { /* storage off */ } }
     }
     return (LISTS[key] = all);
   }
