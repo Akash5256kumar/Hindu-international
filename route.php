@@ -65,10 +65,124 @@ function route_image(string $path): string
     return preg_match('#^(assets|uploads)/[\w\-./]+$#', $path) && strpos($path, '..') === false ? ROUTE_ORIGIN . '/' . $path : '';
 }
 
+/* ---------------------------------------------------------------------
+   PAGE TEXT IN THE HTML. The page is drawn by JavaScript from the admin
+   content; the same words are also written into the HTML here (heading,
+   paragraphs, lists, FAQ) so search engines read them on the first
+   visit, before any JavaScript. Visitors never see this copy: it is
+   hidden from the start and removed once the page has loaded, and the
+   design they see is the one JavaScript draws, as before.
+   --------------------------------------------------------------------- */
+const ROUTE_SKIP = '~^(show|status|design|slug|number|icon|vrat|tone|styles|upcomingRows|bannerSlides|places?Note|rulesNoteItalic|show[A-Z].*|seo[A-Z].*|.*(Image|Img|Alt|Link|Button|Icon|Focus|Accent|Mobile|Color|Font|Size)|image|link)$~';
+
+function route_esc(string $s): string
+{
+    return htmlspecialchars($s, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+}
+
+/** One piece of text as paragraphs (blank lines or line breaks split it) */
+function route_paras(string $text): string
+{
+    $out = '';
+    foreach (preg_split('/\n\s*\n|\r\n\s*\r\n/', $text) ?: [] as $p) {
+        $p = route_text($p);
+        if ($p !== '') {
+            $out .= '<p>' . route_esc($p) . '</p>';
+        }
+    }
+    return $out;
+}
+
+function route_is_text($v): bool
+{
+    if (!is_string($v)) {
+        return false;
+    }
+    $v = trim($v);
+    return $v !== '' && strpos($v, ' ') !== false && !preg_match('~^(https?:|/|assets/|uploads/|#[0-9a-f]{3,6}$)~i', $v);
+}
+
+/** A list from the admin (steps, benefits, FAQ, offerings …) */
+function route_list(array $list): string
+{
+    $faq = '';
+    $items = '';
+    foreach ($list as $x) {
+        if (is_string($x) && route_text($x) !== '') {
+            $items .= '<li>' . route_esc(route_text($x)) . '</li>';
+        } elseif (is_array($x)) {
+            $q = route_text($x['q'] ?? ($x['question'] ?? ''));
+            $a = (string) ($x['a'] ?? ($x['answer'] ?? ''));
+            if ($q !== '' && route_text($a) !== '') {
+                $faq .= '<h3>' . route_esc($q) . '</h3>' . route_paras($a);
+                continue;
+            }
+            $head = route_text($x['title'] ?? ($x['name'] ?? ($x['bold'] ?? ($x['label'] ?? ''))));
+            $body = route_text($x['text'] ?? ($x['desc'] ?? ($x['description'] ?? ($x['value'] ?? ''))));
+            if ($head === '' && $body === '') {
+                continue;
+            }
+            $items .= '<li>' . ($head !== '' ? '<strong>' . route_esc($head) . '</strong>' . ($body !== '' ? ' ' : '') : '') . route_esc($body) . '</li>';
+        }
+    }
+    return $faq . ($items !== '' ? '<ul>' . $items . '</ul>' : '');
+}
+
+/** The whole item as plain HTML, in the order the admin keeps its fields */
+function route_body(array $item, string $h1, array $skip, array $order = []): string
+{
+    $html = '<h1>' . route_esc($h1) . '</h1>';
+    if ($order) {   // the page's own section order
+        $item = array_intersect_key(array_merge(array_flip($order), $item), array_flip($order));
+    }
+    foreach ($item as $key => $value) {
+        if (in_array($key, $skip, true) || preg_match(ROUTE_SKIP, (string) $key)) {
+            continue;
+        }
+        if (preg_match('~(Title|Heading)$~', (string) $key) && is_string($value)) {
+            $accent = $item[preg_replace('~(Title|Heading)$~', 'Accent', (string) $key)] ?? '';
+            $title = route_with_accent($value, $accent);
+            if ($title !== '') {
+                $html .= '<h2>' . route_esc($title) . '</h2>';
+            }
+        } elseif (is_array($value)) {
+            $html .= route_list($value);
+        } elseif (route_is_text($value)) {
+            $html .= route_paras((string) $value);
+        }
+    }
+    return $html;
+}
+
+/** The service page's main heading, as js/services.js draws it (first banner slide, else the banner title) */
+function route_service_h1(array $s): string
+{
+    foreach (is_array($s['bannerSlides'] ?? null) ? $s['bannerSlides'] : [] as $x) {
+        if (is_array($x) && route_text($x['title'] ?? '') !== '') {
+            return route_with_accent($x['title'], $x['accent'] ?? '');
+        }
+    }
+    return route_with_accent(route_text($s['bannerTitle'] ?? '') ?: route_text($s['title'] ?? ''), $s['bannerAccent'] ?? '');
+}
+
+/** A heading with its highlighted words: the highlight is usually part of the title already; added only when it is not */
+function route_with_accent($title, $accent): string
+{
+    $title = route_text($title);
+    $accent = is_string($accent) ? route_text($accent) : '';
+    return $accent === '' || stripos($title, $accent) !== false ? $title : route_text($title . ' ' . $accent);
+}
+
 /** Send a template with this page's head filled in */
 function route_page(string $file, int $status, array $seo): void
 {
     $html = (string) file_get_contents(__DIR__ . '/' . $file);
+    if (!empty($seo['body'])) {
+        $pre = '<div class="seo-pre" data-seo-pre>' . $seo['body'] . '</div>';
+        $html = (string) preg_replace_callback('~<main\b[^>]*>~i', static fn (array $m): string => $m[0] . "\n" . $pre, $html, 1);
+        $html = (string) preg_replace('~</head>~i', '<style>.seo-pre{display:none}</style>' . "\n</head>", $html, 1);
+        $html = (string) preg_replace('~</body>~i', '<script>addEventListener("load",function(){var e=document.querySelector("[data-seo-pre]");if(e)e.parentNode.removeChild(e)});</script>' . "\n</body>", $html, 1);
+    }
     $title = route_text($seo['title'] ?? '');
     $description = route_text($seo['description'] ?? '');
     if (function_exists('mb_strlen') && mb_strlen($description) > 300) {
@@ -181,6 +295,7 @@ if ($slug !== '') {
                 'url' => $url,
                 'image' => ($s['bannerImage'] ?? '') ?: ($s['image'] ?? ''),
                 'noindex' => ($s['status'] ?? '') !== 'published',
+                'body' => route_body($s, route_service_h1($s), ['bannerTitle', 'title', 'text']),
             ]);
         }
     }
@@ -192,6 +307,7 @@ if ($slug !== '') {
                 'keywords' => $j['seoKeywords'] ?? '',
                 'url' => $url,
                 'image' => $j['heroImage'] ?? '',
+                'body' => route_body($j, route_text($j['heroTitle'] ?? '') ?: route_text($j['name'] ?? ''), ['heroTitle', 'name']),
             ]);
         }
     }
@@ -203,6 +319,7 @@ if ($slug !== '') {
                 'keywords' => $j['seoKeywords'] ?? '',
                 'url' => $url,
                 'image' => $j['heroImage'] ?? '',
+                'body' => route_body($j, route_text($j['heroTitle'] ?? '') ?: route_text($j['name'] ?? ''), ['heroTitle', 'name']),
             ]);
         }
     }
@@ -215,6 +332,10 @@ if ($slug !== '') {
                 'url' => $url,
                 'image' => $v['heroImage'] ?? '',
                 'schema' => route_vrat_schema($v, $url),
+                'body' => route_body($v, route_text($v['heroTitle'] ?? '') ?: route_text($v['name'] ?? ''), [], ['heroText', 'aboutTitle', 'aboutText',
+                    'vidhiTitle', 'vidhiIntro', 'vidhiSteps', 'doAvoidTitle', 'doTitle', 'doList', 'avoidTitle', 'avoidList', 'samagriTitle', 'samagriIntro',
+                    'samagriList', 'kathaTitle', 'kathaText', 'rulesTitle', 'rulesIntro', 'rulesList', 'rulesNote', 'significanceTitle', 'significanceText',
+                    'benefitsTitle', 'benefitsIntro', 'benefitsList', 'faqTitle', 'faqs']),
             ]);
         }
     }
