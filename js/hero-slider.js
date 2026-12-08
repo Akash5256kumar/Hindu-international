@@ -241,6 +241,7 @@
       pv.classList.add('is-under');
       nv.classList.add('is-top');
       playFromStart(nv);
+      watch();
       setTimeout(function () {
         pv.classList.remove('is-under');
         pv.pause();
@@ -248,8 +249,18 @@
       }, FADE_MS + 60);
     };
 
+    /* On a very slow connection a clip may not start: move on after a while instead of waiting forever */
+    var watch = function () {
+      clearTimeout(timer);
+      var at = current;
+      timer = setTimeout(function () {
+        if (current === at && !document.hidden && vids[at].currentTime < 0.2) vGo((at + 1) % count);
+      }, 12000);
+    };
+
     vids[0].classList.add('is-top');
     playFromStart(vids[0]);
+    watch();
 
     document.addEventListener('visibilitychange', function () {
       var v = vids[current];
