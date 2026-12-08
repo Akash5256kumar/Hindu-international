@@ -144,7 +144,7 @@
 
   function tithiName(i) { return (i < 15 ? 'Shukla ' : 'Krishna ') + (i === 29 ? 'Amavasya' : TITHI[i % 15]); }
   function karanaName(k) {
-    if (k === 0) return 'Kimstughna';
+    if (k === 0) return 'Kinstughna';
     if (k >= 57) return ['Shakuni', 'Chatushpada', 'Naga'][k - 57];
     return KARANA_MOVABLE[(k - 1) % 7];
   }
@@ -206,10 +206,13 @@
     var sunset = sunEvent(obs, -1, sunrise || midnight, 1);
     var nextSunrise = sunEvent(obs, +1, new Date((sunrise || midnight).getTime() + 60 * MIN), 2);
     var prevSunset = sunEvent(obs, -1, new Date((sunrise || midnight).getTime() - 30 * 3600000), 1.2);
-    var moonrise = moonEvent(obs, +1, midnight, 1);
-    var moonset = moonEvent(obs, -1, midnight, 1);
-    if (moonrise && moonrise >= nextMidnight) moonrise = null;
-    if (moonset && moonset >= nextMidnight) moonset = null;
+    /* Moonrise / moonset of the Panchang day, sunrise to next sunrise, as Drik shows them
+       (one after midnight is given with the next date) */
+    var moonFrom = sunrise || midnight, moonTo = nextSunrise || nextMidnight;
+    var moonrise = moonEvent(obs, +1, moonFrom, 1.2);
+    var moonset = moonEvent(obs, -1, moonFrom, 1.2);
+    if (moonrise && moonrise >= moonTo) moonrise = null;
+    if (moonset && moonset >= moonTo) moonset = null;
 
     /* Polar day/night: fall back to local 6 AM / 6 PM so the limbs can still be given */
     var polar = !sunrise || !sunset || !nextSunrise;
@@ -272,7 +275,7 @@
       out.dayLength = sunset - sunrise; out.nightLength = nextSunrise - sunset;
     }
 
-    /* Varjyam and Amrit Kalam (from each nakshatra that touches this day) */
+    /* Varjyam and Amrit Kalam that begin in this Panchang day (sunrise to next sunrise), as on Drik */
     out.varjyam = []; out.amritKalam = [];
     var naks = out.nakshatra.slice();
     var prevNak = segments('nakshatra', new Date(naks[0].start.getTime() - 60000), new Date(naks[0].start.getTime() - 30000), function (i) { return NAKSHATRA[i]; })[0];
@@ -281,10 +284,10 @@
       var len = n.end - n.start;
       VARJYAM[n.index].forEach(function (g) {
         var s = new Date(n.start.getTime() + len * g / 60), e = new Date(s.getTime() + len * 4 / 60);
-        if (s < dayEnd && e > dayStart) out.varjyam.push({ start: s, end: e });
+        if (s >= dayStart && s < dayEnd) out.varjyam.push({ start: s, end: e });
       });
       var as = new Date(n.start.getTime() + len * AMRIT[n.index] / 60), ae = new Date(as.getTime() + len * 4 / 60);
-      if (as < dayEnd && ae > dayStart) out.amritKalam.push({ start: as, end: ae });
+      if (as >= dayStart && as < dayEnd) out.amritKalam.push({ start: as, end: ae });
     });
     return out;
   }

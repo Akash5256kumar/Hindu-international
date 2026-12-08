@@ -17,6 +17,7 @@
   inject({
     '@context': 'https://schema.org',
     '@type': 'Organization',
+    '@id': BASE + '/#organization',   // the same entity as the Organization written into the home page HTML
     name: 'Hindu.International',
     url: BASE,
     logo: { '@type': 'ImageObject', url: LOGO },

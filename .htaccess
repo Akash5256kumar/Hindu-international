@@ -101,11 +101,10 @@ DirectoryIndex index.html
   # /sitemap.xml is built from the admin content by sitemap.php
   RewriteRule ^sitemap\.xml$ sitemap.php [END]
 
-  # Old service / Jyotirlinga / Jaap links (service?name=…) → their clean address (301, route.php)
-  RewriteCond %{QUERY_STRING} (?:^|&)name=[A-Za-z0-9-]+
+  # service / jyotirlinga / jaap: old links (?name=…) go to their clean address, the bare template
+  # (nothing chosen) to /services — both 301 by route.php. The bare vrat template goes to Tithi & Utsav.
   RewriteRule ^(?:service|jyotirlinga|jaap)(?:\.html)?/?$ route.php [END]
-  # The bare service template (no service chosen) is not a page of its own: route.php sends it to /services
-  RewriteRule ^service(?:\.html)?/?$ route.php [END]
+  RewriteRule ^vrat(?:\.html)?/?$ /tithi-utsav [R=301,L,NE]
 
   # Preserve the old page name while using the canonical clean URL.
   RewriteRule ^preserve-our-roots(?:\.html)?/?$ /protect-our-faith [R=301,L,NE]
@@ -115,7 +114,7 @@ DirectoryIndex index.html
   RewriteRule ^contact(?:\.html)?/?$ /contact-us [R=301,L,NE]
 
   # The home page canonical URL is the site root.
-  RewriteRule ^index\.html$ / [R=301,L,NE]
+  RewriteRule ^index(?:\.html)?/?$ / [R=301,L,NE]
 
   # Keep legacy .html links working, but send visitors to the extensionless URL.
   RewriteCond %{THE_REQUEST} \s/+([^\s?]+)\.html(?:[?\s]) [NC]
