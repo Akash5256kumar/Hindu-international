@@ -1,4 +1,5 @@
-/* Home hero slider: crossfade + Ken Burns images, word-by-word heading reveal.
+/* Home hero slider: muted videos that dissolve into each other (photos with Ken Burns
+   as the fallback), word-by-word heading reveal.
    Timings live in css/hero-slider.css; this file only switches classes. */
 (function () {
   'use strict';
@@ -9,6 +10,18 @@
   var SLIDE_MS = 5000;
   var IMG_LEAVE_MS = 1250;
   var TEXT_LEAVE_MS = 500;
+
+  /* Built-in slide photos each have a muted video; the poster is the video's own first frame */
+  var HERO_VIDEOS = {
+    'assets/images/hero/slide-1-aarti.jpg': 'assets/videos/hero/slide-1-aarti',
+    'assets/images/hero/slide-2-havan.jpg': 'assets/videos/hero/slide-2-havan',
+    'assets/images/hero/slide-3-darshan.jpg': 'assets/videos/hero/slide-3-darshan'
+  };
+  function videoFor(image, own) {
+    if (/^(assets|uploads)\/[\w\-./]+\.mp4$/i.test(own || '') && own.indexOf('..') === -1) return { src: own, poster: '' };
+    var base = HERO_VIDEOS[String(image || '').replace(/^\/+/, '').split('?')[0]];
+    return base ? { src: base + '.mp4', poster: base + '.jpg' } : null;
+  }
 
   /* Slides saved in the admin (Home page → Hero slider) replace the built-in ones */
   (function buildFromContent() {
@@ -88,16 +101,19 @@
       img.alt = String(s.imageAlt || '');
       img.style.setProperty('--pos', '72% 50%');
       img.style.setProperty('--pos-m', '80% 50%');
-      var srcset = /\.(jpe?g|png|webp)$/i.test(s.image)
+      var vid = videoFor(s.image, s.video);
+      var still = (vid && vid.poster) || s.image;
+      var srcset = still === s.image && /\.(jpe?g|png|webp)$/i.test(s.image)
         ? [480, 828, 1200].map(function (w) { return 'media.php?src=' + encodeURIComponent(s.image) + '&w=' + w + ' ' + w + 'w'; }).concat(s.image + ' 1820w').join(', ')
         : '';
+      if (vid) img.setAttribute('data-video', vid.src);
       if (i === 0) {
         img.setAttribute('fetchpriority', 'high');
         if (srcset) { img.sizes = '100vw'; img.srcset = srcset; }
-        img.src = s.image;
+        img.src = still;
       } else {
         img.decoding = 'async';
-        img.setAttribute('data-src', s.image);
+        img.setAttribute('data-src', still);
         if (srcset) img.setAttribute('data-srcset', srcset);
       }
       media.appendChild(img);
@@ -110,6 +126,7 @@
   if (!count) return;
 
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var media = hero.querySelector('.hero__media');
   var current = 0;
   var timer = null;
 
@@ -143,17 +160,112 @@
     })(heading);
   });
 
+  function setActiveText(slide, on) {
+    if (on) { slide.removeAttribute('inert'); slide.removeAttribute('aria-hidden'); }
+    else { slide.setAttribute('inert', ''); slide.setAttribute('aria-hidden', 'true'); }
+  }
+
+  function swapText(prev, next) {
+    var prevText = texts[prev];
+    prevText.classList.remove('is-active');
+    prevText.classList.add('is-leaving');
+    setActiveText(prevText, false);
+    texts[next].classList.remove('is-leaving');
+    texts[next].classList.add('is-active');
+    setActiveText(texts[next], true);
+    setTimeout(function () { prevText.classList.remove('is-leaving'); }, TEXT_LEAVE_MS);
+  }
+
+  /* ---------- Video mode: every slide has a video; only videos are shown ----------
+     The next video starts playing underneath the last FADE_MS of the current one
+     and dissolves in over it, so the three clips flow like one film. */
+  var FADE_MS = 1500;
+  var RATE = 1;
+  var rateParam = /[?&]herorate=([\d.]+)/.exec(location.search);
+  if (rateParam) RATE = Math.min(2, Math.max(0.5, parseFloat(rateParam[1]) || 1));
+
+  var videoMode = !reduce && count > 1 && imgs.slice(0, count).every(function (img) { return img.getAttribute('data-video'); });
+
+  if (videoMode) {
+    var wrap = document.createElement('div');
+    wrap.className = 'hero__vids';
+    wrap.setAttribute('aria-hidden', 'true');
+    var vids = imgs.slice(0, count).map(function (img, i) {
+      var v = document.createElement('video');
+      v.className = 'hero__vid';
+      v.muted = true; v.defaultMuted = true; v.setAttribute('muted', '');
+      v.playsInline = true; v.setAttribute('playsinline', '');
+      v.disablePictureInPicture = true;
+      v.setAttribute('tabindex', '-1');
+      v.style.cssText = img.style.cssText;
+      var poster = img.getAttribute('data-src') || img.getAttribute('src');
+      if (poster && /\.(jpe?g|png|webp)$/i.test(poster)) v.poster = poster;
+      v.setAttribute('data-src', img.getAttribute('data-video'));
+      v.preload = i === 0 ? 'auto' : 'none';
+      if (i === 0) v.src = v.getAttribute('data-src');
+      v.addEventListener('timeupdate', function () {
+        if (vids[current] !== v || busy || document.hidden) return;
+        if (isFinite(v.duration) && v.duration - v.currentTime <= FADE_MS / 1000 * RATE + 0.15) vGo((current + 1) % count);
+      });
+      v.addEventListener('ended', function () { if (vids[current] === v) vGo((current + 1) % count); });
+      v.addEventListener('playing', function () { if (vids[current] === v) prime((current + 1) % count); });
+      wrap.appendChild(v);
+      return v;
+    });
+    var canvas = media.querySelector('.havan-cv');
+    media.insertBefore(wrap, canvas || null);
+    media.classList.add('vid-mode');
+
+    var busy = false;
+
+    var prime = function (i) {
+      var v = vids[i];
+      if (!v.getAttribute('src')) { v.preload = 'auto'; v.src = v.getAttribute('data-src'); }
+    };
+
+    var playFromStart = function (v) {
+      prime(vids.indexOf(v));
+      v.defaultPlaybackRate = RATE; v.playbackRate = RATE;
+      try { v.currentTime = 0; } catch (e) {}
+      var p = v.play();
+      if (p && p.catch) p.catch(function () {});
+    };
+
+    var vGo = function (next) {
+      if (busy || next === current) return;
+      busy = true;
+      var prev = current, pv = vids[prev], nv = vids[next];
+      swapText(prev, next);
+      current = next;
+      pv.classList.remove('is-top');
+      pv.classList.add('is-under');
+      nv.classList.add('is-top');
+      playFromStart(nv);
+      setTimeout(function () {
+        pv.classList.remove('is-under');
+        pv.pause();
+        busy = false;
+      }, FADE_MS + 60);
+    };
+
+    vids[0].classList.add('is-top');
+    playFromStart(vids[0]);
+
+    document.addEventListener('visibilitychange', function () {
+      var v = vids[current];
+      if (document.hidden) v.pause();
+      else { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+    });
+    return;
+  }
+
+  /* ---------- Photo mode (reduced motion, or a slide without a video) ---------- */
   function isLoaded(img) { return img.complete && img.naturalWidth > 0; }
 
   function whenLoaded(img, fn) {
     if (isLoaded(img)) { fn(); return; }
     img.addEventListener('load', fn, { once: true });
     img.addEventListener('error', fn, { once: true });
-  }
-
-  function setActiveText(slide, on) {
-    if (on) { slide.removeAttribute('inert'); slide.removeAttribute('aria-hidden'); }
-    else { slide.setAttribute('inert', ''); slide.setAttribute('aria-hidden', 'true'); }
   }
 
   function schedule() {
@@ -163,22 +275,13 @@
   }
 
   function swap(next) {
-    var prevImg = imgs[current], prevText = texts[current];
+    var prevImg = imgs[current];
     prevImg.classList.remove('is-active');
     prevImg.classList.add('is-leaving');
-    prevText.classList.remove('is-active');
-    prevText.classList.add('is-leaving');
-    setActiveText(prevText, false);
-
     imgs[next].classList.remove('is-leaving');
-    texts[next].classList.remove('is-leaving');
     imgs[next].classList.add('is-active');
-    texts[next].classList.add('is-active');
-    setActiveText(texts[next], true);
-
+    swapText(current, next);
     setTimeout(function () { prevImg.classList.remove('is-leaving'); }, IMG_LEAVE_MS);
-    setTimeout(function () { prevText.classList.remove('is-leaving'); }, TEXT_LEAVE_MS);
-
     current = next;
     schedule();
   }
