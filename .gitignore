@@ -25,3 +25,6 @@ content/.auto-publish-*.json
 
 # Website inquiries saved for the admin (local testing; on the server they live outside the site)
 admin/data/inquiries/
+
+# Sitemap page dates kept by sitemap.php on the server
+content/.sitemap-lastmod.json

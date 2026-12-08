@@ -306,35 +306,6 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   });
 
-  /* ---------- 3b. Home hero background video (optional) ---------- */
-  var heroMedia = $('.hero__media');
-  var HV = { mp4: MEDIA.heroVideoMp4, webm: MEDIA.heroVideoWebm };
-  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var saveData = navigator.connection && navigator.connection.saveData;
-  if (heroMedia && (HV.mp4 || HV.webm) && !reduceMotion && !saveData) {
-    var poster = $('img', heroMedia);
-    var video = document.createElement('video');
-    video.className = 'hero__video';
-    video.muted = true;
-    video.loop = true;
-    video.autoplay = true;
-    video.playsInline = true;
-    video.setAttribute('playsinline', '');
-    video.setAttribute('aria-hidden', 'true');
-    if (poster) video.poster = poster.currentSrc || poster.src;
-    [['webm', 'video/webm'], ['mp4', 'video/mp4']].forEach(function (s) {
-      if (!HV[s[0]] || !isLocalMedia(HV[s[0]])) return;
-      var src = document.createElement('source');
-      src.src = HV[s[0]];
-      src.type = s[1];
-      video.appendChild(src);
-    });
-    video.addEventListener('playing', function () { heroMedia.classList.add('has-video'); });
-    heroMedia.appendChild(video);
-    var p = video.play();
-    if (p && p.catch) p.catch(function () { /* autoplay blocked: photo stays visible */ });
-  }
-
   /* ---------- 4. Booking: event dropdown from config ---------- */
   var eventSelect = $('#event');
   /* events switched off in the admin are left out; with none, the field is hidden */

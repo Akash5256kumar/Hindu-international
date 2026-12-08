@@ -98,7 +98,8 @@ final class Auth
         if (self::isLocked()) {
             return 'Too many failed attempts. Please wait and try again.';
         }
-        if (!hash_equals((string) config('setup_key'), $key)) {
+        $setupKey = (string) config('setup_key');
+        if ($setupKey === '' || !hash_equals($setupKey, $key)) {
             self::recordFailure();
             return 'The setup key is not correct. Contact the site administrator.';
         }

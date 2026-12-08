@@ -381,7 +381,7 @@ h3 { font-size: 1.2rem; }
 }
 .hero__media { position: absolute; inset: 0; z-index: 0; }
 .hero__media { overflow: hidden; }
-.hero__media img, .hero__video {
+.hero__media img {
   width: 100%; height: 100%; object-fit: cover; object-position: 62% 50%;
 }
 /* Slow, gentle drift on the hero photo (disabled for reduced motion) */
@@ -461,11 +461,6 @@ h3 { font-size: 1.2rem; }
   70%  { opacity: .7; }
   100% { transform: translate3d(var(--dx), -78vh, 0); opacity: 0; }
 }
-/* Optional background video fades in over the photo once it starts playing */
-.hero__video { position: absolute; inset: 0; opacity: 0; transition: opacity 1.2s ease; }
-.hero__media.has-video .hero__video { opacity: 1; }
-.hero__media.has-video img { animation: none; }
-.hero__media.has-video .hero__shimmer { display: none; }
 .hero__media::after { z-index: 1; }
 .hero__media::after {
   content: ''; position: absolute; inset: 0;

@@ -1,11 +1,11 @@
 <?php
-/* Serves the live site content as JavaScript, bypassing all caches.
+/* Serves the live site content as JavaScript.
    Reads site.js (admin-managed, gitignored) if it exists; falls back to
-   content.js (git-tracked default) for a brand-new installation. */
+   content.js (git-tracked default) for a brand-new installation.
+   The browser keeps a copy but asks on every page load whether it is still current (ETag):
+   an admin save shows at once, and an unchanged file is not downloaded again (304). */
 header('Content-Type: application/javascript; charset=utf-8');
-header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
-header('Pragma: no-cache');
-header('Expires: 0');
+header('Cache-Control: no-cache');
 
 $dir  = __DIR__;
 
@@ -27,6 +27,17 @@ $fallback = $dir . '/content.js';
 $droppable = ['services', 'jyotirlingas', 'jaapServices', 'vratPages'];
 $drop = array_values(array_intersect($droppable, explode(',', (string) ($_GET['drop'] ?? ''))));
 $source = file_exists($live) ? $live : (file_exists($fallback) ? $fallback : '');
+
+if ($source !== '') {
+    $etag = '"' . md5(md5_file($source) . '|' . filemtime(__FILE__) . '|' . implode(',', $drop)) . '"';
+    header('ETag: ' . $etag);
+    /* Apache may add "-gzip" to the tag it sends; the browser then sends that back */
+    $sent = str_replace('-gzip"', '"', (string) ($_SERVER['HTTP_IF_NONE_MATCH'] ?? ''));
+    if ($sent !== '' && in_array($etag, array_map('trim', explode(',', $sent)), true)) {
+        http_response_code(304);
+        exit;
+    }
+}
 
 if ($drop && $source !== '') {
     $js = (string) file_get_contents($source);

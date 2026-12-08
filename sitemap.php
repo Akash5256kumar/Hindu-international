@@ -34,18 +34,32 @@ $pages = [
 try {
     $content = ContentStore::load();
 } catch (Throwable $e) {
-    $content = [];
+    $content = null;   // the dates already saved are kept as they are
 }
+$loaded = is_array($content);
+$content = $content ?: [];
 $seo = $content['seo']['pages'] ?? [];
 
-$contentTime = max(
-    (int) @filemtime(CONTENT_DIR . '/site.json'),
-    (int) @filemtime(CONTENT_DIR . '/content.json'),
-    (int) @filemtime(CONTENT_DIR . '/services.default.json'),
-    (int) @filemtime(CONTENT_DIR . '/jyotirlinga.default.json'),
-    (int) @filemtime(CONTENT_DIR . '/jaap.default.json'),
-    (int) @filemtime(CONTENT_DIR . '/vrat-pages.default.json')
-);
+/* <lastmod> is the day a page last really changed. Each address gets a fingerprint of what it shows
+   (its page file and its admin content); the fingerprint and its day are kept in a small file next to
+   the content, so a deploy or an admin save only re-dates the pages whose content changed. */
+$stampFile = CONTENT_DIR . '/.sitemap-lastmod.json';
+$stamps = json_decode((string) @file_get_contents($stampFile), true);
+$stamps = is_array($stamps) ? $stamps : [];
+$stampsChanged = false;
+$lastmod = static function (string $loc, string $print) use (&$stamps, &$stampsChanged, $loaded): ?string {
+    $hash = md5($print);
+    $old = is_array($stamps[$loc] ?? null) ? $stamps[$loc] : null;
+    if ($old !== null && ($old['h'] ?? '') === $hash) {
+        return (string) ($old['d'] ?? '') ?: null;
+    }
+    if (!$loaded) {
+        return $old !== null ? ((string) ($old['d'] ?? '') ?: null) : null;
+    }
+    $stamps[$loc] = ['h' => $hash, 'd' => gmdate('Y-m-d')];
+    $stampsChanged = true;
+    return $stamps[$loc]['d'];
+};
 
 $urls = [];
 foreach ($pages as [$path, $file, $seoKey]) {
@@ -53,8 +67,9 @@ foreach ($pages as [$path, $file, $seoKey]) {
     if ($seoKey !== null && isset($seo[$seoKey]['index']) && $seo[$seoKey]['index'] === false) {
         continue;
     }
-    $time = max((int) @filemtime(__DIR__ . '/' . $file), $contentTime);
-    $urls[] = [SITEMAP_ORIGIN . $path, $time];
+    $loc = SITEMAP_ORIGIN . $path;
+    $print = (string) @file_get_contents(__DIR__ . '/' . $file) . json_encode($seoKey !== null ? ($content[$seoKey] ?? null) : null);
+    $urls[] = [$loc, $lastmod($loc, $print)];
 }
 
 foreach ($content['services']['items'] ?? [] as $service) {
@@ -65,7 +80,8 @@ foreach ($content['services']['items'] ?? [] as $service) {
     if (!preg_match('/^[a-z0-9-]+$/', $slug)) {
         continue;
     }
-    $urls[] = [SITEMAP_ORIGIN . '/' . $slug, $contentTime];
+    $loc = SITEMAP_ORIGIN . '/' . $slug;
+    $urls[] = [$loc, $lastmod($loc, (string) json_encode($service))];
 }
 
 foreach ($content['jyotirlingas']['items'] ?? [] as $temple) {
@@ -76,7 +92,8 @@ foreach ($content['jyotirlingas']['items'] ?? [] as $temple) {
     if (!preg_match('/^[a-z0-9-]+$/', $slug)) {
         continue;
     }
-    $urls[] = [SITEMAP_ORIGIN . '/' . $slug, $contentTime];
+    $loc = SITEMAP_ORIGIN . '/' . $slug;
+    $urls[] = [$loc, $lastmod($loc, (string) json_encode($temple))];
 }
 
 foreach ($content['jaapServices']['items'] ?? [] as $jaap) {
@@ -87,7 +104,8 @@ foreach ($content['jaapServices']['items'] ?? [] as $jaap) {
     if (!preg_match('/^[a-z0-9-]+$/', $slug)) {
         continue;
     }
-    $urls[] = [SITEMAP_ORIGIN . '/' . $slug, $contentTime];
+    $loc = SITEMAP_ORIGIN . '/' . $slug;
+    $urls[] = [$loc, $lastmod($loc, (string) json_encode($jaap))];
 }
 
 foreach ($content['vratPages']['items'] ?? [] as $vrat) {
@@ -98,7 +116,12 @@ foreach ($content['vratPages']['items'] ?? [] as $vrat) {
     if (!preg_match('/^[a-z0-9-]+$/', $slug)) {
         continue;
     }
-    $urls[] = [SITEMAP_ORIGIN . '/' . $slug, $contentTime];
+    $loc = SITEMAP_ORIGIN . '/' . $slug;
+    $urls[] = [$loc, $lastmod($loc, (string) json_encode($vrat))];
+}
+
+if ($stampsChanged) {
+    @file_put_contents($stampFile, json_encode($stamps, JSON_UNESCAPED_SLASHES), LOCK_EX);
 }
 
 header('Content-Type: application/xml; charset=UTF-8');
@@ -107,11 +130,11 @@ header('X-Robots-Tag: noindex');
 
 echo '<?xml version="1.0" encoding="UTF-8"?>', "\n";
 echo '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">', "\n";
-foreach ($urls as [$loc, $time]) {
+foreach ($urls as [$loc, $day]) {
     echo "  <url>\n";
     echo '    <loc>', htmlspecialchars($loc, ENT_XML1 | ENT_QUOTES, 'UTF-8'), "</loc>\n";
-    if ($time > 0) {
-        echo '    <lastmod>', gmdate('Y-m-d', $time), "</lastmod>\n";
+    if ($day !== null) {
+        echo '    <lastmod>', $day, "</lastmod>\n";
     }
     echo "  </url>\n";
 }

@@ -69,6 +69,9 @@ DirectoryIndex index.html
 <IfModule mod_rewrite.c>
   RewriteEngine On
 
+  # Hidden files and folders (.git, .env, …) are never served; .well-known stays open for SSL checks
+  RewriteRule (?:^|/)\.(?!well-known(?:/|$)) - [R=404,L]
+
   # Image hotlink protection: other websites may not show our photos on their pages.
   # Allowed: this site, visits with no referrer (direct links, Google/Bing crawlers, WhatsApp and
   # Facebook link previews) and search engines' image results.
@@ -101,6 +104,8 @@ DirectoryIndex index.html
   # Old service / Jyotirlinga / Jaap links (service?name=…) → their clean address (301, route.php)
   RewriteCond %{QUERY_STRING} (?:^|&)name=[A-Za-z0-9-]+
   RewriteRule ^(?:service|jyotirlinga|jaap)(?:\.html)?/?$ route.php [END]
+  # The bare service template (no service chosen) is not a page of its own: route.php sends it to /services
+  RewriteRule ^service(?:\.html)?/?$ route.php [END]
 
   # Preserve the old page name while using the canonical clean URL.
   RewriteRule ^preserve-our-roots(?:\.html)?/?$ /protect-our-faith [R=301,L,NE]

@@ -64,10 +64,18 @@ jobs:
             --exclude='.git/' --exclude='.github/' --exclude='.vscode/' \
             --exclude='.gitignore' --exclude='.DS_Store' \
             --exclude='README.md' --exclude='*.pdf' --exclude='*.zip' \
-            --exclude='deploy.php' \
             --exclude='/admin/config.php' \
             --exclude='/content/content.json' --exclude='/content/content.js' \
             ./ "$SSH_USER@$SSH_HOST:$DEPLOY_PATH/"
+
+      # Files removed from the site in git are deleted from the server too. Only this fixed list —
+      # never uploads/, content/ or admin data. Add a path here when a site file is retired.
+      - name: Remove retired files
+        run: |
+          $RSH "$SSH_USER@$SSH_HOST" "cd '$DEPLOY_PATH' && rm -f \
+            zz-fx-demo.html deploy.php sitemap.xml js/havan-fire.js \
+            assets/images/cta-sunrise.jpg assets/images/roots-hero.jpg \
+            assets/images/tithi/hero-temple.jpg assets/images/vrat/more-bg.jpg"
 
       # The page files just copied carry git's SEO tags; put back the SEO saved in the admin.
       # Never fails the deploy: if it cannot run, saving any section in the admin does the same.

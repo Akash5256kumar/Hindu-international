@@ -642,7 +642,6 @@
      Layers (each can be animated on its own): background scene → river glow → diyas →
      card pictures → frosted glass → text and date badge → arrows. Endless loop, no dots. */
   var MON3 = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-  var MORE_BG = 'assets/images/vrat/more-bg.jpg';
 
   function nextDates(keys, place) {
     var P = window.Panchang, V = window.PanchangVrats, out = {};

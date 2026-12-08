@@ -38,8 +38,7 @@
 }
 
 /* ---------- Video mode: only the slide videos show, dissolving into each other ---------- */
-.hero__media.vid-mode img.hero__img,
-.hero__media.vid-mode .havan-cv { display: none; }
+.hero__media.vid-mode img.hero__img { display: none; }
 .hero__vids { position: absolute; inset: 0; z-index: 0; overflow: hidden; isolation: isolate; }
 /* The clips carry black bars and a mark at top/bottom: the box is taller than the banner so they stay cropped */
 .hero__vids video.hero__vid {
@@ -149,19 +148,9 @@
   .hero--slider { --wdur: .9s; --step: 65ms; }
 }
 
-/* ---------- Havan canvas overlay ----------------------------------------- */
-.havan-cv {
-  position: absolute; inset: 0;
-  width: 100%; height: 100%;
-  pointer-events: none; z-index: 1;
-  opacity: 0; transition: opacity 1.2s ease;
-}
-.havan-cv.is-active { opacity: 1; }
-
 /* ---------- Reduced motion: still first slide, no zoom, no text animation ---------- */
 @media (prefers-reduced-motion: reduce) {
   .hero--slider .hero__media img.hero__img { transition: none; animation: none !important; }
   .hero__slide, .hero__slide * { animation: none !important; transition: none !important; }
-  .havan-cv { display: none; }
   .hero__vid { display: none; }
 }

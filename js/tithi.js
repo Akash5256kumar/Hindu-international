@@ -733,7 +733,7 @@
       : item.month + ', ' + item.paksha + ' Paksha ' + x.tithi + ' · ' + c.deity;
     var extra = item.type === 'amavasya' && item.weekdayName ? ' · ' + item.weekdayName : item.type === 'sankashti' && item.angarki ? ' · Angarki Chaturthi' : '';
     return '<div class="tu-vp tu-vp--' + key + '">' +
-      '<div class="tu-vp__hero"><img src="assets/images/tithi/vr-' + key + '.png?v=2" width="190" height="144" alt="">' +
+      '<div class="tu-vp__hero"><img src="media.php?src=assets%2Fimages%2Ftithi%2Fvr-' + key + '.png&amp;w=0&amp;f=webp&amp;v=2" width="190" height="144" alt="">' +
         '<div><span class="tu-vp__kind">' + esc(c.kind) + '</span><h2 class="tu-vp__name" id="tu-modal-title">' + esc(item.name) + '</h2>' +
         '<p class="tu-vp__date">' + esc(fmtLong(item.date)) + '</p><p class="tu-vp__sub">' + esc(sub + extra) + '</p></div></div>' +
       '<div class="tu-vp__loc"><span>Timings for <b>' + esc(placeLabel(PLACE)) + '</b> (' + esc(PLACE.tz.replace(/_/g, ' ')) + ')</span>' +
@@ -762,7 +762,7 @@
     $('tu-vrats').innerHTML = VRATS.map(function (v) {
       var n = nextOf(v.dates);
       return '<li><a class="tu-vc tu-vc--' + v.key + '" href="' + VRAT_PAGE[v.key] + '">' +
-        '<span class="tu-vc__icon"><img src="assets/images/tithi/vr-' + v.key + '.png?v=2" width="190" height="144" alt=""></span>' +
+        '<span class="tu-vc__icon"><img src="media.php?src=assets%2Fimages%2Ftithi%2Fvr-' + v.key + '.png&amp;w=0&amp;f=webp&amp;v=2" width="190" height="144" alt=""></span>' +
         '<b class="tu-vc__name">' + esc(v.name) + '</b><span class="tu-vc__next">Next: ' + (n ? esc(fmt(n.date)) : CALC_PENDING ? '…' : '—') + '</span>' +
         '<i class="tu-vc__go">' + icon('t-arrow') + '</i></a></li>';
     }).join('');

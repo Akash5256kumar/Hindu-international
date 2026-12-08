@@ -69,7 +69,7 @@
       linear-gradient(90deg, rgba(255, 248, 237, .97) 0%, rgba(255, 248, 237, .9) 40%, rgba(255, 248, 237, .35) 64%, rgba(255, 248, 237, 0) 80%),
       linear-gradient(0deg, rgba(255, 248, 237, .6) 0%, rgba(255, 248, 237, 0) 25%);
   }
-  .hero__media img, .hero__video { object-position: 80% 50%; }
+  .hero__media img { object-position: 80% 50%; }
   .hero__trust { gap: 24px; }
 
   /* Steps: 2 × 2 */
@@ -119,7 +119,7 @@
   .hero__inner { display: flex; flex-direction: column; padding: 0; }
   .hero__content { order: 1; padding: 36px var(--gutter) 28px; max-width: none; }
   .hero__media { position: relative; order: 2; inset: auto; aspect-ratio: 4 / 3.4; }
-  .hero__media img, .hero__video { object-position: 90% 50%; }
+  .hero__media img { object-position: 90% 50%; }
   /* phones: the blurred, masked water layers repaint on every frame and slow the page down;
      the glow and embers (transform/opacity only) stay */
   .hero__waterfall, .hero__shimmer { display: none; }

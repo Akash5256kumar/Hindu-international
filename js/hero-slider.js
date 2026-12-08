@@ -212,8 +212,7 @@
       wrap.appendChild(v);
       return v;
     });
-    var canvas = media.querySelector('.havan-cv');
-    media.insertBefore(wrap, canvas || null);
+    media.appendChild(wrap);
     media.classList.add('vid-mode');
 
     var busy = false;

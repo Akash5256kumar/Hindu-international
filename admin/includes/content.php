@@ -500,7 +500,7 @@ final class ContentStore
 
     /**
      * Write the saved SEO (site.json, exactly as last saved in the admin) back into the page files.
-     * Used by deploy.php after git pull; changes nothing else.
+     * Run by the deploy workflow (admin/includes/republish-seo.php) after each upload; changes nothing else.
      */
     public static function republishSeo(): void
     {

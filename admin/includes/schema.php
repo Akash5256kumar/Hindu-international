@@ -1086,8 +1086,6 @@ $schema = [
                 ['key' => 'youtube', 'label' => 'YouTube', 'type' => 'url'],
             ]],
             ['path' => 'media', 'title' => 'Videos', 'fields' => [
-                ['key' => 'heroVideoMp4', 'label' => 'Home hero background video (MP4)', 'type' => 'video', 'accept' => 'mp4', 'help' => 'Short (8–15 s), no sound needed, under ~10 MB. Replaces the hero photo when set.'],
-                ['key' => 'heroVideoWebm', 'label' => 'Same video as WebM (optional)', 'type' => 'video', 'accept' => 'webm'],
                 ['key' => 'howItWorksVideo', 'label' => '“Watch How It Works” video link', 'type' => 'embed', 'help' => 'YouTube embed link, e.g. https://www.youtube.com/embed/VIDEO_ID. Empty = button opens the How It Works page.'],
             ]],
         ],
