@@ -38,10 +38,13 @@
     for (var i = 0; i < 3; i++) { var x = addDays(d, i); if (within(this.sun(x).rise, seg)) return x; }
     return d;
   };
-  /* first day whose window (from fn(sun)) overlaps the segment */
-  Ctx.prototype.vyapini = function (seg, fn) {
+  /* first day whose window (from fn(sun)) overlaps the segment, by at least `min` ms when given */
+  Ctx.prototype.vyapini = function (seg, fn, min) {
     var d = this.dayOf(seg.start);
-    for (var i = -1; i < 3; i++) { var x = addDays(d, i), s = this.sun(x), w = s.len && fn(s, x); if (w && overlap(w, seg)) return x; }
+    for (var i = -1; i < 3; i++) {
+      var x = addDays(d, i), s = this.sun(x), w = s.len && fn(s, x);
+      if (w && overlap(w, seg) && (!min || Math.min(w.end, seg.end) - Math.max(w.start, seg.start) >= min)) return x;
+    }
     return null;
   };
   /* lunar month of an instant: Amanta = named from the Sun's sign at the new moon that opens it
@@ -101,13 +104,16 @@
       var p = x.seg, day = c.vyapini(p, function (s) { return s.pradosh; }) || c.udaya(p), s = c.sun(day);
       var bh = span(p.start, P.solveFor('karana', 29, p.start)), g = (bh.end - bh.start) / 30;
       var pr = clip(s.pradosh, p), facts = [];
-      var free = bh.end <= pr.start ? pr : (bh.end < pr.end ? span(bh.end, pr.end) : pr);
+      // Bhadra over within Pradosh → whole Pradosh; over before Hindu midnight → from its end to midnight;
+      // still running at midnight → Pradosh (Bhadra Punchha / after-Bhadra shown as alternatives)
+      var midnight = new Date((s.set.getTime() + s.next.getTime()) / 2);
+      var free = bh.end > pr.end && bh.end < midnight ? span(bh.end, midnight) : pr;
       facts.push(['Holika Dahan Muhurat', free, 1]);
       if (bh.end > pr.end) {
         facts.push(['Bhadra Punchha', span(new Date(bh.start.getTime() + 19.5 * g), new Date(bh.start.getTime() + 22.5 * g))]);
         facts.push(['Bhadra Mukha (avoid)', span(new Date(bh.start.getTime() + 22.5 * g), new Date(bh.start.getTime() + 27.5 * g))]);
         var nx = c.sun(addDays(day, 1));
-        if (bh.end < nx.rise) facts.push(['After Bhadra (alternate)', span(bh.end, new Date(Math.min(nx.rise, p.end)))]);
+        if (bh.end >= midnight && bh.end < nx.rise) facts.push(['After Bhadra (alternate)', span(bh.end, new Date(Math.min(nx.rise, p.end)))]);
       }
       facts.push(['Rangwali Holi', 'date:' + addDays(day, 1)]);
       facts.push(['Purnima Begins', p.start], ['Purnima Ends', p.end]);
@@ -182,16 +188,27 @@
         ['Panchami Begins', p.start], ['Panchami Ends', p.end]] };
     });
   };
-  /* Raksha Bandhan — Shravana Purnima without Bhadra (Vishti = first half of Purnima): in Aparahna of the day
-     Purnima begins if Bhadra is over, else on the next day from sunrise while Purnima lasts
-     (Drik 2027: 17 Aug, 05:51 AM – 12:58 PM, "Bhadra over before sunrise") */
+  /* Raksha Bandhan — Shravana Purnima without Bhadra (Vishti = first half of Purnima): from sunrise (or the end
+     of Bhadra) until Purnima or Pradosh ends, on the first day that leaves such a window; Aparahna and Pradosh
+     inside it are shown too (Drik 2027: Delhi 17 Aug 05:51 AM – 12:58 PM, London 16 Aug 07:13 – 10:15 PM) */
   F.rakhi = function (c) {
     return c.find(14, 4).map(function (x) {
-      var p = x.seg, bhEnd = P.solveFor('karana', 29, p.start), d1 = c.dayOf(p.start), s1 = c.sun(d1), day, win;
-      var ap = clip(span(s1.part(3), s1.part(4)), span(bhEnd, p.end));
-      if (ap.end > ap.start) { day = d1; win = ap; }
-      else { day = addDays(d1, 1); var s2 = c.sun(day); win = span(new Date(Math.max(s2.rise, bhEnd)), p.end); if (win.end <= win.start) win = span(s2.rise, s2.part(1)); }
-      return { key: 'rakhi', date: day, facts: [['Rakhi Muhurat', win, 1], ['Bhadra Ends', bhEnd], ['Purnima Begins', p.start], ['Purnima Ends', p.end]] };
+      var p = x.seg, bhEnd = P.solveFor('karana', 29, p.start), d1 = c.dayOf(p.start), day, s, win;
+      for (var i = 0; i < 2; i++) {
+        day = addDays(d1, i); s = c.sun(day);
+        win = span(new Date(Math.max(s.rise, bhEnd, p.start)), new Date(Math.min(p.end, s.pradosh.end)));
+        if (win.end > win.start) break;
+      }
+      if (win.end <= win.start) win = span(s.rise, s.part(1));
+      var facts = [['Rakhi Muhurat', win, 1]];
+      [['Aparahna Muhurat', span(s.part(3), s.part(4))], ['Pradosh Muhurat', span(s.set, s.pradosh.end)]].forEach(function (m) {
+        var w = clip(m[1], win);
+        // Drik lists Pradosh separately only alongside Aparahna (a window that spans the afternoon)
+        if (w.end > w.start && (w.start > win.start || w.end < win.end) && (m[0] !== 'Pradosh Muhurat' || facts.length > 1)) facts.push([m[0], w]);
+      });
+      if (bhEnd > s.rise) facts.push(['Bhadra Ends', bhEnd]);
+      facts.push(['Purnima Begins', p.start], ['Purnima Ends', p.end]);
+      return { key: 'rakhi', date: day, facts: facts };
     });
   };
   /* Krishna Janmashtami (Smarta) — Bhadrapada Krishna Ashtami: the night with Ashtami and Rohini together at
@@ -244,7 +261,10 @@
       var mid = new Date((n.start.getTime() + n.end.getTime()) / 2);
       if (Math.floor(P.sunSid(mid) / 30) !== 4) return;
       var d = c.dayOf(n.start), day = null;
-      for (var i = 0; i < 3; i++) { var x = addDays(d, i), s = c.sun(x); if (within(s.rise, n) && n.end - s.rise >= 6 * s.ghati) { day = x; break; } }
+      /* the day Thiruvonam holds midday (Drik 2027: 12 Sep in Delhi, New York, London and Sydney, where it
+         begins at 07:28 AM on the 12th and ends 10:34 AM on the 13th) */
+      for (var j = 0; j < 3; j++) { var y = addDays(d, j), sy = c.sun(y); if (sy.len && within(new Date(sy.rise.getTime() + sy.len / 2), n)) { day = y; break; } }
+      for (var i = 0; !day && i < 3; i++) { var x = addDays(d, i), s = c.sun(x); if (within(s.rise, n) && n.end - s.rise >= 6 * s.ghati) { day = x; break; } }
       if (!day) day = c.dayOf(n.start) < c.local(n.start) ? c.local(n.start) : c.dayOf(n.start);
       out.push({ key: 'onam', date: day, facts: [['Thiruvonam Nakshatra', span(n.start, n.end), 1]] });
     });
@@ -314,7 +334,9 @@
   function pradoshFest(key, idx, m, label, tname) {
     return function (c) {
       return c.find(idx, m).map(function (x) {
-        var p = x.seg, day = c.vyapini(p, function (s) { return s.pradosh; }) || c.udaya(p), s = c.sun(day);
+        /* a tithi that only touches Pradosh (less than a ghati) does not count (Drik London 2027: Dhanteras 27 Oct) */
+        var inPradosh = function (s) { return s.pradosh; };
+        var p = x.seg, day = c.vyapini(p, inPradosh, 24 * MIN) || c.vyapini(p, inPradosh) || c.udaya(p), s = c.sun(day);
         var pr = s.pradosh, vr = vrishabha(pr, c.place), mu = vr ? clip(clip(pr, vr), p) : clip(pr, p);
         if (mu.end <= mu.start) mu = clip(pr, p);
         return { key: key, date: day, facts: [[label, mu, 1], ['Pradosh Kaal', pr], ['Vrishabha Kaal', vr || '—'], [tname + ' Begins', p.start], [tname + ' Ends', p.end]] };
@@ -342,8 +364,14 @@
   /* Govardhan Puja — Kartika Shukla Pratipada: Pratahkal and Sayankal muhurat (Drik 2027: 30 Oct, 06:31–08:45 AM and 03:25–05:38 PM) */
   F.govardhan = function (c) {
     return c.find(0, 7).map(function (x) {
-      var p = x.seg, day = c.udaya(p), s = c.sun(day);
-      return { key: 'govardhan', date: day, facts: [['Pratahkal Muhurat', span(s.rise, s.part(1)), 1], ['Sayankal Muhurat', span(s.part(4), s.set)], ['Pratipada Begins', p.start], ['Pratipada Ends', p.end]] };
+      /* the day Pratipada holds the evening (Sayankal); the morning muhurat only when Pratipada holds it too
+         (Drik 2027: Delhi 30 Oct both; New York and London 29 Oct, Sayankal only) */
+      var sayan = function (s) { return span(s.part(4), s.set); };
+      var p = x.seg, day = c.vyapini(p, sayan, 24 * MIN) || c.udaya(p), s = c.sun(day), facts = [];
+      var prat = span(s.rise, s.part(1));
+      if (within(prat.start, p) && prat.end <= p.end) facts.push(['Pratahkal Muhurat', prat, 1]);
+      facts.push(['Sayankal Muhurat', sayan(s), facts.length ? 0 : 1], ['Pratipada Begins', p.start], ['Pratipada Ends', p.end]);
+      return { key: 'govardhan', date: day, facts: facts };
     });
   };
   /* Bhai Dooj — Kartika Shukla Dwitiya in Aparahna (Drik 2027: 31 Oct, 01:11–03:24 PM) */
@@ -357,7 +385,8 @@
      before, Usha Arghya next sunrise (Drik 2027: 4 Nov, sunset 05:34 PM) */
   F.chhath = function (c) {
     return c.find(5, 7).map(function (x) {
-      var p = x.seg, day = c.vyapini(p, function (s) { return span(new Date(s.set - 30 * MIN), s.set); }) || c.udaya(p), s = c.sun(day), nx = c.sun(addDays(day, 1));
+      /* the day Shashthi is at sunrise (Drik 2027: 4 Nov in Delhi, New York, London and Sydney) */
+      var p = x.seg, day = c.udaya(p), s = c.sun(day), nx = c.sun(addDays(day, 1));
       return { key: 'chhath', date: day, start: addDays(day, -2), facts: [['Sandhya Arghya (sunset)', s.set, 1], ['Usha Arghya (sunrise, next day)', 'datewin:' + addDays(day, 1) + '|' + nx.rise.toISOString() + '|'],
         ['Nahay Khay', 'date:' + addDays(day, -2)], ['Kharna', 'date:' + addDays(day, -1)], ['Shashthi Begins', p.start], ['Shashthi Ends', p.end]] };
     });

@@ -144,7 +144,7 @@
     if (LISTS[key]) return LISTS[key];
     var all = null;
     if (fromIso === todayIso) {
-      all = stored('tu-calc-v1', function (k) { return k.indexOf('vr-20261207.fest2-20261130|' + here + '|' + todayIso + '|') === 0; })
+      all = stored('tu-calc-v1', function (k) { return k.indexOf('vr-20261207.fest3-20261209|' + here + '|' + todayIso + '|') === 0; })
         || stored('vp-calc-v1', function (k) { return k === 'vr-20261207|' + key; });
     }
     if (!all) {
