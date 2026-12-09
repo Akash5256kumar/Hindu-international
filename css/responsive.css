@@ -99,8 +99,7 @@
   :root { --gutter: 16px; --section-y: 60px; --header-h: 72px; --blessing-h: 54px; }
   .blessing__ganesh { height: 30px; }
   .blessing__row { gap: 12px; }
-  .blessing__mantra { font-size: 14px; gap: 8px; }
-  .blessing__swastik { width: 14px; height: 14px; }
+  .blessing__swastik { top: 29.5px; width: 16px; height: 16px; }
 
   body { font-size: 16px; }
   /* Header logo scales with the phone's width, so the menu button always fits — from 320px phones to big ones */

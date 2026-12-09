@@ -244,7 +244,7 @@ h3 { font-size: 1.2rem; }
 /* ---------- 5. Header ---------- */
 #site-header { min-height: calc(var(--blessing-h) + var(--header-h)); } /* reserves space before JS renders */
 
-/* Shri Ganesh blessing strip: Ganesh ji between double golden lines, "ॐ गणेशाय नमः" with a swastik each side */
+/* Shri Ganesh blessing strip: Ganesh ji between double golden lines, and a swastik at each end of the thin line below */
 .blessing {
   /* stays stuck at the top with the header while the page scrolls; z-index keeps the little diamond over the header edge */
   position: sticky; top: 0; z-index: 101;
@@ -261,12 +261,9 @@ h3 { font-size: 1.2rem; }
 }
 .blessing__row::after { -webkit-mask-image: linear-gradient(90deg, #000, transparent); mask-image: linear-gradient(90deg, #000, transparent); }
 .blessing__ganesh { display: block; flex: none; width: auto; height: 34px; }
-.blessing__mantra {
-  margin: 0; display: flex; align-items: center; gap: 10px;
-  font-family: 'Noto Serif Devanagari', 'Nirmala UI', 'Mangal', serif; font-size: 15px; font-weight: 600; line-height: 1.1;
-  color: #8A1E12;
-}
-.blessing__swastik { display: block; flex: none; width: 15px; height: 15px; color: #C4161C; fill: currentColor; }
+/* red-to-saffron swastik, centred on the thin line (3px padding + 34px Ganesh + 1px gap + 3px margin − half its size) */
+.blessing__swastik { position: absolute; top: 33px; left: 16px; z-index: 2; width: 17px; height: 17px; }
+.blessing__swastik--r { left: auto; right: 16px; }
 /* thin saffron-to-gold line with a tiny golden diamond, right above the header */
 .blessing__line {
   position: relative; align-self: stretch; height: 1px; margin: 3px calc(-1 * var(--gutter)) 0;

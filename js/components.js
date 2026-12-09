@@ -222,11 +222,15 @@
           esc(ctaText) + icon('arrow', 'icon--arrow') + '</a>'
       : '';
 
-    /* Shri Ganesh blessing strip above the header; it scrolls away, the header stays stuck */
+    /* Shri Ganesh blessing strip above the header, with a red-to-saffron swastik at each end of its thin line */
+    var swastik = function (side, defs) {
+      return '<svg class="blessing__swastik blessing__swastik--' + side + '" viewBox="0 0 24 24" aria-hidden="true">' + defs + '<path d="M12 12V3h8M12 12h9v8M12 12v9H4M12 12H3V4" fill="none" stroke="url(#blessing-swastik)" stroke-width="3.2" stroke-linecap="square"/><g fill="url(#blessing-swastik)"><circle cx="16.5" cy="7.5" r="1.8"/><circle cx="16.5" cy="16.5" r="1.8"/><circle cx="7.5" cy="16.5" r="1.8"/><circle cx="7.5" cy="7.5" r="1.8"/></g></svg>';
+    };
     el.outerHTML =
       '<div class="blessing">' +
         '<div class="blessing__row"><img class="blessing__ganesh" src="assets/images/brand/ganesh-blessing.png" width="114" height="120" alt="Shri Ganesh"></div>' +
         '<div class="blessing__line" aria-hidden="true"></div>' +
+        swastik('l', '<defs><linearGradient id="blessing-swastik" gradientUnits="userSpaceOnUse" x1="3" y1="3" x2="21" y2="21"><stop offset="0" stop-color="#C4161C"/><stop offset=".5" stop-color="#D8340F"/><stop offset="1" stop-color="#E85A0C"/></linearGradient></defs>') + swastik('r', '') +
       '</div>' +
       '<header class="site-header" id="top">' +
         '<div class="container header__inner">' +
