@@ -100,6 +100,7 @@
   .blessing__ganesh { height: 30px; }
   .blessing__row { gap: 12px; }
   .blessing__swastik { top: 29.5px; width: 16px; height: 16px; }
+  .blessing__line { margin: 3px 8px 0; }   /* the line ends under each swastik, nothing sticks out past it */
 
   body { font-size: 16px; }
   /* Header logo scales with the phone's width, so the menu button always fits — from 320px phones to big ones */
