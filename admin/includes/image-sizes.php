@@ -50,12 +50,9 @@ return [
     'about.closing.image'           => ['600 × 510 px', '≈ 6 : 5', 'On phones: 16 : 10 crop from the middle.'],
 
     // How It Works
-    'howPage.banner.image'          => ['1600 × 700 px', '16 : 7', 'Smaller laptops show it narrower (≈ 16 : 9).'],
-    'howPage.banner.bgImage'        => ['1920 × 480 px', '4 : 1', 'Fills the whole banner behind the text.'],
-    'howPage.sections.*.image'      => ['900 × 600 px', '3 : 2', '“Wide band” design: 1300 × 600 px (≈ 2.2 : 1). “Box” design: 700 × 500 px (7 : 5).'],
-    'howPage.closing.bgImage'       => ['1920 × 340 px', '≈ 5.6 : 1', 'Background. Phones show a taller crop from the middle.'],
-    'howPage.closing.leftImage'     => ['950 × 570 px', '5 : 3', ''],
-    'howPage.closing.rightImage'    => ['920 × 690 px', '4 : 3', ''],
+    'howPage.banner.image'          => ['1600 × 1000 px', '16 : 10', 'Laptop: right side of the banner. Phone: full width under the text. Keep the main subject in the middle-right.'],
+    'howPage.banner.bgImage'        => ['1920 × 600 px', '3.2 : 1', 'Optional. Fills the whole banner behind the text.'],
+    'howPage.sections.*.image'      => ['1200 × 900 px', '4 : 3', 'Card photo. Laptop shows it on the left half of the card, phone on top. Keep the subject in the centre.'],
 
     // Tithi & Utsav
     'tithi.hero.image'              => ['1600 × 700 px', '16 : 7', 'Laptop banner. Keep the left side plain; the heading sits there.'],
@@ -67,7 +64,7 @@ return [
     'tithi.ctaSection.bgImageMobile' => ['1080 × 1000 px', '≈ 1 : 1', 'Phone. Keep the middle calm; the heading and button sit there.'],
     'tithi.vratSection.bgImage'     => ['1920 × 820 px', '≈ 2.3 : 1', 'Laptop. Behind the 7 glass cards.'],
     'tithi.vratSection.bgImageMobile' => ['1080 × 3700 px', '≈ 1 : 3.4', 'Phone. Decoration top and bottom, plain middle.'],
-    'howPage.closing.lotusImage'    => ['210 × 120 px', '7 : 4', 'PNG with a transparent background.'],
+    'howPage.closing.lotusImage'    => ['300 × 300 px', '1 : 1', 'PNG with a transparent background.'],
 
     // Services
     'services.banner.image'         => ['1920 × 405 px', '≈ 4.7 : 1', 'Phones show a taller crop from the middle.'],

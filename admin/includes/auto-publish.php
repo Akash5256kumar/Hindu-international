@@ -70,6 +70,17 @@ if (!function_exists('utf8_substr')) {
  */
 function vps_auto_publish_patch(string $id): ?callable
 {
+    if ($id === 'how-20261209') {
+        /* New How It Works design: the page content is replaced once by content/how.default.json
+           (the old sections, numbers, icons and sunset CTA no longer exist in the design). */
+        return static function (array $d): array {
+            $how = json_decode((string) file_get_contents(CONTENT_DIR . '/how.default.json'), true);
+            if (is_array($how)) {
+                $d['howPage'] = $how;
+            }
+            return $d;
+        };
+    }
     if ($id === 'tithi-20261129') {
         /* New Tithi & Utsav page: add it to the header menu right after Services (once; the admin
            can move, rename or hide it afterwards). */
