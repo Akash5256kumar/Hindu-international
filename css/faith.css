@@ -122,7 +122,7 @@
 .f-photo--heritage { aspect-ratio: 2 / 1; }
 
 /* ---------- 02 · Understanding the issue ---------- */
-.f-issue { background: #EDF3E0; }
+.f-issue { background: #FDEEE3; }
 .f-issue .f-mandala { opacity: .2; filter: grayscale(1); }
 .f-why { display: flex; gap: 26px; padding: 30px 32px; align-items: flex-start; }
 .f-why__icon { color: var(--saffron); flex: none; }
@@ -130,8 +130,8 @@
 .f-why h3 { font-family: var(--font-sans) !important; font-size: 1.1rem; margin-bottom: 10px; }
 .f-why p { margin: 0; font-size: .98rem; line-height: 1.65; }
 
-/* ---------- 03 · Vulnerability: sage band, frosted-glass cards in an arrow carousel ---------- */
-.f-vulnerable { background: #EDF3E0; padding: 40px 0 44px; }
+/* ---------- 03 · Vulnerability: soft peach band, frosted-glass cards in an arrow carousel ---------- */
+.f-vulnerable { background: #FDEEE3; padding: 40px 0 44px; }
 .f-vulnerable .f-head { margin-bottom: 22px; }
 .f-vulnerable h2 { margin-bottom: 12px; }
 .f-vulnerable .f-head > p { max-width: 900px; margin-left: auto; margin-right: auto; font-size: 1rem; line-height: 1.6; }
@@ -142,11 +142,11 @@
 /* centred heading: lotus with fine lines, label between short rules, orange swoosh under the accent words */
 .f-head--center { margin-left: auto; margin-right: auto; text-align: center; }
 .f-ornament { display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 2px; }
-.f-ornament::before, .f-ornament::after { content: ""; width: min(190px, 22vw); height: 1px; background: linear-gradient(90deg, rgba(31, 74, 40, 0), rgba(31, 74, 40, .55)); }
+.f-ornament::before, .f-ornament::after { content: ""; width: min(190px, 22vw); height: 1px; background: linear-gradient(90deg, rgba(176, 96, 40, 0), rgba(176, 96, 40, .55)); }
 .f-ornament::after { transform: scaleX(-1); }
 .f-ornament img { width: 30px; height: auto; }
 .f-label--lined { display: flex; align-items: center; justify-content: center; gap: 14px; }
-.f-label--lined::before, .f-label--lined::after { content: ""; width: 60px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, rgba(31, 74, 40, 0), rgba(31, 74, 40, .75)); }
+.f-label--lined::before, .f-label--lined::after { content: ""; width: 60px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, rgba(176, 96, 40, 0), rgba(176, 96, 40, .75)); }
 .f-label--lined::after { transform: scaleX(-1); }
 .f-vulnerable h2 .f-accent { position: relative; display: inline-block; }
 .f-vulnerable h2 .f-accent::after {
