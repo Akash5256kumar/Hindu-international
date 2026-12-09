@@ -1,0 +1,632 @@
+/* Tithi & Vrat pages: gentle movement in the top banner picture (water, diya flames, leaves,
+   bells, sun, moon, kites, waterfall).
+
+   Each scene is mapped in image pixels of its 1800 x 700 banner and is keyed by the uploaded
+   file name, so a banner that is replaced in the admin simply stays still instead of moving
+   the wrong spots. It runs only where the wide banner is shown (not on phones), only while the
+   banner is on screen, and never for visitors who ask for reduced motion.
+   Used by js/vrat-page.js: VratAnim.attach(mediaBox, imagePath, imageUrl). */
+(function () {
+  'use strict';
+
+  var W = 1800, H = 700, TAU = Math.PI * 2;
+  var clamp = function (v, a, b) { a = a == null ? 0 : a; b = b == null ? 1 : b; return v < a ? a : v > b ? b : v; };
+  var ease = function (p) { return p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2; };
+  var noise = function (t, s) { return Math.sin(t * 1.7 + s) * .5 + Math.sin(t * 2.9 + s * 1.3) * .3 + Math.sin(t * 5.3 + s * 2.1) * .2; };
+
+  function canvas(w, h) { var c = document.createElement('canvas'); c.width = w; c.height = h; return c; }
+  function poly(c, p) { c.beginPath(); c.moveTo(p[0], p[1]); for (var i = 2; i < p.length; i += 2) c.lineTo(p[i], p[i + 1]); c.closePath(); }
+  function shapePath(c, s) { if (s.poly) poly(c, s.poly); else { c.beginPath(); c.ellipse(s.cx, s.cy, s.rx, s.ry || s.rx, 0, 0, TAU); } }
+  function shapeBox(s, pad) {
+    var x0, y0, x1, y1, i;
+    pad = pad || 0;
+    if (s.poly) {
+      x0 = y0 = 1e9; x1 = y1 = -1e9;
+      for (i = 0; i < s.poly.length; i += 2) { x0 = Math.min(x0, s.poly[i]); x1 = Math.max(x1, s.poly[i]); y0 = Math.min(y0, s.poly[i + 1]); y1 = Math.max(y1, s.poly[i + 1]); }
+    } else { var ry = s.ry || s.rx; x0 = s.cx - s.rx; x1 = s.cx + s.rx; y0 = s.cy - ry; y1 = s.cy + ry; }
+    x0 = Math.max(0, Math.floor(x0 - pad)); y0 = Math.max(0, Math.floor(y0 - pad));
+    x1 = Math.min(W, Math.ceil(x1 + pad)); y1 = Math.min(H, Math.ceil(y1 + pad));
+    return { x: x0, y: y0, w: x1 - x0, h: y1 - y0 };
+  }
+
+  /* ---------- lifting an object out of the picture ---------- */
+
+  /* fill a hole from the pixels around it, then smooth it so no streaks are left */
+  function inpaint(s, w, h, hole) {
+    var N = w * h, R = new Float32Array(N * 3), C = new Float32Array(N * 3), rw = new Float32Array(N), cw = new Float32Array(N);
+    function fill(A, Wt, idx, len) {
+      for (var k = 0; k < len; k++) {
+        if (!hole[idx(k)]) continue;
+        var a = k; while (k < len && hole[idx(k)]) k++;
+        var L = a - 1, Rr = k, span = Rr - L;
+        for (var j = a; j < k; j++) {
+          var li = L >= 0 ? idx(L) : -1, ri = Rr < len ? idx(Rr) : -1, t = (j - L) / span;
+          if (li < 0 && ri < 0) continue; if (li < 0) li = ri; if (ri < 0) ri = li;
+          var p = idx(j);
+          for (var ch = 0; ch < 3; ch++) A[p * 3 + ch] = s[li * 4 + ch] * (1 - t) + s[ri * 4 + ch] * t;
+          Wt[p] = 1 / span;
+        }
+      }
+    }
+    var x, y, i, ch;
+    for (y = 0; y < h; y++) fill(R, rw, function (k) { return y * w + k; }, w);
+    for (x = 0; x < w; x++) fill(C, cw, function (k) { return k * w + x; }, h);
+    var F = new Float32Array(N * 3);
+    for (i = 0; i < N; i++) {
+      var sw = rw[i] + cw[i];
+      for (ch = 0; ch < 3; ch++) F[i * 3 + ch] = hole[i] && sw ? (R[i * 3 + ch] * rw[i] + C[i * 3 + ch] * cw[i]) / sw : s[i * 4 + ch];
+    }
+    for (var it = 0; it < 80; it++) {
+      for (y = 1; y < h - 1; y++) for (x = 1; x < w - 1; x++) {
+        i = y * w + x; if (!hole[i]) continue;
+        for (ch = 0; ch < 3; ch++) F[i * 3 + ch] = (F[(i - 1) * 3 + ch] + F[(i + 1) * 3 + ch] + F[(i - w) * 3 + ch] + F[(i + w) * 3 + ch]) * .25;
+      }
+    }
+    var out = new Uint8ClampedArray(s);
+    for (i = 0; i < N; i++) if (hole[i]) for (ch = 0; ch < 3; ch++) out[i * 4 + ch] = F[i * 3 + ch];
+    return out;
+  }
+  function dilate(m, w, h, r) {
+    if (!r) return m;
+    var t = new Float32Array(m.length), o = new Float32Array(m.length), x, y, k, v;
+    for (y = 0; y < h; y++) for (x = 0; x < w; x++) { v = 0; for (k = -r; k <= r; k++) if (x + k >= 0 && x + k < w && m[y * w + x + k] > v) v = m[y * w + x + k]; t[y * w + x] = v; }
+    for (y = 0; y < h; y++) for (x = 0; x < w; x++) { v = 0; for (k = -r; k <= r; k++) if (y + k >= 0 && y + k < h && t[(y + k) * w + x] > v) v = t[(y + k) * w + x]; o[y * w + x] = v; }
+    return o;
+  }
+  /* returns the object as a sprite and paints the background over it in the scene's base picture.
+     matte 'diff' keeps only pixels that differ from the filled background (kites, lotus, diyas). */
+  function extract(sc, shape, o) {
+    var b = shapeBox(shape, 4), N = b.w * b.h, i, ch;
+    var src = sc.octx.getImageData(b.x, b.y, b.w, b.h).data;
+    var mx = canvas(b.w, b.h).getContext('2d', { willReadFrequently: true });
+    mx.translate(-b.x, -b.y); if (o.feather) mx.filter = 'blur(' + o.feather + 'px)';
+    mx.fillStyle = '#fff'; shapePath(mx, shape); mx.fill();
+    var md = mx.getImageData(0, 0, b.w, b.h).data, pm = new Float32Array(N), hole = new Uint8Array(N);
+    for (i = 0; i < N; i++) { pm[i] = md[i * 4 + 3] / 255; hole[i] = pm[i] > .01 ? 1 : 0; }
+    var ref = inpaint(src, b.w, b.h, hole), m = new Float32Array(N);
+    for (i = 0; i < N; i++) {
+      if (!hole[i]) continue;
+      if (o.matte === 'diff') {
+        var dr = src[i * 4] - ref[i * 4], dg = src[i * 4 + 1] - ref[i * 4 + 1], db = src[i * 4 + 2] - ref[i * 4 + 2];
+        m[i] = clamp((Math.sqrt(dr * dr + dg * dg + db * db) - o.lo) / (o.hi - o.lo)) * pm[i];
+      } else m[i] = pm[i];
+    }
+    var dl = dilate(m, b.w, b.h, o.dilate), bd = sc.bctx.getImageData(b.x, b.y, b.w, b.h), bp = bd.data;
+    for (i = 0; i < N; i++) { var a = Math.min(1, dl[i]); if (a > 0) for (ch = 0; ch < 3; ch++) bp[i * 4 + ch] = bp[i * 4 + ch] * (1 - a) + ref[i * 4 + ch] * a; }
+    sc.bctx.putImageData(bd, b.x, b.y);
+    var cv = canvas(b.w, b.h), sx = cv.getContext('2d'), sd = sx.createImageData(b.w, b.h);
+    for (i = 0; i < N; i++) { sd.data[i * 4] = src[i * 4]; sd.data[i * 4 + 1] = src[i * 4 + 1]; sd.data[i * 4 + 2] = src[i * 4 + 2]; sd.data[i * 4 + 3] = m[i] * 255; }
+    sx.putImageData(sd, 0, 0);
+    return { cv: cv, x: b.x, y: b.y, w: b.w, h: b.h };
+  }
+  /* blur the spot a glowing disc (sun, moon) was lifted from, so no ring shows there */
+  function soften(sc, cx, cy, R, blur, solid) {
+    var tmp = canvas(R * 4, R * 4), tx = tmp.getContext('2d');
+    tx.filter = 'blur(' + blur + 'px)'; tx.drawImage(sc.base, cx - R * 2, cy - R * 2, R * 4, R * 4, 0, 0, R * 4, R * 4);
+    tx.filter = 'none'; tx.globalCompositeOperation = 'destination-in';
+    var g = tx.createRadialGradient(R * 2, R * 2, 0, R * 2, R * 2, R);
+    g.addColorStop(0, '#000'); g.addColorStop(solid, '#000'); g.addColorStop(1, 'rgba(0,0,0,0)');
+    tx.fillStyle = g; tx.fillRect(0, 0, R * 4, R * 4);
+    sc.bctx.drawImage(tmp, cx - R * 2, cy - R * 2);
+  }
+  /* soft-edged oval copy of a region */
+  function ovalSprite(src, cx, cy, hw, hh, inner) {
+    var x = Math.floor(cx - hw), y = Math.floor(cy - hh), w = Math.ceil(hw * 2), h = Math.ceil(hh * 2);
+    var s = canvas(w, h), c = s.getContext('2d');
+    c.drawImage(src, x, y, w, h, 0, 0, w, h);
+    c.globalCompositeOperation = 'destination-in'; c.translate(cx - x, cy - y); c.scale(1, hh / hw);
+    var g = c.createRadialGradient(0, 0, 0, 0, 0, hw); g.addColorStop(0, '#000'); g.addColorStop(inner, '#000'); g.addColorStop(1, 'rgba(0,0,0,0)');
+    c.fillStyle = g; c.fillRect(-hw, -hw, hw * 2, hw * 2);
+    return { cv: s, x: x, y: y, w: w, h: h };
+  }
+
+  /* ---------- effects: each has prep(scene) and draw(ctx, t, scene) ---------- */
+
+  function water(o) {
+    return {
+      prep: function (sc) {
+        var b = o.b = shapeBox({ poly: o.poly }); o.glints = [];
+        var data = sc.bctx.getImageData(b.x, b.y, b.w, b.h).data, pc = canvas(1, 1).getContext('2d');
+        poly(pc, o.poly);
+        for (var n = 0; n < 40000 && o.glints.length < 45; n++) {
+          var x = b.x + Math.random() * b.w | 0, y = b.y + Math.random() * b.h | 0;
+          if (!pc.isPointInPath(x, y)) continue;
+          var i = ((y - b.y) * b.w + (x - b.x)) * 4;
+          if (.3 * data[i] + .59 * data[i + 1] + .11 * data[i + 2] < (o.thr || 165)) continue;
+          o.glints.push({ x: x, y: y, s: 1.2 + Math.random() * 2.2, p: Math.random() * TAU, r: 1.4 + Math.random() * 2.2 });
+        }
+      },
+      draw: function (c, t, sc) {
+        var b = o.b, amp = o.amp || 4.2, sp = o.sp || 2.6;
+        poly(c, o.poly); c.clip();
+        for (var y = b.y; y < b.y + b.h; y++) {
+          var dep = (y - b.y) / b.h, k = .09 / (.35 + dep), a = amp * (.3 + .7 * dep);
+          var off = a * (Math.sin(t * sp + y * k) * .7 + Math.sin(t * sp * 1.63 - y * k * 2.1 + 1.3) * .3);
+          var sy = clamp(y + 1.2 * (.4 + .6 * dep) * Math.sin(t * sp * .8 + y * k * 1.4), 0, H - 1);
+          c.drawImage(sc.base, b.x, sy, b.w, 1, b.x + off, y, b.w, 1);
+        }
+        c.globalCompositeOperation = 'lighter';
+        o.glints.forEach(function (g) {
+          var a = Math.pow(Math.max(0, Math.sin(t * g.s + g.p)), 10);
+          if (a < .02) return;
+          c.fillStyle = 'rgba(255,236,200,' + a * .8 + ')'; c.beginPath(); c.ellipse(g.x, g.y, g.r * 1.8, g.r * .45, 0, 0, TAU); c.fill();
+        });
+      }
+    };
+  }
+
+  function flameSprite(src, f, lum) {
+    var s = ovalSprite(src, f.cx, (f.top + f.bot) / 2, f.hw * 2.4, (f.bot - f.top) / 2 + 8, .55);
+    if (lum) {          /* keep only the bright flame, so nothing behind it moves */
+      var x = s.cv.getContext('2d'), id = x.getImageData(0, 0, s.w, s.h), p = id.data;
+      for (var i = 0; i < p.length; i += 4) p[i + 3] *= clamp((.3 * p[i] + .59 * p[i + 1] + .11 * p[i + 2] - lum[0]) / (lum[1] - lum[0]));
+      x.putImageData(id, 0, 0);
+    }
+    return s;
+  }
+  function drawFlame(c, o, t, dx, dy) {
+    var f = o.f, s = o.seed, h = f.bot - f.top, ft = t * 1.35, amt = .16;
+    var n1 = noise(ft * 1.8, s), n2 = noise(ft * 2.3, s + 3), n3 = noise(ft * 1.4, s + 7);
+    var sy = 1 + amt * (.6 + .4 * n1), sx = 1 + amt * .3 * (.5 + .5 * n2), sk = amt * .5 * n3 + .05 * Math.sin(t * 1.3 + f.cx);
+    if (o.glow) {
+      var gx = f.cx + dx, gy = f.top + h * .55 + dy, R = h * 1.7, a = o.glow * (.8 + .2 * n1);
+      var g = c.createRadialGradient(gx, gy, 0, gx, gy, R);
+      g.addColorStop(0, 'rgba(255,185,95,' + a + ')'); g.addColorStop(.4, 'rgba(255,140,50,' + a * .42 + ')'); g.addColorStop(1, 'rgba(255,120,40,0)');
+      c.save(); c.globalCompositeOperation = 'screen'; c.fillStyle = g; c.fillRect(gx - R, gy - R, R * 2, R * 2); c.restore();
+    }
+    c.save(); c.translate(f.cx + dx, f.bot + dy); c.transform(sx, 0, -sk, sy, 0, 0);
+    c.drawImage(o.s.cv, o.s.x - f.cx, o.s.y - f.bot); c.restore();
+  }
+  function flame(f, opt) {
+    var o = { f: f, glow: .12, seed: f.cx % 9 };
+    opt = opt || {};
+    if (opt.glow != null) o.glow = opt.glow;
+    return {
+      prep: function (sc) { o.s = flameSprite(sc.orig, f, opt.lum); },
+      draw: function (c, t) { drawFlame(c, o, t, 0, 0); }
+    };
+  }
+
+  /* the chakra spins in place: its oval is stretched to a circle, turned, and squeezed back */
+  function chakra(o) {
+    return {
+      prep: function (sc) { o.b = shapeBox({ cx: o.cx, cy: o.cy, rx: o.rx + 3, ry: o.ry + 3 }); o.hub = ovalSprite(sc.orig, o.hx, o.hy, o.hr, o.hr - 1, .55); },
+      draw: function (c, t, sc) {
+        var b = o.b;
+        c.save(); c.beginPath(); c.ellipse(o.cx, o.cy, o.rx, o.ry, 0, 0, TAU); c.clip();
+        c.translate(o.cx, o.cy); c.scale(1, o.ry / o.rx); c.rotate(t * TAU / o.period); c.scale(1, o.rx / o.ry); c.translate(-o.cx, -o.cy);
+        c.drawImage(sc.orig, b.x, b.y, b.w, b.h, b.x, b.y, b.w, b.h); c.restore();
+        c.drawImage(o.hub.cv, o.hub.x, o.hub.y);
+      }
+    };
+  }
+
+  /* lotus and diyas on the water drift gently, each diya with its own flickering flame */
+  function floaters(o) {
+    return {
+      early: true,
+      prep: function (sc) {
+        o.items.forEach(function (it, i) {
+          it.s = extract(sc, { cx: it.cx, cy: it.cy, rx: it.hw, ry: it.hh }, { feather: 3, matte: 'diff', lo: 14, hi: 42, dilate: 3 });
+          it.p = i * 1.9;
+          if (it.f) it.fl = { f: it.f, glow: o.glow == null ? .12 : o.glow, seed: i * 3.1, s: flameSprite(sc.orig, it.f) };
+        });
+      },
+      draw: function (c, t) {
+        o.items.forEach(function (it) {
+          var ph = t * 1.2 + it.p, k = it.k || 1;
+          var dx = o.ax * k * Math.sin(ph * .7), dy = o.ay * k * Math.sin(ph * 1.1 + 1), r = o.rot * Math.sin(ph * .9 + 2);
+          if (o.rings) {
+            c.save(); c.globalCompositeOperation = 'screen'; c.lineWidth = 1.5;
+            for (var j = 0; j < 2; j++) {
+              var l = (t * .3 + j * .5 + it.p * .13) % 1, rx = it.hw * (.6 + l * .8);
+              c.strokeStyle = 'rgba(255,240,225,' + (1 - l) * .4 + ')'; c.beginPath(); c.ellipse(it.cx + dx, it.by + dy, rx, rx * .15, 0, 0, TAU); c.stroke();
+            }
+            c.restore();
+          }
+          c.save(); c.translate(it.cx + dx, it.by + dy); c.rotate(r); c.translate(-it.cx, -it.by); c.drawImage(it.s.cv, it.s.x, it.s.y); c.restore();
+          if (it.fl) drawFlame(c, it.fl, t, dx, dy);
+        });
+      }
+    };
+  }
+
+  function bells(o) {
+    return {
+      early: true,
+      prep: function (sc) { o.items.forEach(function (it, i) { it.s = extract(sc, { poly: it.poly }, { feather: .8, dilate: 1 }); it.p = i * .9; }); },
+      draw: function (c, t) {
+        o.items.forEach(function (it) {
+          var a = o.amp * Math.PI / 180 * Math.sin(t * o.sp * (it.k || 1) + it.p);
+          c.save(); c.translate(it.px, it.py); c.rotate(a); c.drawImage(it.s.cv, it.s.x - it.px, it.s.y - it.py); c.restore();
+        });
+      }
+    };
+  }
+
+  /* the sun only ever rises: up from behind the hills, stays, fades softly, then rises again */
+  function sun(o) {
+    var P = 18;
+    return {
+      early: true,
+      prep: function (sc) {
+        o.s = extract(sc, { cx: o.cx, cy: o.cy, rx: o.r + 2 }, { feather: 1.5, dilate: 3 });
+        soften(sc, o.cx, o.cy, Math.round(o.r * 2.4), Math.round(o.r * .6), .55);
+      },
+      draw: function (c, t) {
+        var l = (t % P) / P, dy = l < .5 ? o.rise * (1 - ease(l / .5)) : 0, fade = l > .88 ? 1 - (l - .88) / .12 : 1;
+        var y = o.cy + dy, vis = clamp((o.horizon - (y - o.r)) / (o.r * 2)) * fade;
+        c.beginPath(); c.rect(0, 0, W, o.horizon); c.clip();
+        c.globalCompositeOperation = 'screen';
+        var g = c.createRadialGradient(o.cx, y, o.r * .8, o.cx, y, o.r * 5);
+        g.addColorStop(0, 'rgba(255,240,190,' + .45 * vis + ')'); g.addColorStop(1, 'rgba(255,200,120,0)');
+        c.fillStyle = g; c.fillRect(o.cx - o.r * 5, y - o.r * 5, o.r * 10, o.r * 10);
+        c.globalCompositeOperation = 'source-over'; c.globalAlpha = fade; c.drawImage(o.s.cv, o.s.x, o.s.y + dy);
+      }
+    };
+  }
+
+  /* the moon lifts a little and its glow breathes; nothing is drawn around it */
+  function moon(o) {
+    return {
+      early: true,
+      prep: function (sc) {
+        o.s = extract(sc, { cx: o.cx, cy: o.cy, rx: o.r + 3 }, { feather: 2, dilate: 3 });
+        soften(sc, o.cx, o.cy, Math.round(o.r * 1.5), Math.round(o.r * .25), .7);
+      },
+      draw: function (c, t) {
+        var p = .5 + .5 * Math.sin(t * .55), dy = -7 * p, y = o.cy + dy, R = o.r * 1.7;
+        c.globalCompositeOperation = 'screen';
+        var g = c.createRadialGradient(o.cx, y, o.r * .85, o.cx, y, R);
+        g.addColorStop(0, 'rgba(255,246,220,' + .45 * (.35 + .65 * p) + ')'); g.addColorStop(1, 'rgba(255,246,220,0)');
+        c.fillStyle = g; c.beginPath(); c.arc(o.cx, y, R, 0, TAU); c.fill();
+        c.globalCompositeOperation = 'source-over'; c.drawImage(o.s.cv, o.s.x, o.s.y + dy);
+        c.globalCompositeOperation = 'lighter'; c.globalAlpha = .1 * p; c.drawImage(o.s.cv, o.s.x, o.s.y + dy);
+      }
+    };
+  }
+
+  /* kites drift and sway; their tails wave */
+  function kites(o) {
+    return {
+      early: true,
+      prep: function (sc) { o.items.forEach(function (k, i) { k.s = extract(sc, { poly: k.poly }, { matte: 'diff', lo: 9, hi: 32, dilate: 3 }); k.p = i * 1.3; }); },
+      draw: function (c, t) {
+        o.items.forEach(function (k) {
+          var ph = t * .9 * (k.k || 1) + k.p, sc = k.sc || 1, s = k.s;
+          var dx = 10 * sc * Math.sin(ph), dy = 5.5 * sc * Math.sin(ph * 1.37 + 1), r = .08 * Math.sin(ph * .9 + 2);
+          c.save(); c.translate(k.cx + dx, k.cy + dy); c.rotate(r); c.translate(-k.cx, -k.cy);
+          var ty = Math.max(1, Math.round(k.tailY - s.y));
+          c.drawImage(s.cv, 0, 0, s.w, ty, s.x, s.y, s.w, ty);
+          for (var yy = ty; yy < s.h; yy += 2) {
+            var off = 4 * sc * ((yy - ty) / (s.h - ty)) * Math.sin(t * 2.6 - yy * .07 + k.p);
+            c.drawImage(s.cv, 0, yy, s.w, 2, s.x + off, s.y + yy, s.w, 2);
+          }
+          c.restore();
+        });
+      }
+    };
+  }
+
+  /* falling water: the texture slides down (two cross-faded copies) under soft white streaks */
+  function flow(o) {
+    return {
+      prep: function () {
+        var b = o.b = shapeBox({ poly: o.poly }, 4), m;
+        o.mask = canvas(b.w, b.h); m = o.mask.getContext('2d');
+        m.filter = 'blur(' + (o.soft || 3) + 'px)'; m.translate(-b.x, -b.y); m.fillStyle = '#000'; poly(m, o.poly); m.fill();
+        m.filter = 'none'; m.setTransform(1, 0, 0, 1, 0, 0); m.globalCompositeOperation = 'destination-in';
+        var g = m.createLinearGradient(0, 0, 0, b.h); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(Math.min(.5, (o.fadeTop || 30) / b.h), '#000'); g.addColorStop(1, '#000');
+        m.fillStyle = g; m.fillRect(0, 0, b.w, b.h);
+        o.tmp = canvas(b.w, b.h); o.tc = o.tmp.getContext('2d');
+        if (!o.streaks) return;
+        var TH = 256, tx = canvas(b.w, TH * 2), x = tx.getContext('2d');
+        for (var i = 0; i < b.w * o.streaks; i++) {
+          var sx = Math.random() * b.w, sy = Math.random() * TH, len = 50 + Math.random() * 110, a = .06 + Math.random() * .2, w = 1.4 + Math.random() * 2.6;
+          [sy, sy + TH, sy - TH].forEach(function (yy) {
+            var gr = x.createLinearGradient(0, yy, 0, yy + len);
+            gr.addColorStop(0, 'rgba(255,255,255,0)'); gr.addColorStop(.5, 'rgba(240,248,255,' + a + ')'); gr.addColorStop(1, 'rgba(255,255,255,0)');
+            x.fillStyle = gr; x.fillRect(sx, yy, w, len);
+          });
+        }
+        o.tex = canvas(b.w, TH); o.tex.getContext('2d').drawImage(tx, 0, TH, b.w, TH, 0, 0, b.w, TH); o.TH = TH;
+      },
+      draw: function (c, t, sc) {
+        var b = o.b, P = o.P, tc = o.tc, o1 = (t * o.sp) % P, o2 = (o1 + P / 2) % P, w1 = 1 - Math.abs(2 * o1 / P - 1);
+        tc.globalCompositeOperation = 'source-over'; tc.clearRect(0, 0, b.w, b.h);
+        var lay = function (off, a) {          /* the shift eases in over the first rows: no seam at the top */
+          tc.globalAlpha = a; var F = Math.min(90, b.h >> 1);
+          for (var yy = 0; yy < F; yy += 3) tc.drawImage(sc.base, b.x, b.y + yy - off * yy / F, b.w, 3, 0, yy, b.w, 3);
+          tc.drawImage(sc.base, b.x, b.y + F - off, b.w, b.h - F, 0, F, b.w, b.h - F);
+        };
+        lay(o2, 1); lay(o1, w1); tc.globalAlpha = 1;
+        if (o.tex) {
+          tc.globalCompositeOperation = 'screen'; tc.globalAlpha = o.texA;
+          for (var y = (t * o.texSp) % o.TH - o.TH; y < b.h; y += o.TH) tc.drawImage(o.tex, 0, y);
+          tc.globalAlpha = 1;
+        }
+        tc.globalCompositeOperation = 'destination-in'; tc.drawImage(o.mask, 0, 0);
+        c.drawImage(o.tmp, b.x, b.y);
+      }
+    };
+  }
+  function mist(o) {
+    return {
+      draw: function (c, t) {
+        c.globalCompositeOperation = 'screen';
+        for (var i = 0; i < o.n; i++) {
+          var l = (t * o.sp + i / o.n) % 1, x = o.x + Math.sin(i * 2.3) * o.w * .5 + l * o.drift, y = o.y - l * o.rise, r = o.r * (.6 + l * .8);
+          var g = c.createRadialGradient(x, y, 0, x, y, r);
+          g.addColorStop(0, 'rgba(235,240,250,' + o.a * Math.sin(l * Math.PI) + ')'); g.addColorStop(1, 'rgba(235,240,250,0)');
+          c.fillStyle = g; c.fillRect(x - r, y - r, r * 2, r * 2);
+        }
+      }
+    };
+  }
+  /* drops falling along the stream onto the Shivling, with a small splash */
+  function drops(o) {
+    return {
+      draw: function (c, t) {
+        var i, l;
+        c.globalCompositeOperation = 'lighter';
+        for (i = 0; i < o.n; i++) {
+          l = (t * o.sp + i / o.n) % 1;
+          c.fillStyle = 'rgba(230,244,255,' + (.55 * Math.sin(l * Math.PI) + .15) + ')';
+          c.beginPath(); c.ellipse(o.x + Math.sin(l * 9 + i) * .6, o.y0 + (o.y1 - o.y0) * l * l, 1.6, 4.5, 0, 0, TAU); c.fill();
+        }
+        for (i = 0; i < o.splash; i++) {
+          l = (t * 1.5 + i / o.splash) % 1;
+          var a = .25 + ((i * 2.399) % (Math.PI - .5)), v = 12 + (i % 4) * 5;
+          c.fillStyle = 'rgba(225,242,255,' + (1 - l) * .85 + ')';
+          c.beginPath(); c.arc(o.x + Math.cos(a) * v * l, o.y1 - Math.sin(a) * v * .9 * l + 34 * l * l, 1.4, 0, TAU); c.fill();
+        }
+      }
+    };
+  }
+  /* water running down a surface: a faint wet film with beads sliding along it */
+  function trickles(o) {
+    function smooth(c, p) {
+      c.beginPath(); c.moveTo(p[0], p[1]);
+      for (var k = 2; k < p.length - 2; k += 2) c.quadraticCurveTo(p[k], p[k + 1], (p[k] + p[k + 2]) / 2, (p[k + 1] + p[k + 3]) / 2);
+      c.lineTo(p[p.length - 2], p[p.length - 1]);
+    }
+    return {
+      prep: function () {
+        o.film = canvas(W, H); var f = o.film.getContext('2d');
+        f.filter = 'blur(1.2px)'; f.lineCap = f.lineJoin = 'round';
+        o.runs = o.paths.map(function (p) {
+          smooth(f, p); f.lineWidth = 3.2; f.strokeStyle = 'rgba(215,232,255,.22)'; f.stroke();
+          var pts = [];
+          for (var k = 0; k < p.length - 2; k += 2) {
+            var ax = p[k], ay = p[k + 1], bx = p[k + 2], by = p[k + 3], seg = Math.hypot(bx - ax, by - ay);
+            for (var s = 0; s < seg; s++) pts.push([ax + (bx - ax) * s / seg, ay + (by - ay) * s / seg, Math.atan2(by - ay, bx - ax)]);
+          }
+          return pts;
+        });
+      },
+      draw: function (c, t) {
+        c.globalCompositeOperation = 'screen'; c.drawImage(o.film, 0, 0);
+        o.runs.forEach(function (pts, i) {
+          var L = pts.length;
+          for (var j = 0; j < 3; j++) {
+            var s = (t * 34 + j * L / 3 + i * 17) % L, q = pts[Math.floor(s)], a = Math.sin(s / L * Math.PI) * .85 + .1;
+            c.save(); c.translate(q[0], q[1]); c.rotate(q[2]);
+            var g = c.createRadialGradient(0, 0, 0, 0, 0, 7);
+            g.addColorStop(0, 'rgba(245,250,255,' + a + ')'); g.addColorStop(.45, 'rgba(210,230,255,' + a * .45 + ')'); g.addColorStop(1, 'rgba(210,230,255,0)');
+            c.scale(1.6, .42); c.fillStyle = g; c.beginPath(); c.arc(0, 0, 7, 0, TAU); c.fill(); c.restore();
+          }
+        });
+      }
+    };
+  }
+  /* leaves (or marigold garlands) sway: rows shift more towards their hanging tips,
+     only where the colour says leaf, so trunks and buildings stay still */
+  function leaves(box, o) {
+    o = o || {};
+    var amp = o.amp || 6;
+    return {
+      prep: function (sc) {
+        var b = box, s = sc.octx.getImageData(b.x, b.y, b.w, b.h).data, N = b.w * b.h, m = new Float32Array(N);
+        for (var i = 0; i < N; i++) {
+          var r = s[i * 4], g = s[i * 4 + 1], bl = s[i * 4 + 2], mx = Math.max(r, g, bl), mn = Math.min(r, g, bl);
+          if (mx < 25) continue;
+          var dd = mx - mn || 1, sat = (mx - mn) / mx;
+          var h = mx === r ? 60 * (((g - bl) / dd) % 6) : mx === g ? 60 * ((bl - r) / dd + 2) : 60 * ((r - g) / dd + 4);
+          if (h < 0) h += 360;
+          m[i] = o.marigold ? clamp((h - 12) / 6) * clamp((50 - h) / 6) * clamp((sat - .5) / .12) * clamp((mx - 110) / 30)
+                            : clamp((h - 42) / 12) * clamp((175 - h) / 15) * clamp((sat - .18) / .12);
+          if (o.pink) m[i] = Math.max(m[i], clamp((h - 300) / 10) * clamp((355 - h) / 10) * clamp((sat - .25) / .1));
+        }
+        var dm = dilate(m, b.w, b.h, Math.ceil(amp * 1.6) + 3), mc = canvas(b.w, b.h), mx2 = mc.getContext('2d'), id = mx2.createImageData(b.w, b.h);
+        for (i = 0; i < N; i++) id.data[i * 4 + 3] = dm[i] * 255;
+        mx2.putImageData(id, 0, 0);
+        o.mask = canvas(b.w, b.h); var mk = o.mask.getContext('2d'); mk.filter = 'blur(2px)'; mk.drawImage(mc, 0, 0);
+        o.tmp = canvas(b.w, b.h); o.tc = o.tmp.getContext('2d');
+      },
+      draw: function (c, t, sc) {
+        var b = box, tc = o.tc, S = 100, sp = 1.5;
+        tc.globalCompositeOperation = 'source-over'; tc.clearRect(0, 0, b.w, b.h);
+        for (var x = 0; x < b.w; x += S) {
+          var sw = Math.min(S, b.w - x);
+          for (var y = 0; y < b.h; y += 2) {
+            var dep = clamp(y / (o.reach || b.h));
+            var off = amp * dep * (Math.sin(t * sp + (b.x + x) * .0025 + y * .004) * .8 + .3 * Math.sin(t * sp * 3.6 + y * .05));
+            tc.drawImage(sc.base, b.x + x, b.y + y, sw, 2, x + off, y, sw, 2);
+          }
+        }
+        tc.globalCompositeOperation = 'destination-in'; tc.drawImage(o.mask, 0, 0);
+        c.drawImage(o.tmp, b.x, b.y);
+      }
+    };
+  }
+
+  /* ---------- the seven banners (positions in image pixels of the 1800 x 700 upload) ---------- */
+  var STRONG = { amp: 5.5, sp: 3.4 };
+  function wave(p, extra) { var o = { poly: p }; for (var k in extra) o[k] = extra[k]; return water(o); }
+
+  var SCENES = {
+    'vishnu-ekadashi-banner-1800x700-bf8e6e90': function () {
+      return [
+        wave([0, 516, 690, 516, 690, 535, 662, 560, 662, 700, 0, 700]),
+        sun({ cx: 264.5, cy: 460, r: 15, horizon: 486, rise: 42 }),
+        leaves({ x: 0, y: 0, w: 440, h: 175 }), leaves({ x: 1380, y: 0, w: 420, h: 135 }),
+        bells({ amp: 3, sp: 1.9, items: [
+          { px: 1601, py: -40, poly: [1596, 0, 1606, 0, 1606, 20, 1616, 28, 1624, 45, 1630, 70, 1642, 95, 1640, 102, 1612, 104, 1608, 118, 1594, 118, 1592, 104, 1556, 100, 1555, 93, 1570, 70, 1576, 45, 1586, 28, 1596, 20] },
+          { px: 1700, py: -40, k: 1.1, poly: [1695, 0, 1705, 0, 1705, 22, 1716, 30, 1724, 48, 1730, 70, 1743, 95, 1741, 102, 1712, 104, 1708, 118, 1694, 118, 1690, 104, 1659, 100, 1658, 93, 1672, 70, 1676, 48, 1686, 30, 1695, 22] }
+        ] }),
+        floaters({ ax: 3, ay: 2, rot: .025, rings: true, items: [
+          { cx: 594, cy: 615, hw: 80, hh: 40, by: 646 }, { cx: 1005, cy: 628, hw: 90, hh: 48, by: 666 },
+          { cx: 1322, cy: 610, hw: 72, hh: 40, by: 641 }, { cx: 1697, cy: 655, hw: 68, hh: 40, by: 686 },
+          { cx: 782, cy: 640, hw: 46, hh: 32, by: 668, k: .8, f: { cx: 782, top: 618, bot: 646, hw: 6 } },
+          { cx: 1197, cy: 650, hw: 46, hh: 27, by: 670, k: .8, f: { cx: 1196, top: 634, bot: 658, hw: 5 } },
+          { cx: 1567, cy: 665, hw: 42, hh: 27, by: 688, k: .8, f: { cx: 1566, top: 650, bot: 674, hw: 5 } },
+          { cx: 112, cy: 652, hw: 38, hh: 26, by: 667, k: 1.3, f: { cx: 110, top: 630, bot: 662, hw: 6 } },
+          { cx: 413, cy: 660, hw: 34, hh: 18, by: 670, k: 1.3, f: { cx: 412, top: 647, bot: 665, hw: 4 } }
+        ] }),
+        flame({ cx: 880, top: 440, bot: 487, hw: 9 }), flame({ cx: 828, top: 460, bot: 490, hw: 5 }),
+        flame({ cx: 933, top: 460, bot: 488, hw: 6 }), flame({ cx: 1360, top: 652, bot: 674, hw: 5 }),
+        chakra({ cx: 974, cy: 217, rx: 80, ry: 13, hx: 975, hy: 211, hr: 12, period: 7 })
+      ];
+    },
+    'amavasya-hero-1800x700-ce4a47c6': function () {          /* Purnima */
+      return [
+        wave([0, 536, 840, 536, 835, 560, 790, 606, 585, 700, 0, 700], { amp: STRONG.amp, sp: STRONG.sp, thr: 140 }),
+        moon({ cx: 1055, cy: 158, r: 128 }),
+        leaves({ x: 0, y: 0, w: 340, h: 150 }), leaves({ x: 1620, y: 0, w: 180, h: 100 }),
+        bells({ amp: 4.5, sp: 1.9, items: [
+          { px: 1658, py: 126, poly: [1652, 126, 1664, 126, 1664, 176, 1676, 184, 1684, 200, 1690, 214, 1690, 222, 1667, 224, 1666, 230, 1656, 230, 1655, 224, 1634, 222, 1635, 212, 1641, 198, 1648, 186, 1632, 184, 1634, 170, 1642, 158, 1650, 150] },
+          { px: 1686, py: 150, k: 1.15, poly: [1682, 150, 1689, 150, 1689, 216, 1696, 228, 1701, 246, 1690, 249, 1688, 260, 1682, 260, 1680, 249, 1669, 247, 1673, 228, 1682, 216] },
+          { px: 1611, py: 205, k: 1.3, poly: [1609, 215, 1614, 215, 1614, 232, 1619, 250, 1621, 267, 1603, 267, 1605, 250, 1609, 232] }
+        ] }),
+        flame({ cx: 1060, top: 366, bot: 470, hw: 11 })
+      ];
+    },
+    'amavasya-hero-1800x700-animation-ready-4f0d5e14': function () {
+      return [
+        wave([0, 428, 990, 428, 990, 465, 930, 470, 900, 525, 860, 545, 670, 570, 545, 604, 543, 700, 0, 700], { thr: 120 }),
+        leaves({ x: 0, y: 0, w: 940, h: 240 }), leaves({ x: 1420, y: 0, w: 300, h: 90 }),
+        floaters({ ax: 5, ay: 2.5, rot: .02, glow: .16, items: [
+          { cx: 166, cy: 534, hw: 64, hh: 33, by: 545.5, k: 1.2, f: { cx: 165, top: 508, bot: 540, hw: 8 } },
+          { cx: 281, cy: 491, hw: 38, hh: 20, by: 498, k: .8, f: { cx: 280, top: 476, bot: 496, hw: 5 } },
+          { cx: 643, cy: 509, hw: 46, hh: 25, by: 517.75, f: { cx: 644, top: 491, bot: 515, hw: 6 } },
+          { cx: 787, cy: 490, hw: 46, hh: 25, by: 498.75, f: { cx: 787, top: 471, bot: 494, hw: 6 } }
+        ] }),
+        flame({ cx: 1102, top: 345, bot: 435, hw: 11 })
+      ];
+    },
+    'pradosh-vrat-hero-1800x700-dc9f9716': function () {
+      return [
+        wave([70, 478, 790, 478, 790, 545, 660, 562, 650, 612, 420, 650, 330, 640, 330, 600, 200, 560, 120, 560, 80, 520], STRONG),
+        leaves({ x: 90, y: 0, w: 810, h: 330 }, { amp: 7, reach: 300 }), leaves({ x: 1370, y: 0, w: 260, h: 80 }),
+        flame({ cx: 1104, top: 380, bot: 455, hw: 9 })
+      ];
+    },
+    'sankashti-chaturthi-hero-1800x700-d7b81f0f': function () {
+      return [
+        wave([0, 460, 800, 460, 800, 560, 760, 585, 620, 600, 540, 618, 500, 640, 490, 700, 0, 700], STRONG),
+        sun({ cx: 398.5, cy: 366, r: 19.5, horizon: 398, rise: 56 }),
+        leaves({ x: 0, y: 0, w: 880, h: 250 }),
+        bells({ amp: 5, sp: 2, items: [
+          { px: 1463, py: -10, poly: [1459, 0, 1468, 0, 1468, 12, 1478, 22, 1484, 40, 1490, 62, 1498, 80, 1490, 86, 1468, 86, 1466, 98, 1458, 98, 1456, 86, 1432, 84, 1436, 62, 1442, 40, 1448, 22, 1459, 12] },
+          { px: 1505, py: -10, k: .85, poly: [1501, 0, 1510, 0, 1510, 68, 1518, 76, 1524, 92, 1528, 108, 1535, 124, 1528, 130, 1512, 130, 1510, 140, 1500, 140, 1498, 130, 1480, 128, 1484, 108, 1488, 92, 1494, 76, 1501, 68] },
+          { px: 1552, py: -10, k: 1.1, poly: [1548, 0, 1557, 0, 1557, 36, 1566, 46, 1572, 62, 1576, 78, 1580, 90, 1572, 96, 1558, 96, 1556, 108, 1548, 108, 1546, 96, 1528, 94, 1530, 78, 1534, 62, 1540, 46, 1548, 36] }
+        ] }),
+        flame({ cx: 875, top: 437, bot: 500, hw: 10 })
+      ];
+    },
+    'masik-shivratri-unique-hero-1800x700-922976d3': function () {
+      return [
+        wave([0, 482, 890, 482, 880, 520, 830, 560, 835, 610, 760, 640, 690, 660, 580, 700, 0, 700]),
+        leaves({ x: 0, y: 0, w: 640, h: 300 }, { pink: true }),
+        flow({ poly: [1188, 118, 1266, 114, 1262, 160, 1250, 230, 1228, 290, 1215, 340, 1205, 390, 1185, 420, 1140, 432, 1118, 412, 1135, 330, 1155, 250, 1172, 170],
+               P: 60, sp: 52, streaks: .22, texSp: 80, texA: .4, fadeTop: 70, soft: 6 }),
+        mist({ x: 1085, y: 470, w: 90, r: 42, n: 6, sp: .1, drift: 22, rise: 28, a: .16 }),
+        flow({ poly: [1470, 196, 1484, 196, 1483, 276, 1469, 276], P: 20, sp: 55 }),
+        drops({ x: 1476, y0: 200, y1: 284, n: 5, sp: 1, splash: 8 }),
+        trickles({ paths: [
+          [1466, 300, 1446, 318, 1428, 345, 1418, 385, 1414, 430], [1492, 300, 1512, 318, 1530, 345, 1540, 385, 1544, 430],
+          [1478, 302, 1470, 325, 1463, 343], [1500, 398, 1502, 425, 1503, 445], [1450, 398, 1447, 425, 1446, 445]
+        ] }),
+        flame({ cx: 1118, top: 534, bot: 594, hw: 9 }), flame({ cx: 1679, top: 575, bot: 618, hw: 8 }), flame({ cx: 1769, top: 435, bot: 470, hw: 7 })
+      ];
+    },
+    'makar-sankranti-hero-1800x700-c79f8112': function () {
+      return [
+        wave([0, 456, 700, 456, 690, 500, 680, 545, 600, 555, 505, 590, 478, 640, 470, 700, 0, 700], STRONG),
+        sun({ cx: 391, cy: 355.5, r: 17.5, horizon: 387, rise: 50 }),
+        leaves({ x: 0, y: 0, w: 760, h: 180 }), leaves({ x: 1300, y: 0, w: 500, h: 200 }, { marigold: true, amp: 5 }),
+        bells({ amp: 5, sp: 2, items: [
+          { px: 1281, py: -10, poly: [1278, 0, 1285, 0, 1285, 46, 1292, 52, 1298, 70, 1304, 100, 1296, 106, 1286, 108, 1286, 138, 1277, 138, 1277, 108, 1266, 106, 1258, 100, 1264, 70, 1270, 52, 1278, 46] },
+          { px: 1694, py: 60, k: 1.2, poly: [1691, 90, 1697, 90, 1697, 122, 1706, 128, 1712, 145, 1719, 162, 1712, 168, 1676, 168, 1669, 162, 1676, 145, 1682, 128, 1691, 122] }
+        ] }),
+        kites({ items: [
+          { cx: 790, cy: 122, tailY: 160, poly: [770, 72, 848, 101, 808, 172, 762, 210, 700, 255, 680, 247, 726, 200, 732, 152] },
+          { cx: 1025, cy: 74, tailY: 106, k: .85, poly: [1015, 32, 1072, 60, 1043, 112, 1030, 150, 1004, 188, 986, 181, 1000, 140, 980, 94] },
+          { cx: 952, cy: 140, tailY: 156, k: 1.2, sc: .7, poly: [940, 123, 971, 129, 967, 157, 950, 176, 925, 201, 911, 194, 930, 165, 934, 150] },
+          { cx: 330, cy: 130, tailY: 147, k: 1.1, sc: .7, poly: [312, 113, 330, 112, 338, 120, 349, 128, 347, 149, 330, 166, 306, 193, 295, 186, 310, 160, 308, 145] },
+          { cx: 1230, cy: 60, tailY: 82, k: 1.3, sc: .8, poly: [1209, 39, 1256, 41, 1254, 81, 1235, 92, 1214, 120, 1197, 117, 1212, 86, 1205, 58] }
+        ] }),
+        flame({ cx: 775, top: 440, bot: 530, hw: 13 }, { glow: 0, lum: [175, 235] })
+      ];
+    }
+  };
+
+  /* ---------- running a scene ---------- */
+  var WIDE = '(min-width: 681px)';          /* below this the phone picture is shown instead */
+
+  function sceneFor(path) {
+    var name = String(path || '').split('/').pop().replace(/\.[a-z0-9]+$/i, '');
+    return SCENES[name] || null;
+  }
+
+  function start(media, make, url) {
+    var im = new Image();
+    im.onload = function () {
+      if (im.naturalWidth !== W || im.naturalHeight !== H) return;
+      var orig = canvas(W, H), octx = orig.getContext('2d', { willReadFrequently: true });
+      octx.drawImage(im, 0, 0);
+      var base = canvas(W, H), bctx = base.getContext('2d', { willReadFrequently: true });
+      bctx.drawImage(orig, 0, 0);
+      var sc = { orig: orig, octx: octx, base: base, bctx: bctx }, fx = make();
+      try {
+        fx.forEach(function (f) { if (f.early) f.prep(sc); });
+        fx.forEach(function (f) { if (!f.early && f.prep) f.prep(sc); });
+      } catch (e) { return; }          /* a browser that cannot read the picture keeps the still banner */
+
+      var view = canvas(W, H), ctx = view.getContext('2d');
+      view.className = 'vp-hero__anim'; view.setAttribute('aria-hidden', 'true');
+      var render = function (t) {
+        ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over'; ctx.drawImage(base, 0, 0);
+        fx.forEach(function (f) { if (f.draw) { ctx.save(); f.draw(ctx, t, sc); ctx.restore(); } });
+      };
+      render(0);
+      media.appendChild(view);
+      requestAnimationFrame(function () { view.classList.add('is-on'); });
+
+      var seen = true, wide = window.matchMedia(WIDE), last = 0;
+      if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { seen = es[0].isIntersecting; }).observe(view);
+      (function frame(ms) {
+        if (seen && wide.matches && ms - last > 30) { last = ms; render(ms / 1000); }          /* about 30 frames a second */
+        requestAnimationFrame(frame);
+      })(0);
+    };
+    im.src = url;
+  }
+
+  window.VratAnim = {
+    attach: function (media, path, url) {
+      var make = sceneFor(path);
+      if (!make || !media || !window.matchMedia) return;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var go = function () { start(media, make, url); };
+      /* build once the page has settled, and only where the wide banner is shown */
+      var wide = window.matchMedia(WIDE);
+      var when = function () { if ('requestIdleCallback' in window) requestIdleCallback(go, { timeout: 1500 }); else setTimeout(go, 300); };
+      if (wide.matches) when();
+      else {
+        var once = function () { if (!wide.matches) return; wide.removeEventListener ? wide.removeEventListener('change', once) : wide.removeListener(once); when(); };
+        if (wide.addEventListener) wide.addEventListener('change', once); else wide.addListener(once);
+      }
+    }
+  };
+})();

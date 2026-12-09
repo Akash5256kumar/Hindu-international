@@ -240,6 +240,7 @@
       } else media.appendChild(img);
     }
     box.appendChild(media);
+    if (img && window.VratAnim) window.VratAnim.attach(media, str(v.heroImage), light(str(v.heroImage)));          /* gentle movement in the banner */
     var bell = el('span', 'vp-hero__bell'); bell.setAttribute('aria-hidden', 'true');
     var lot = el('span', 'vp-hero__lotus'); lot.setAttribute('aria-hidden', 'true');
     box.appendChild(bell); box.appendChild(lot);
