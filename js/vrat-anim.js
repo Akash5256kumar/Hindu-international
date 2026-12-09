@@ -1,15 +1,15 @@
 /* Tithi & Vrat pages: gentle movement in the top banner picture (water, diya flames, leaves,
    bells, sun, moon, kites, waterfall).
 
-   Each scene is mapped in image pixels of its 1800 x 700 banner and is keyed by the uploaded
-   file name, so a banner that is replaced in the admin simply stays still instead of moving
-   the wrong spots. It runs only where the wide banner is shown (not on phones), only while the
-   banner is on screen, and never for visitors who ask for reduced motion.
-   Used by js/vrat-page.js: VratAnim.attach(mediaBox, imagePath, imageUrl). */
+   Each scene is mapped in image pixels of its upload (1800 x 700 for big screens, 1080 x 600
+   for phones) and is keyed by the uploaded file name, so a banner that is replaced in the admin
+   simply stays still instead of moving the wrong spots. Each picture moves only where it is
+   shown, only while it is on screen, and never for visitors who ask for reduced motion.
+   Used by js/vrat-page.js: VratAnim.attach(mediaBox, { path, url }, { path, url } for phones). */
 (function () {
   'use strict';
 
-  var W = 1800, H = 700, TAU = Math.PI * 2;
+  var W = 0, H = 0, TAU = Math.PI * 2;          /* size of the banner being built or drawn */
   var clamp = function (v, a, b) { a = a == null ? 0 : a; b = b == null ? 1 : b; return v < a ? a : v > b ? b : v; };
   var ease = function (p) { return p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2; };
   var noise = function (t, s) { return Math.sin(t * 1.7 + s) * .5 + Math.sin(t * 2.9 + s * 1.3) * .3 + Math.sin(t * 5.3 + s * 2.1) * .2; };
@@ -433,7 +433,7 @@
           var dd = mx - mn || 1, sat = (mx - mn) / mx;
           var h = mx === r ? 60 * (((g - bl) / dd) % 6) : mx === g ? 60 * ((bl - r) / dd + 2) : 60 * ((r - g) / dd + 4);
           if (h < 0) h += 360;
-          m[i] = o.marigold ? clamp((h - 12) / 6) * clamp((50 - h) / 6) * clamp((sat - .5) / .12) * clamp((mx - 110) / 30)
+          m[i] = o.marigold ? clamp((h - 12) / 6) * clamp((50 - h) / 6) * clamp((sat - (o.minSat || .5)) / .12) * clamp((mx - 110) / 30)
                             : clamp((h - 42) / 12) * clamp((175 - h) / 15) * clamp((sat - .18) / .12);
           if (o.pink) m[i] = Math.max(m[i], clamp((h - 300) / 10) * clamp((355 - h) / 10) * clamp((sat - .25) / .1));
         }
@@ -460,12 +460,14 @@
     };
   }
 
-  /* ---------- the seven banners (positions in image pixels of the 1800 x 700 upload) ---------- */
-  var STRONG = { amp: 5.5, sp: 3.4 };
+  /* ---------- the seven banners, each in its big-screen and its phone picture ---------- */
+  var STRONG = { amp: 5.5, sp: 3.4 }, PHONE = { amp: 5.5 }, PHONE_STRONG = { amp: 7, sp: 3.4 };
+  function wide(make) { return { w: 1800, h: 700, make: make }; }
+  function phone(make) { return { w: 1080, h: 600, make: make }; }
   function wave(p, extra) { var o = { poly: p }; for (var k in extra) o[k] = extra[k]; return water(o); }
 
   var SCENES = {
-    'vishnu-ekadashi-banner-1800x700-bf8e6e90': function () {
+    'vishnu-ekadashi-banner-1800x700-bf8e6e90': wide(function () {
       return [
         wave([0, 516, 690, 516, 690, 535, 662, 560, 662, 700, 0, 700]),
         sun({ cx: 264.5, cy: 460, r: 15, horizon: 486, rise: 42 }),
@@ -487,8 +489,8 @@
         flame({ cx: 933, top: 460, bot: 488, hw: 6 }), flame({ cx: 1360, top: 652, bot: 674, hw: 5 }),
         chakra({ cx: 974, cy: 217, rx: 80, ry: 13, hx: 975, hy: 211, hr: 12, period: 7 })
       ];
-    },
-    'amavasya-hero-1800x700-ce4a47c6': function () {          /* Purnima */
+    }),
+    'amavasya-hero-1800x700-ce4a47c6': wide(function () {          /* Purnima */
       return [
         wave([0, 536, 840, 536, 835, 560, 790, 606, 585, 700, 0, 700], { amp: STRONG.amp, sp: STRONG.sp, thr: 140 }),
         moon({ cx: 1055, cy: 158, r: 128 }),
@@ -500,8 +502,8 @@
         ] }),
         flame({ cx: 1060, top: 366, bot: 470, hw: 11 })
       ];
-    },
-    'amavasya-hero-1800x700-animation-ready-4f0d5e14': function () {
+    }),
+    'amavasya-hero-1800x700-animation-ready-4f0d5e14': wide(function () {
       return [
         wave([0, 428, 990, 428, 990, 465, 930, 470, 900, 525, 860, 545, 670, 570, 545, 604, 543, 700, 0, 700], { thr: 120 }),
         leaves({ x: 0, y: 0, w: 940, h: 240 }), leaves({ x: 1420, y: 0, w: 300, h: 90 }),
@@ -513,15 +515,15 @@
         ] }),
         flame({ cx: 1102, top: 345, bot: 435, hw: 11 })
       ];
-    },
-    'pradosh-vrat-hero-1800x700-dc9f9716': function () {
+    }),
+    'pradosh-vrat-hero-1800x700-dc9f9716': wide(function () {
       return [
         wave([70, 478, 790, 478, 790, 545, 660, 562, 650, 612, 420, 650, 330, 640, 330, 600, 200, 560, 120, 560, 80, 520], STRONG),
         leaves({ x: 90, y: 0, w: 810, h: 330 }, { amp: 7, reach: 300 }), leaves({ x: 1370, y: 0, w: 260, h: 80 }),
         flame({ cx: 1104, top: 380, bot: 455, hw: 9 })
       ];
-    },
-    'sankashti-chaturthi-hero-1800x700-d7b81f0f': function () {
+    }),
+    'sankashti-chaturthi-hero-1800x700-d7b81f0f': wide(function () {
       return [
         wave([0, 460, 800, 460, 800, 560, 760, 585, 620, 600, 540, 618, 500, 640, 490, 700, 0, 700], STRONG),
         sun({ cx: 398.5, cy: 366, r: 19.5, horizon: 398, rise: 56 }),
@@ -533,8 +535,8 @@
         ] }),
         flame({ cx: 875, top: 437, bot: 500, hw: 10 })
       ];
-    },
-    'masik-shivratri-unique-hero-1800x700-922976d3': function () {
+    }),
+    'masik-shivratri-unique-hero-1800x700-922976d3': wide(function () {
       return [
         wave([0, 482, 890, 482, 880, 520, 830, 560, 835, 610, 760, 640, 690, 660, 580, 700, 0, 700]),
         leaves({ x: 0, y: 0, w: 640, h: 300 }, { pink: true }),
@@ -549,8 +551,8 @@
         ] }),
         flame({ cx: 1118, top: 534, bot: 594, hw: 9 }), flame({ cx: 1679, top: 575, bot: 618, hw: 8 }), flame({ cx: 1769, top: 435, bot: 470, hw: 7 })
       ];
-    },
-    'makar-sankranti-hero-1800x700-c79f8112': function () {
+    }),
+    'makar-sankranti-hero-1800x700-c79f8112': wide(function () {
       return [
         wave([0, 456, 700, 456, 690, 500, 680, 545, 600, 555, 505, 590, 478, 640, 470, 700, 0, 700], STRONG),
         sun({ cx: 391, cy: 355.5, r: 17.5, horizon: 387, rise: 50 }),
@@ -568,34 +570,122 @@
         ] }),
         flame({ cx: 775, top: 440, bot: 530, hw: 13 }, { glow: 0, lum: [175, 235] })
       ];
-    }
+    }),
+
+    /* phone pictures: shown smaller, so the water and leaves move a little more in image pixels */
+    'vishnu-ekadashi-banner-1080x600-5c866ead': phone(function () {
+      return [
+        wave([0, 418, 335, 418, 330, 512, 445, 516, 445, 540, 520, 540, 525, 522, 620, 522, 640, 530, 730, 530, 840, 545, 1080, 545, 1080, 600, 0, 600], PHONE),
+        sun({ cx: 171, cy: 370, r: 10, horizon: 388, rise: 34 }),
+        leaves({ x: 0, y: 0, w: 240, h: 140 }, { amp: 8 }), leaves({ x: 820, y: 0, w: 260, h: 75 }, { amp: 8 }),
+        bells({ amp: 4, sp: 1.9, items: [
+          { px: 960, py: -30, poly: [956, 0, 964, 0, 964, 44, 972, 52, 980, 62, 984, 80, 988, 95, 994, 104, 990, 111, 966, 112, 966, 121, 954, 121, 954, 112, 928, 111, 924, 104, 930, 95, 934, 80, 938, 62, 946, 52, 956, 44] },
+          { px: 1028, py: -30, k: 1.1, poly: [1024, 0, 1032, 0, 1032, 48, 1040, 56, 1048, 66, 1052, 84, 1056, 99, 1062, 107, 1058, 113, 1034, 114, 1034, 124, 1022, 124, 1022, 114, 998, 113, 994, 107, 1000, 99, 1004, 84, 1008, 66, 1016, 56, 1024, 48] }
+        ] }),
+        floaters({ ax: 3, ay: 1.8, rot: .025, rings: true, items: [
+          { cx: 296, cy: 511, hw: 54, hh: 28, by: 532 }, { cx: 569, cy: 524, hw: 58, hh: 34, by: 552 },
+          { cx: 1026, cy: 541, hw: 52, hh: 28, by: 562 }, { cx: 410, cy: 541, hw: 32, hh: 20, by: 556, k: .8 },
+          { cx: 703, cy: 550, hw: 33, hh: 19, by: 565, k: .8 }, { cx: 928, cy: 566, hw: 30, hh: 18, by: 580, k: .8 },
+          { cx: 57, cy: 538, hw: 28, hh: 20, by: 552, k: 1.2, f: { cx: 57, top: 522, bot: 548, hw: 5 } },
+          { cx: 817, cy: 553, hw: 25, hh: 16, by: 565, k: 1.2, f: { cx: 815, top: 543, bot: 562, hw: 4 } }
+        ] }),
+        flame({ cx: 481, top: 375, bot: 411, hw: 6 }), flame({ cx: 442, top: 392, bot: 412, hw: 4 }), flame({ cx: 517, top: 391, bot: 412, hw: 4 }),
+        chakra({ cx: 541, cy: 219, rx: 56, ry: 9, hx: 541, hy: 213, hr: 7, period: 7 })
+      ];
+    }),
+    'amavasya-hero-1080x600-f50c9f95': phone(function () {          /* Purnima */
+      return [
+        wave([0, 456, 495, 456, 492, 475, 470, 495, 466, 515, 245, 600, 0, 600], { amp: PHONE_STRONG.amp, sp: PHONE_STRONG.sp, thr: 140 }),
+        moon({ cx: 646, cy: 135, r: 106 }),
+        flame({ cx: 651, top: 315, bot: 400, hw: 7 })
+      ];
+    }),
+    'amavasya-hero-1080x600-animation-ready-c7be414a': phone(function () {
+      return [
+        wave([0, 362, 625, 362, 625, 400, 575, 410, 560, 460, 520, 475, 345, 500, 236, 525, 232, 600, 0, 600], { amp: PHONE.amp, thr: 120 }),
+        leaves({ x: 0, y: 0, w: 560, h: 100 }, { amp: 8 }), leaves({ x: 960, y: 0, w: 120, h: 75 }, { amp: 8 }),
+        floaters({ ax: 5, ay: 2.5, rot: .02, glow: .16, items: [
+          { cx: 321, cy: 438, hw: 36, hh: 21, by: 452, f: { cx: 321, top: 421, bot: 445, hw: 5 } },
+          { cx: 443, cy: 420, hw: 35, hh: 18, by: 432, k: .9, f: { cx: 443, top: 405, bot: 428, hw: 5 } },
+          { cx: 16, cy: 420, hw: 24, hh: 15, by: 430, k: 1.2, f: { cx: 9, top: 408, bot: 427, hw: 5 } }
+        ] }),
+        flame({ cx: 712, top: 300, bot: 372, hw: 9 })
+      ];
+    }),
+    'pradosh-vrat-hero-1080x600-60c84e4c': phone(function () {
+      return [
+        wave([45, 412, 475, 412, 470, 462, 405, 478, 392, 515, 300, 535, 215, 568, 180, 540, 110, 470, 50, 440], PHONE_STRONG),
+        leaves({ x: 30, y: 0, w: 520, h: 230 }, { amp: 9, reach: 200 }), leaves({ x: 820, y: 0, w: 150, h: 50 }, { amp: 8 }),
+        flame({ cx: 662, top: 328, bot: 390, hw: 8 })
+      ];
+    }),
+    'sankashti-chaturthi-hero-1080x600-60e8fb02': phone(function () {
+      return [
+        wave([0, 393, 650, 393, 650, 430, 535, 430, 535, 470, 500, 478, 450, 505, 300, 535, 280, 600, 0, 600], PHONE_STRONG),
+        sun({ cx: 187, cy: 315, r: 16.5, horizon: 332, rise: 45 }),
+        leaves({ x: 0, y: 0, w: 600, h: 140 }, { amp: 8 }),
+        flame({ cx: 595, top: 370, bot: 430, hw: 8 }, { lum: [150, 225] })
+      ];
+    }),
+    'masik-shivratri-unique-hero-1080x600-a90e5b75': phone(function () {
+      return [
+        wave([0, 405, 640, 405, 620, 425, 600, 440, 520, 475, 445, 520, 430, 545, 345, 578, 320, 600, 0, 600], PHONE),
+        leaves({ x: 0, y: 0, w: 390, h: 165 }, { amp: 8 }),
+        flow({ poly: [895, 88, 940, 84, 930, 130, 920, 170, 910, 215, 900, 260, 885, 300, 860, 340, 820, 360, 812, 405, 790, 410, 795, 370, 808, 320, 822, 270, 838, 215, 858, 165, 878, 115],
+               P: 36, sp: 32, streaks: .22, texSp: 50, texA: .4, fadeTop: 45, soft: 4 }),
+        mist({ x: 760, y: 425, w: 60, r: 28, n: 6, sp: .1, drift: 15, rise: 18, a: .16 }),
+        flame({ cx: 805, top: 460, bot: 510, hw: 7 })
+      ];
+    }),
+    'makar-sankranti-hero-1080x600-572ea9dd': phone(function () {
+      return [
+        wave([0, 398, 315, 398, 330, 389, 425, 389, 412, 420, 408, 468, 350, 480, 300, 505, 285, 600, 0, 600], PHONE_STRONG),
+        sun({ cx: 234, cy: 305, r: 11, horizon: 318, rise: 36 }),
+        leaves({ x: 0, y: 0, w: 440, h: 150 }, { amp: 8 }), leaves({ x: 785, y: 0, w: 295, h: 170 }, { marigold: true, minSat: .82, amp: 6 }),
+        bells({ amp: 5, sp: 2, items: [
+          { px: 768, py: 37, poly: [764, 37, 772, 37, 772, 48, 778, 55, 782, 70, 784, 85, 788, 92, 780, 95, 774, 96, 772, 118, 764, 118, 762, 96, 755, 95, 750, 90, 754, 85, 756, 70, 760, 55, 764, 48] },
+          { px: 1016, py: 50, k: 1.2, poly: [1013, 50, 1019, 50, 1019, 100, 1025, 106, 1028, 118, 1030, 132, 1034, 140, 1020, 144, 1012, 144, 998, 140, 1002, 132, 1004, 118, 1007, 106, 1013, 100] }
+        ] }),
+        kites({ items: [
+          { cx: 475, cy: 103, tailY: 140, sc: .8, poly: [460, 63, 509, 88, 485, 142, 470, 175, 445, 213, 409, 213, 435, 175, 461, 145, 441, 128] },
+          { cx: 615, cy: 62, tailY: 94, k: .85, sc: .7, poly: [604, 30, 642, 47, 627, 97, 620, 130, 611, 158, 597, 156, 603, 125, 610, 100, 589, 80] },
+          { cx: 570, cy: 118, tailY: 131, k: 1.2, sc: .5, poly: [563, 104, 583, 110, 578, 134, 572, 150, 562, 171, 551, 168, 560, 148, 565, 134, 557, 124] },
+          { cx: 738, cy: 52, tailY: 69, k: 1.3, sc: .55, poly: [735, 31, 755, 40, 748, 72, 740, 90, 728, 103, 715, 100, 726, 86, 732, 72, 719, 55] },
+          { cx: 197, cy: 112, tailY: 126, k: 1.1, sc: .5, poly: [190, 95, 210, 100, 207, 126, 199, 140, 195, 166, 182, 163, 188, 140, 192, 128, 183, 115] }
+        ] }),
+        flame({ cx: 465, top: 377, bot: 457, hw: 9 }, { glow: 0, lum: [175, 235] })
+      ];
+    })
   };
 
   /* ---------- running a scene ---------- */
-  var WIDE = '(min-width: 681px)';          /* below this the phone picture is shown instead */
+  var WIDE = '(min-width: 681px)', NARROW = '(max-width: 680px)';          /* the phone picture is shown at 680px and below */
 
   function sceneFor(path) {
     var name = String(path || '').split('/').pop().replace(/\.[a-z0-9]+$/i, '');
     return SCENES[name] || null;
   }
 
-  function start(media, make, url) {
+  function start(media, scene, url, shown, cls) {
     var im = new Image();
     im.onload = function () {
-      if (im.naturalWidth !== W || im.naturalHeight !== H) return;
-      var orig = canvas(W, H), octx = orig.getContext('2d', { willReadFrequently: true });
+      var w = scene.w, h = scene.h;
+      if (im.naturalWidth !== w || im.naturalHeight !== h) return;
+      W = w; H = h;
+      var orig = canvas(w, h), octx = orig.getContext('2d', { willReadFrequently: true });
       octx.drawImage(im, 0, 0);
-      var base = canvas(W, H), bctx = base.getContext('2d', { willReadFrequently: true });
+      var base = canvas(w, h), bctx = base.getContext('2d', { willReadFrequently: true });
       bctx.drawImage(orig, 0, 0);
-      var sc = { orig: orig, octx: octx, base: base, bctx: bctx }, fx = make();
+      var sc = { orig: orig, octx: octx, base: base, bctx: bctx }, fx = scene.make();
       try {
         fx.forEach(function (f) { if (f.early) f.prep(sc); });
         fx.forEach(function (f) { if (!f.early && f.prep) f.prep(sc); });
       } catch (e) { return; }          /* a browser that cannot read the picture keeps the still banner */
 
-      var view = canvas(W, H), ctx = view.getContext('2d');
-      view.className = 'vp-hero__anim'; view.setAttribute('aria-hidden', 'true');
+      var view = canvas(w, h), ctx = view.getContext('2d');
+      view.className = cls; view.setAttribute('aria-hidden', 'true');
       var render = function (t) {
+        W = w; H = h;
         ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over'; ctx.drawImage(base, 0, 0);
         fx.forEach(function (f) { if (f.draw) { ctx.save(); f.draw(ctx, t, sc); ctx.restore(); } });
       };
@@ -603,30 +693,34 @@
       media.appendChild(view);
       requestAnimationFrame(function () { view.classList.add('is-on'); });
 
-      var seen = true, wide = window.matchMedia(WIDE), last = 0;
+      var seen = true, last = 0;
       if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { seen = es[0].isIntersecting; }).observe(view);
       (function frame(ms) {
-        if (seen && wide.matches && ms - last > 30) { last = ms; render(ms / 1000); }          /* about 30 frames a second */
+        if (seen && shown.matches && ms - last > 30) { last = ms; render(ms / 1000); }          /* about 30 frames a second */
         requestAnimationFrame(frame);
       })(0);
     };
     im.src = url;
   }
 
+  /* build a picture's scene once the page has settled, and only when that picture is on show */
+  function prepare(media, pic, query, cls) {
+    var scene = pic && sceneFor(pic.path);
+    if (!scene) return;
+    var shown = window.matchMedia(query);
+    var go = function () { start(media, scene, pic.url, shown, cls); };
+    var when = function () { if ('requestIdleCallback' in window) requestIdleCallback(go, { timeout: 1500 }); else setTimeout(go, 300); };
+    if (shown.matches) { when(); return; }
+    var once = function () { if (!shown.matches) return; shown.removeEventListener ? shown.removeEventListener('change', once) : shown.removeListener(once); when(); };
+    if (shown.addEventListener) shown.addEventListener('change', once); else shown.addListener(once);
+  }
+
   window.VratAnim = {
-    attach: function (media, path, url) {
-      var make = sceneFor(path);
-      if (!make || !media || !window.matchMedia) return;
+    attach: function (media, big, small) {
+      if (!media || !window.matchMedia) return;
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      var go = function () { start(media, make, url); };
-      /* build once the page has settled, and only where the wide banner is shown */
-      var wide = window.matchMedia(WIDE);
-      var when = function () { if ('requestIdleCallback' in window) requestIdleCallback(go, { timeout: 1500 }); else setTimeout(go, 300); };
-      if (wide.matches) when();
-      else {
-        var once = function () { if (!wide.matches) return; wide.removeEventListener ? wide.removeEventListener('change', once) : wide.removeListener(once); when(); };
-        if (wide.addEventListener) wide.addEventListener('change', once); else wide.addListener(once);
-      }
+      prepare(media, big, WIDE, 'vp-hero__anim');
+      prepare(media, small, NARROW, 'vp-hero__anim vp-hero__anim--phone');
     }
   };
 })();

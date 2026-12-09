@@ -49,6 +49,7 @@
   opacity: 0; transition: opacity .6s ease; pointer-events: none;
 }
 .vp-hero__anim.is-on { opacity: 1; }
+.vp-hero__anim--phone { display: none; }
 .vp-hero__media.is-left .vp-hero__anim { object-position: left center; }
 .vp-hero__media.is-right .vp-hero__anim { object-position: right center; }
 .vp-hero__media.is-top .vp-hero__anim { object-position: center top; }
@@ -214,6 +215,34 @@
 .vp-missing p { margin-top: 12px; }
 .vp-noscript { padding: 40px 0; text-align: center; }
 
+/* ---------- Big screens: the banner fills the whole band, clear (no fade), with the text on it ---------- */
+@media (min-width: 681px) {
+  .vp-hero--photo .vp-hero__inner {          /* about the picture's own shape (1800 x 700); text close to the left edge */
+    min-height: min(38.9vw, 560px); max-width: none; padding-left: clamp(22px, 3.2vw, 60px);
+  }
+  .vp-hero--photo .vp-hero__text { padding-left: 0; max-width: min(620px, 48%); }
+  .vp-hero--photo .vp-hero__media { left: 0; width: 100%; opacity: 1; }
+  .vp-hero--photo .vp-hero__media img,
+  .vp-hero--photo .vp-hero__anim { -webkit-mask-image: none; mask-image: none; }
+  .vp-hero--photo .vp-hero__bell, .vp-hero--photo .vp-hero__lotus { display: none; }
+  /* text colours: light letters on a dark picture, dark letters on a light one (found from the picture) ... */
+  .vp-hero--dark  { --vp-hero-title: #FFF6E8; --vp-hero-text: #FBEFE2; --vp-hero-line: #F6C35B; --vp-hero-shadow: var(--vp-shade-dark); }
+  .vp-hero--light { --vp-hero-title: var(--vp-h-color, var(--vp-tone)); --vp-hero-text: #24140E; --vp-hero-line: var(--vp-orange); --vp-hero-shadow: var(--vp-shade-light); }
+  .vp-hero--photo { --vp-shade-dark: 0 2px 14px rgba(0, 0, 0, .55), 0 1px 3px rgba(0, 0, 0, .55); --vp-shade-light: 0 0 1px rgba(255, 246, 234, .9), 0 1px 6px rgba(255, 246, 234, .55); }
+  .vp-hero--dark .vp-hero__title, .vp-hero--light .vp-hero__title { color: var(--vp-hero-title); text-shadow: var(--vp-hero-shadow); }
+  .vp-hero--dark .vp-hero__intro, .vp-hero--light .vp-hero__intro { color: var(--vp-hero-text); text-shadow: var(--vp-hero-shadow); }
+  .vp-hero--dark .vp-lotus, .vp-hero--light .vp-lotus { color: var(--vp-hero-line); }
+  .vp-hero--photo .vp-hero__intro { font-weight: 600; }
+  /* ... and picked by hand for each banner, to suit the colours on its left side */
+  .vp-page--ekadashi .vp-hero            { --vp-hero-title: #5E0F35; --vp-hero-text: #2B0F1E; --vp-hero-line: #D9631E; --vp-hero-shadow: var(--vp-shade-light); }
+  .vp-page--purnima .vp-hero             { --vp-hero-title: #FFE1A1; --vp-hero-text: #F3ECE2; --vp-hero-line: #F2C14E; --vp-hero-shadow: var(--vp-shade-dark); }
+  .vp-page--amavasya .vp-hero            { --vp-hero-title: #FFC56E; --vp-hero-text: #F5E9D6; --vp-hero-line: #E9A23B; --vp-hero-shadow: var(--vp-shade-dark); }
+  .vp-page--pradosh-vrat .vp-hero        { --vp-hero-title: #FFE7BF; --vp-hero-text: #FFF6EA; --vp-hero-line: #FFC46B; --vp-hero-shadow: var(--vp-shade-dark); }
+  .vp-page--sankashti-chaturthi .vp-hero { --vp-hero-title: #7B1607; --vp-hero-text: #2F150C; --vp-hero-line: #D2561B; --vp-hero-shadow: var(--vp-shade-light); }
+  .vp-page--masik-shivratri .vp-hero     { --vp-hero-title: #FFF1DD; --vp-hero-text: #F7EEF6; --vp-hero-line: #F0C35A; --vp-hero-shadow: var(--vp-shade-dark); }
+  .vp-page--sankranti .vp-hero           { --vp-hero-title: #84280A; --vp-hero-text: #33170A; --vp-hero-line: #D9651C; --vp-hero-shadow: var(--vp-shade-light); }
+}
+
 /* ---------- Tablet ---------- */
 @media (max-width: 1100px) {
   .vp-row--b { grid-template-columns: 1fr 1fr; }
@@ -235,6 +264,7 @@
   .vp-hero__text { padding-left: 0; max-width: none; }
   .vp-hero__title { font-size: 1.85rem; }
   .vp-hero__bell, .vp-hero__lotus, .vp-hero__anim { display: none; }
+  .vp-hero__anim--phone { display: block; -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent 100%); mask-image: linear-gradient(180deg, #000 70%, transparent 100%); }
   .vp-row--b { grid-template-columns: 1fr; }
   .vp-card { padding: var(--vp-pad, 18px 18px 20px); }
   .vp-h { font-size: var(--vp-h-size, 1.4rem); }

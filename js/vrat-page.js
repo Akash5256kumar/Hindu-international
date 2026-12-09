@@ -240,7 +240,11 @@
       } else media.appendChild(img);
     }
     box.appendChild(media);
-    if (img && window.VratAnim) window.VratAnim.attach(media, str(v.heroImage), light(str(v.heroImage)));          /* gentle movement in the banner */
+    if (img) { box.classList.add('vp-hero--photo'); textShade(img, box); }
+    if (img && window.VratAnim) {          /* gentle movement in the banner, on big screens and phones */
+      var banner = function (p) { return p ? { path: p, url: light(p) } : null; };
+      window.VratAnim.attach(media, banner(str(v.heroImage)), isMedia(v.heroImageMobile) ? banner(str(v.heroImageMobile)) : null);
+    }
     var bell = el('span', 'vp-hero__bell'); bell.setAttribute('aria-hidden', 'true');
     var lot = el('span', 'vp-hero__lotus'); lot.setAttribute('aria-hidden', 'true');
     box.appendChild(bell); box.appendChild(lot);
@@ -253,6 +257,23 @@
     if (str(v.heroText)) text.appendChild(el('p', 'vp-hero__intro', str(v.heroText)));
     inner.appendChild(text);
     box.appendChild(inner);
+  }
+
+  /* the text sits on the picture: light letters where its left side is dark, dark letters where it is light */
+  function textShade(img, box) {
+    var read = function () {
+      try {
+        var c = document.createElement('canvas'), w = 48, h = 24, x = c.getContext('2d');
+        c.width = w; c.height = h;
+        x.drawImage(img, 0, 0, img.naturalWidth * .45, img.naturalHeight, 0, 0, w, h);
+        var d = x.getImageData(0, 0, w, h).data, sum = 0;
+        for (var i = 0; i < d.length; i += 4) sum += .3 * d[i] + .59 * d[i + 1] + .11 * d[i + 2];
+        box.classList.remove('vp-hero--dark', 'vp-hero--light');
+        box.classList.add(sum / (d.length / 4) < 150 ? 'vp-hero--dark' : 'vp-hero--light');
+      } catch (e) { /* picture from another site: keep the default colours */ }
+    };
+    img.addEventListener('load', read);
+    if (img.complete && img.naturalWidth) read();
   }
 
   /* ---------- Your location + date (demo designs: ?demo=1, 2 or 3) ---------- */
