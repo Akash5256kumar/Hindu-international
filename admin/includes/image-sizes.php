@@ -24,7 +24,7 @@ return [
     'faith.layout.*.image'          => ['', '', 'Not shown on the current page design.'],
     'faith.hero.image'              => ['1600 × 900 px', '16 : 9', 'Smaller laptops trim the sides a little.'],
     'faith.heritage.image'          => ['1100 × 550 px', '2 : 1', ''],
-    'faith.vulnerability.items.*.image' => ['600 × 200 px', '3 : 1', ''],
+    'faith.vulnerability.items.*.image' => ['1200 × 440 px', '≈ 2.7 : 1', 'Card photo on top of the glass card. Keep the subject in the middle; phones show the same photo.'],
     'faith.response.decorLeft'      => ['540 × 960 px', '9 : 16 (tall)', 'Hidden on phones.'],
     'faith.response.decorRight'     => ['540 × 960 px', '9 : 16 (tall)', 'Hidden on phones.'],
     'faith.support.image'           => ['540 × 960 px', '9 : 16 (tall)', 'On phones it shows as a wide 16 : 10 crop from the middle.'],

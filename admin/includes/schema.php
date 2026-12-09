@@ -245,7 +245,7 @@ $schema = [
                     $showField, $iconField,
                     ['key' => 'title', 'label' => 'Title', 'type' => 'text', 'max' => 80, 'required' => true],
                     ['key' => 'text', 'label' => 'Text', 'type' => 'textarea', 'rows' => 3, 'max' => 300],
-                    ['key' => 'image', 'label' => 'Photo', 'type' => 'image', 'required' => true, 'help' => 'Wide photo (about 3 : 1).'],
+                    ['key' => 'image', 'label' => 'Photo', 'type' => 'image', 'required' => true, 'help' => 'Wide photo, 1200 × 440 px (about 2.7 : 1).'],
                     ['key' => 'imageAlt', 'label' => 'Photo description', 'type' => 'text', 'max' => 200],
                 ]],
             ]],

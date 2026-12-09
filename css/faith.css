@@ -122,7 +122,7 @@
 .f-photo--heritage { aspect-ratio: 2 / 1; }
 
 /* ---------- 02 · Understanding the issue ---------- */
-.f-issue { background: var(--f-tint); }
+.f-issue { background: #EDF3E0; }
 .f-issue .f-mandala { opacity: .2; filter: grayscale(1); }
 .f-why { display: flex; gap: 26px; padding: 30px 32px; align-items: flex-start; }
 .f-why__icon { color: var(--saffron); flex: none; }
@@ -130,15 +130,87 @@
 .f-why h3 { font-family: var(--font-sans) !important; font-size: 1.1rem; margin-bottom: 10px; }
 .f-why p { margin: 0; font-size: .98rem; line-height: 1.65; }
 
-/* ---------- 03 · Vulnerability cards ---------- */
-.f-vulnerable { background: linear-gradient(180deg, #FFFCF8 0%, #FFF8F0 100%); }
-.f-vulnerable .f-mandala { opacity: .22; }
-.f-vcard { overflow: hidden; display: flex; flex-direction: column; }
-.f-vcard__media { aspect-ratio: 16 / 5.3; background: var(--beige); }
+/* ---------- 03 · Vulnerability: sage band, frosted-glass cards in an arrow carousel ---------- */
+.f-vulnerable { background: #EDF3E0; padding: 40px 0 44px; }
+.f-vulnerable .f-head { margin-bottom: 22px; }
+.f-vulnerable h2 { margin-bottom: 12px; }
+.f-vulnerable .f-head > p { max-width: 900px; margin-left: auto; margin-right: auto; font-size: 1rem; line-height: 1.6; }
+.f-vulnerable .f-mandala { opacity: .32; }
+.f-vulnerable .f-mandala--top { left: -120px; right: auto; top: -110px; }
+.f-vulnerable .f-mandala--bottom { right: -170px; left: auto; bottom: -170px; }
+
+/* centred heading: lotus with fine lines, label between short rules, orange swoosh under the accent words */
+.f-head--center { margin-left: auto; margin-right: auto; text-align: center; }
+.f-ornament { display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 2px; }
+.f-ornament::before, .f-ornament::after { content: ""; width: min(190px, 22vw); height: 1px; background: linear-gradient(90deg, rgba(31, 74, 40, 0), rgba(31, 74, 40, .55)); }
+.f-ornament::after { transform: scaleX(-1); }
+.f-ornament img { width: 30px; height: auto; }
+.f-label--lined { display: flex; align-items: center; justify-content: center; gap: 14px; }
+.f-label--lined::before, .f-label--lined::after { content: ""; width: 60px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, rgba(31, 74, 40, 0), rgba(31, 74, 40, .75)); }
+.f-label--lined::after { transform: scaleX(-1); }
+.f-vulnerable h2 .f-accent { position: relative; display: inline-block; }
+.f-vulnerable h2 .f-accent::after {
+  content: ""; position: absolute; left: 4%; right: 34%; bottom: -8px; height: 8px;
+  border-top: 2.5px solid var(--saffron); border-radius: 50% 50% 0 0;
+}
+
+.f-carousel { position: relative; container-type: inline-size; }
+.f-carousel__track {
+  display: flex; gap: 22px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth;
+  padding: 16px 6px 24px; margin: -16px -6px -24px;          /* room for the card glow */
+  scrollbar-width: none;
+}
+.f-carousel__track::-webkit-scrollbar { display: none; }
+.f-carousel__track > .f-vcard { flex: 0 0 calc((100% - 66px) / 4); scroll-snap-align: start; }
+.f-carousel__btn {
+  position: absolute; top: 50%; z-index: 2; transform: translateY(-50%);
+  display: grid; place-items: center; width: 52px; height: 52px; padding: 0; border-radius: 50%;
+  background: #FFF9ED; border: 1px solid rgba(217, 177, 93, .8); color: #E2570B; cursor: pointer;
+  box-shadow: 0 0 0 4px rgba(255, 249, 237, .55), 0 6px 16px rgba(194, 151, 78, .3);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.f-carousel__btn .icon { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.f-carousel__btn:hover { transform: translateY(-50%) scale(1.06); box-shadow: 0 0 0 4px rgba(255, 249, 237, .7), 0 8px 20px rgba(194, 151, 78, .4); }
+.f-carousel__btn--prev { left: -76px; }
+.f-carousel__btn--next { right: -76px; }
+
+/* frosted glass card: thin gold edge, bright glassy rim around a framed photo, see-through cream text panel
+   under a glowing gold line, and a soft diagonal gloss over the whole card */
+.f-vcard {
+  position: relative; display: flex; flex-direction: column; overflow: hidden;
+  padding: 4px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .62) 0%, rgba(255, 250, 236, .5) 100%);
+  border: 1px solid rgba(218, 177, 93, .8); border-radius: 16px;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, .95), inset 0 0 0 4px rgba(255, 252, 240, .6),
+    inset 0 2px 5px rgba(255, 255, 255, 1), inset 0 -3px 8px rgba(255, 224, 160, .7),
+    0 0 0 1px rgba(255, 236, 190, .5), 0 0 18px rgba(255, 214, 140, .6), 0 10px 22px rgba(150, 115, 50, .16);
+  -webkit-backdrop-filter: blur(14px) saturate(1.15);
+          backdrop-filter: blur(14px) saturate(1.15);
+}
+.f-vcard::after {
+  content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; border-radius: inherit;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, .55) 0, rgba(255, 255, 255, 0) 3px),
+    linear-gradient(118deg, rgba(255, 255, 255, 0) 55%, rgba(255, 255, 255, .22) 62%, rgba(255, 255, 255, 0) 70%);
+}
+.f-vcard__media { position: relative; aspect-ratio: 410 / 148; border-radius: 12px 12px 0 0; overflow: hidden; background: var(--beige); }
 .f-vcard__media img { width: 100%; height: 100%; object-fit: cover; }
-.f-vcard__body { display: flex; align-items: flex-start; gap: 14px; padding: 20px 18px 22px; }
-.f-vcard h3 { font-family: var(--font-sans) !important; font-size: 1rem; line-height: 1.35; margin-bottom: 8px; }
-.f-vcard p { margin: 0; font-size: .92rem; line-height: 1.6; }
+/* glossy glare across the top-left of the photo, like light on the glass */
+.f-vcard__media::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(140deg, rgba(255, 255, 255, .5) 0%, rgba(255, 255, 255, .12) 22%, rgba(255, 255, 255, 0) 38%);
+}
+.f-vcard__body {
+  flex: 1; position: relative; z-index: 3; padding: 14px 18px 16px;
+  background: linear-gradient(180deg, rgba(255, 252, 242, .82) 0%, rgba(255, 247, 228, .6) 100%);
+  border-top: 1px solid rgba(255, 255, 255, .95); border-radius: 0 0 12px 12px;
+  box-shadow: 0 -1px 0 rgba(236, 160, 60, .8), 0 -3px 10px rgba(255, 190, 90, .55), inset 0 8px 12px -8px rgba(255, 255, 255, 1);
+}
+.f-vcard__head { display: flex; align-items: center; gap: 14px; margin-bottom: 8px; min-height: 2.5em; }
+.f-vcard .f-icon .icon { width: 34px; height: 34px; }
+.f-vcard h3 { margin: 0; font-size: 1.12rem; line-height: 1.18; }
+.f-vcard p { margin: 0; font-size: .9rem; line-height: 1.5; }
 
 /* ---------- 04 · Our response ---------- */
 .f-response { background: linear-gradient(180deg, #FFF7EE 0%, #FFFBF6 100%); }
@@ -199,10 +271,18 @@
   .f-photo--support { aspect-ratio: auto; height: 100%; min-height: 260px; }
 }
 
+/* arrows move from outside the cards to their edges once the side margin is too small */
+@media (max-width: 1360px) {
+  .f-carousel__btn--prev { left: -22px; }
+  .f-carousel__btn--next { right: -22px; }
+}
 @media (max-width: 1024px) {
   .f-section { padding: 56px 0; }
   .f-split, .f-split--respect { grid-template-columns: 1fr; gap: 32px; }
   .f-grid--4 { grid-template-columns: repeat(2, 1fr); }
+  .f-carousel__track > .f-vcard { flex-basis: calc((100% - 22px) / 2); }
+  /* arrows sit level with the middle of the photos, clear of the card text */
+  .f-carousel__btn { top: calc(5px + ((100cqw - 22px) / 2 - 10px) * .1805); }
   .f-hero__media { width: 100%; }
   .f-hero__media::after {
     background: linear-gradient(90deg, rgba(14, 26, 44, .96) 0%, rgba(14, 26, 44, .82) 45%, rgba(14, 26, 44, .35) 80%, rgba(14, 26, 44, .2) 100%);
@@ -211,6 +291,10 @@
   .f-photo--heritage { aspect-ratio: 16 / 8; }
 }
 
+@media (max-width: 640px) {
+  .f-carousel__track > .f-vcard { flex-basis: 100%; }
+  .f-carousel__btn { top: calc(5px + (100cqw - 10px) * .1805); }
+}
 @media (max-width: 768px) {
   .f-section { padding: 46px 0; }
   .f-mandala { width: 220px; opacity: .16; }
@@ -234,7 +318,10 @@
   .f-callout .icon { width: 36px; height: 36px; }
   .f-why { flex-direction: column; gap: 14px; padding: 24px 22px; }
   .f-grid--4 { grid-template-columns: 1fr; gap: 16px; }
-  .f-vcard__media { aspect-ratio: 16 / 6; }
+  .f-carousel__btn { width: 42px; height: 42px; }
+  .f-carousel__btn--prev { left: -12px; }
+  .f-carousel__btn--next { right: -12px; }
+  .f-label--lined::before, .f-label--lined::after { width: 28px; }
   .f-response__decor { display: none; }
   .f-support__grid { grid-template-columns: 1fr; gap: 24px; }
   .f-photo--support { min-height: 0; aspect-ratio: 16 / 10; }

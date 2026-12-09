@@ -239,6 +239,63 @@ document.addEventListener('DOMContentLoaded', function () {
 
   $$('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
 
+  /* Headings with data-accent-words="n": the last n words take the orange accent colour */
+  $$('[data-accent-words]').forEach(function (h) {
+    var n = parseInt(h.getAttribute('data-accent-words'), 10) || 0;
+    var words = h.textContent.trim().split(/\s+/);
+    if (!n || words.length <= n) return;
+    var accent = document.createElement('span');
+    accent.className = 'f-accent';
+    accent.textContent = words.slice(-n).join(' ');
+    h.textContent = words.slice(0, -n).join(' ') + ' ';
+    h.appendChild(accent);
+  });
+
+  /* ---------- 1b. Card carousels (data-carousel): arrows, plus swipe on touch screens ----------
+     The arrows scroll one card at a time and wrap around at the ends. When every card already
+     fits on screen, the arrows rotate the cards instead, so they always do something. */
+  $$('[data-carousel]').forEach(function (carousel) {
+    var track = $('.f-carousel__track', carousel);
+    if (!track) return;
+    var busy = false;
+    function cards() { return $$(':scope > article', track); }
+    function step() {
+      var c = cards();
+      return c.length > 1 ? c[1].offsetLeft - c[0].offsetLeft : (c[0] ? c[0].offsetWidth : 0);
+    }
+    function rotate(dir) {
+      var c = cards();
+      if (busy || c.length < 2) return;
+      busy = true;
+      var d = step();
+      if (dir < 0) {   // bring the last card to the front, then slide everything into place
+        track.insertBefore(c[c.length - 1], c[0]);
+        c = cards();
+        c.forEach(function (el) { el.style.transition = 'none'; el.style.transform = 'translateX(' + -d + 'px)'; });
+        void track.offsetWidth;
+      }
+      c.forEach(function (el) {
+        el.style.transition = 'transform .45s ease';
+        el.style.transform = dir > 0 ? 'translateX(' + -d + 'px)' : 'none';
+      });
+      setTimeout(function () {
+        if (dir > 0) track.appendChild(c[0]);
+        cards().forEach(function (el) { el.style.transition = 'none'; el.style.transform = ''; });
+        busy = false;
+      }, 460);
+    }
+    function move(dir) {
+      var max = track.scrollWidth - track.clientWidth;
+      if (max <= 2) return rotate(dir);
+      if (dir > 0) track.scrollTo({ left: track.scrollLeft >= max - 2 ? 0 : track.scrollLeft + step() });
+      else track.scrollTo({ left: track.scrollLeft <= 2 ? max : track.scrollLeft - step() });
+    }
+    var prev = $('.f-carousel__btn--prev', carousel);
+    var next = $('.f-carousel__btn--next', carousel);
+    if (prev) prev.addEventListener('click', function () { move(-1); });
+    if (next) next.addEventListener('click', function () { move(1); });
+  });
+
   /* ---------- 2. Header: mobile menu + scrolled state ---------- */
   var header = $('.site-header');
   var toggle = $('.nav-toggle');

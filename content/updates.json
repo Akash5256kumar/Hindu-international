@@ -1407,6 +1407,51 @@
       "path": "services.items[slug=pandit-booking-service].bannerSlides.0.title",
       "from": "Pandit Booking\nService",
       "to": "Pandit Ji Booking\nService"
+    },
+    {
+      "path": "faith.vulnerability.items.0.image",
+      "from": "assets/images/faith/vulnerable-hardship.jpg",
+      "to": "assets/images/faith/vulnerable-hardship-2.jpg"
+    },
+    {
+      "path": "faith.vulnerability.items.0.imageAlt",
+      "from": "Worn hands holding a few coins",
+      "to": "A money bag, stacks of gold coins and a small wooden house"
+    },
+    {
+      "path": "faith.vulnerability.items.1.image",
+      "from": "assets/images/faith/vulnerable-education.jpg",
+      "to": "assets/images/faith/vulnerable-education-2.jpg"
+    },
+    {
+      "path": "faith.vulnerability.items.1.imageAlt",
+      "from": "Students in a classroom",
+      "to": "Books with a graduation cap, a first-aid box and a stethoscope"
+    },
+    {
+      "path": "faith.vulnerability.items.2.image",
+      "from": "assets/images/faith/vulnerable-distress.jpg",
+      "to": "assets/images/faith/vulnerable-distress-2.jpg"
+    },
+    {
+      "path": "faith.vulnerability.items.2.imageAlt",
+      "from": "A man praying alone at sunset",
+      "to": "A worried woman sitting alone by a window"
+    },
+    {
+      "path": "faith.vulnerability.items.2.icon",
+      "from": "lotus",
+      "to": "people"
+    },
+    {
+      "path": "faith.vulnerability.items.3.image",
+      "from": "assets/images/faith/vulnerable-deception.jpg",
+      "to": "assets/images/faith/vulnerable-deception-2.jpg"
+    },
+    {
+      "path": "faith.vulnerability.items.3.imageAlt",
+      "from": "A hooded figure typing in the dark",
+      "to": "A laptop showing a false claim, checked with a magnifying glass"
     }
   ]
 }
