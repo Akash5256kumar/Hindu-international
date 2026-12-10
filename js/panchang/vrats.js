@@ -193,14 +193,14 @@
 
       if (idx === 12 || idx === 27) {                                     /* Pradosh: Trayodashi in Pradosh Kaal */
         /* the evening whose Pradosh Kaal holds more of the Trayodashi (Drik: 5 Jan and 3 May 2027). An evening counts
-           when Trayodashi is there at sunset, or fills at least a ghati of its Pradosh Kaal: Drik passes over a
-           Trayodashi that begins in the last minutes of it (Chicago 2 Jun 2027) */
+           when Trayodashi is there at sunset, or fills at least one night-ghati (night / 30) of its Pradosh Kaal
+           (Drik: Houston 1 Jun 2027 counts; Nairobi 19 Mar and Chicago 1 Jun 2027 do not) */
         var d0 = ctx.dayOf(seg.start), best = null, bestLen = 0;
         for (var k = 0; k < 3; k++) {
           var ok = addDays(d0, k), sk2 = ctx.sun(ok);
           if (sk2.pradosh && overlap(sk2.pradosh, seg)) {
             var cl = clip(sk2.pradosh, seg), ln = cl.end - cl.start;
-            if ((within(sk2.set, seg) || ln >= 24 * 6e4) && ln > bestLen) { bestLen = ln; best = ok; }
+            if ((within(sk2.set, seg) || ln >= sk2.night / 30) && ln > bestLen) { bestLen = ln; best = ok; }
           }
         }
         /* Trayodashi at no sunset: the day it is at sunrise, with that evening's whole Pradosh Kaal (Drik: Sydney
