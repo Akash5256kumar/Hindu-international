@@ -100,7 +100,16 @@
       }
     }
     var vaishnava = null;
-    for (var j = -1; j < 3; j++) { var oo = addDays(d0, j), ss = ctx.sun(oo); if (ss.arunodaya && within(ss.arunodaya, E)) vaishnava = oo; }   /* the last day with Ekadashi at Arunodaya */
+    /* the last day with Ekadashi at both Arunodaya and sunrise (Drik: Vijaya Ekadashi, 4 Mar 2027), else the first day
+       with Ekadashi at Arunodaya (Drik: Kuala Lumpur 9 Dec 2027) */
+    var firstA = null;
+    for (var j = -1; j < 3; j++) {
+      var oo = addDays(d0, j), ss = ctx.sun(oo);
+      if (!ss.arunodaya || !within(ss.arunodaya, E)) continue;
+      if (!firstA) firstA = oo;
+      if (within(ss.rise, E)) vaishnava = oo;
+    }
+    if (!vaishnava) vaishnava = firstA;
     if (!vaishnava) vaishnava = addDays(smarta, 1);
     /* Dwadashi at two sunrises (Vanjuli Mahadwadashi): Vaishnavas fast on the first of them (Drik: Kolkata 13 Aug 2027) */
     var dw1 = addDays(smarta, 1);
@@ -183,14 +192,19 @@
       }
 
       if (idx === 12 || idx === 27) {                                     /* Pradosh: Trayodashi in Pradosh Kaal */
-        /* the evening whose Pradosh Kaal holds more of the Trayodashi (Drik: 5 Jan and 3 May 2027) */
+        /* the evening whose Pradosh Kaal holds more of the Trayodashi (Drik: 5 Jan and 3 May 2027). An evening counts
+           when Trayodashi is there at sunset, or fills at least a ghati of its Pradosh Kaal: Drik passes over a
+           Trayodashi that begins in the last minutes of it (Chicago 2 Jun 2027) */
         var d0 = ctx.dayOf(seg.start), best = null, bestLen = 0;
         for (var k = 0; k < 3; k++) {
           var ok = addDays(d0, k), sk2 = ctx.sun(ok);
-          if (sk2.pradosh && overlap(sk2.pradosh, seg)) { var cl = clip(sk2.pradosh, seg), ln = cl.end - cl.start; if (ln > bestLen) { bestLen = ln; best = ok; } }
+          if (sk2.pradosh && overlap(sk2.pradosh, seg)) {
+            var cl = clip(sk2.pradosh, seg), ln = cl.end - cl.start;
+            if ((within(sk2.set, seg) || ln >= 24 * 6e4) && ln > bestLen) { bestLen = ln; best = ok; }
+          }
         }
-        /* no Pradosh Kaal touches the Trayodashi: the day it is at sunrise, with that evening's whole Pradosh Kaal
-           (Drik: Sydney 22 Dec 2026) */
+        /* Trayodashi at no sunset: the day it is at sunrise, with that evening's whole Pradosh Kaal (Drik: Sydney
+           22 Dec 2026, Chicago 2 Jun 2027) */
         var whole = !best;
         for (var k2 = 0; !best && k2 < 3; k2++) { var ok2 = addDays(d0, k2); if (within(ctx.sun(ok2).rise, seg)) best = ok2; }
         if (best) {
