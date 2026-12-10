@@ -80,7 +80,82 @@
     <noscript><div class="container sd-noscript">Please turn on JavaScript to see the service details, or <a href="services">view all services</a>.</div></noscript>
   </main>
 
-  <div id="site-footer"></div>
+  <div id="site-footer">
+    <!-- Every public page as a plain link, so search engines find them all in the HTML. Hidden, and
+         replaced by the real footer (js/components.js) as soon as the page loads. Same pages as /sitemap.xml. -->
+    <nav class="site-links" aria-label="All pages" hidden>
+      <p>Pages</p>
+      <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/about-us">About Us</a></li>
+        <li><a href="/how-it-works">How It Works</a></li>
+        <li><a href="/protect-our-faith">Protect Our Faith</a></li>
+        <li><a href="/services">Services</a></li>
+        <li><a href="/tithi-utsav">Tithi &amp; Utsav</a></li>
+        <li><a href="/donate">Donate</a></li>
+        <li><a href="/booking">Virtual Punya Snan Booking</a></li>
+        <li><a href="/contact-us">Contact Us</a></li>
+      </ul>
+      <p>Services</p>
+      <ul>
+        <li><a href="/pandit-booking-service">Pandit Ji Booking Service</a></li>
+        <li><a href="/12-jyotirlinga-darshan-puja-seva">12 Jyotirlinga Darshan &amp; Puja Seva</a></li>
+        <li><a href="/graha-shanti-dosh-nivaran-puja">Graha Shanti &amp; Dosh Nivaran Puja</a></li>
+        <li><a href="/virtual-puja-booking-service">Virtual Puja Booking Service</a></li>
+        <li><a href="/jaap-path-anushthan">Jaap &amp; Path Anushthan</a></li>
+        <li><a href="/havan-yagya-booking-service">Havan &amp; Yagya Booking Service</a></li>
+        <li><a href="/deep-daan-ganga-aarti-sankalp">Deep Daan &amp; Ganga Aarti Sankalp</a></li>
+        <li><a href="/virtual-festival-darshan-service">Virtual Festival Darshan Service</a></li>
+        <li><a href="/temple-darshan-offerings-service">Temple Darshan &amp; Offerings Service</a></li>
+        <li><a href="/virtual-punya-snan-service">Virtual Punya Snan Service</a></li>
+        <li><a href="/online-priest-consultation-ritual-guidance">Online Priest Consultation &amp; Ritual Guidance</a></li>
+        <li><a href="/religious-ceremony-booking-service">Religious Ceremony Booking Service</a></li>
+        <li><a href="/puja-samagri-ritual-essentials-store">Puja Samagri &amp; Ritual Essentials Store</a></li>
+        <li><a href="/donate-social-welfare">Donate &amp; Social Welfare</a></li>
+        <li><a href="/volunteer-community-service">Volunteer &amp; Community Service</a></li>
+        <li><a href="/religious-awareness-service">Religious Awareness Service</a></li>
+        <li><a href="/pind-daan-shraddh-service">Pind Daan &amp; Shraddh Service</a></li>
+      </ul>
+      <p>12 Jyotirlinga</p>
+      <ul>
+        <li><a href="/somnath-jyotirlinga">Somnath Jyotirlinga</a></li>
+        <li><a href="/mallikarjuna-jyotirlinga">Mallikarjuna Jyotirlinga</a></li>
+        <li><a href="/mahakaleshwar-jyotirlinga">Mahakaleshwar Jyotirlinga</a></li>
+        <li><a href="/omkareshwar-jyotirlinga">Omkareshwar Jyotirlinga</a></li>
+        <li><a href="/kedarnath-jyotirlinga">Kedarnath Jyotirlinga</a></li>
+        <li><a href="/bhimashankar-jyotirlinga">Bhimashankar Jyotirlinga</a></li>
+        <li><a href="/kashi-vishwanath-jyotirlinga">Kashi Vishwanath Jyotirlinga</a></li>
+        <li><a href="/trimbakeshwar-jyotirlinga">Trimbakeshwar Jyotirlinga</a></li>
+        <li><a href="/vaidyanath-jyotirlinga">Vaidyanath Jyotirlinga</a></li>
+        <li><a href="/nageshwar-jyotirlinga">Nageshwar Jyotirlinga</a></li>
+        <li><a href="/rameshwaram-jyotirlinga">Rameshwaram Jyotirlinga</a></li>
+        <li><a href="/grishneshwar-jyotirlinga">Grishneshwar Jyotirlinga</a></li>
+      </ul>
+      <p>Jaap &amp; Path</p>
+      <ul>
+        <li><a href="/mahamrityunjay-jaap">Mahamrityunjay Jaap</a></li>
+        <li><a href="/sundarkand-path">Sundarkand Path</a></li>
+        <li><a href="/durga-saptashati-path">Durga Saptashati Path</a></li>
+        <li><a href="/hanuman-chalisa-path">Hanuman Chalisa Path</a></li>
+        <li><a href="/rudrabhishek">Rudrabhishek</a></li>
+        <li><a href="/vishnu-sahasranama-path">Vishnu Sahasranama Path</a></li>
+        <li><a href="/bhagavad-gita-path">Bhagavad Gita Path</a></li>
+        <li><a href="/gayatri-mantra-jaap">Gayatri Mantra Jaap</a></li>
+        <li><a href="/navarna-mantra-jaap">Navarna Mantra Jaap</a></li>
+        <li><a href="/akhand-ramayana-path">Akhand Ramayana Path</a></li>
+      </ul>
+      <p>Tithi &amp; Vrat</p>
+      <ul>
+        <li><a href="/ekadashi">Ekadashi</a></li>
+        <li><a href="/purnima">Purnima</a></li>
+        <li><a href="/amavasya">Amavasya</a></li>
+        <li><a href="/pradosh-vrat">Pradosh Vrat</a></li>
+        <li><a href="/sankashti-chaturthi">Sankashti Chaturthi</a></li>
+        <li><a href="/masik-shivratri">Masik Shivratri</a></li>
+        <li><a href="/sankranti">Sankranti</a></li>
+      </ul>
+    </nav>
+  </div>
   <script src="js/page-seo.js?v=seo-20261106"></script>
   <script src="js/services.js?v=slidespec2-20261120"></script>
   <script src="js/script.js?v=clean-20261208"></script>

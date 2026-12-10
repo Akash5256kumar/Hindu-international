@@ -225,6 +225,28 @@ function route_page(string $file, int $status, array $seo): void
     exit;
 }
 
+/** How It Works as plain HTML: banner, the steps, the closing note and (when shown) the FAQ */
+function route_how_body(array $page, array $faq): string
+{
+    $banner = is_array($page['banner'] ?? null) ? $page['banner'] : [];
+    $html = '<h1>' . route_esc(route_text($banner['title'] ?? '')) . '</h1>' . route_paras((string) ($banner['text'] ?? ''));
+    foreach (is_array($page['sections'] ?? null) ? $page['sections'] : [] as $s) {
+        if (!is_array($s) || ($s['show'] ?? true) === false) {
+            continue;
+        }
+        $title = route_text($s['title'] ?? '');
+        $html .= ($title !== '' ? '<h2>' . route_esc($title) . '</h2>' : '') . route_paras((string) ($s['text'] ?? ''));
+    }
+    $closing = is_array($page['closing'] ?? null) ? $page['closing'] : [];
+    if (($closing['show'] ?? true) !== false && route_text($closing['title'] ?? '') !== '') {
+        $html .= '<h2>' . route_esc(route_text($closing['title'])) . '</h2>' . route_paras((string) ($closing['text'] ?? ''));
+    }
+    if (!empty($page['showFaq']) && is_array($faq['items'] ?? null)) {
+        $html .= '<h2>' . route_esc(route_text($faq['title'] ?? '') ?: 'Frequently Asked Questions') . '</h2>' . route_list($faq['items']);
+    }
+    return $html;
+}
+
 /** Structured data for a Tithi & Vrat page: Article, FAQ and breadcrumb (search engines only) */
 function route_vrat_schema(array $v, string $url): array
 {
@@ -286,6 +308,14 @@ $items = static fn (string $key): array => array_values(array_filter(
 
 if ($slug !== '') {
     $url = ROUTE_ORIGIN . '/' . $slug;
+    if ($slug === 'how-it-works') {   // its own head tags stay; only the text is added (see .htaccess)
+        route_page('how-it-works.html', 200, [
+            'url' => $url,
+            'image' => 'assets/images/how/banner.jpg',
+            'body' => route_how_body(is_array($content['howPage'] ?? null) ? $content['howPage'] : [],
+                is_array($content['how']['faq'] ?? null) ? $content['how']['faq'] : []),
+        ]);
+    }
     foreach ($items('services') as $s) {
         if (($s['slug'] ?? '') === $slug && ($s['design'] ?? '') !== 'jaap') {
             route_page('service.html', 200, [

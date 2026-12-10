@@ -120,6 +120,9 @@ DirectoryIndex index.html
   RewriteCond %{THE_REQUEST} \s/+([^\s?]+)\.html(?:[?\s]) [NC]
   RewriteRule ^(.+)\.html$ /$1 [R=301,L,NE]
 
+  # How It Works is drawn by JavaScript: route.php serves it with the same text also written into the HTML
+  RewriteRule ^how-it-works/?$ route.php [END]
+
   # Serve existing root-level .html pages at clean extensionless URLs.
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d
