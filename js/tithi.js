@@ -411,7 +411,7 @@
   /* The year of vrat and festival dates takes a second or more to work out (several on a phone).
      It is worked out in the background (js/panchang/worker.js) so the page shows at once, and kept in
      this browser for the day, so the next visit shows the dates straight away. */
-  var CALC_VER = 'vr-20261207.fest3-20261209', CALC_KEY = 'tu-calc-v1', CALC_ID = 0, CALC_PENDING = false, WORKER = null, WREQ = 0, WWAIT = {};
+  var CALC_VER = 'vr-20261210.fest3-20261209', CALC_KEY = 'tu-calc-v1', CALC_ID = 0, CALC_PENDING = false, WORKER = null, WREQ = 0, WWAIT = {};
   function calcKey() { return [CALC_VER, (+PLACE.lat).toFixed(3), (+PLACE.lon).toFixed(3), +PLACE.elev || 0, PLACE.tz, TODAY, END].join('|'); }
   var ISO_TIME = /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(\.\d+)?Z$/;
   function cacheGet(k) {

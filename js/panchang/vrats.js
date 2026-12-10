@@ -186,13 +186,17 @@
           var ok = addDays(d0, k), sk2 = ctx.sun(ok);
           if (sk2.pradosh && overlap(sk2.pradosh, seg)) { var cl = clip(sk2.pradosh, seg), ln = cl.end - cl.start; if (ln > bestLen) { bestLen = ln; best = ok; } }
         }
+        /* no Pradosh Kaal touches the Trayodashi: the day it is at sunrise, with that evening's whole Pradosh Kaal
+           (Drik: Sydney 22 Dec 2026) */
+        var whole = !best;
+        for (var k2 = 0; !best && k2 < 3; k2++) { var ok2 = addDays(d0, k2); if (within(ctx.sun(ok2).rise, seg)) best = ok2; }
         if (best) {
           var o = best, s = ctx.sun(o);
-          if (inRange(o)) {
+          if (inRange(o) && s.pradosh) {
             var wd = new Date(Date.UTC(o.y, o.m - 1, o.d)).getUTCDay(), mo = monthOf(ctx, o);
             out.pradosh.push({ type: 'pradosh', date: key(o), name: PRADOSH_DAY[wd] + ' Pradosh Vrat', weekday: wd,
               month: MASA[(idx === 12 ? mo.amanta : mo.purnimanta).index], paksha: idx === 12 ? 'Shukla' : 'Krishna',
-              tithi: { start: seg.start, end: seg.end }, muhurat: clip(s.pradosh, seg) });
+              tithi: { start: seg.start, end: seg.end }, muhurat: whole ? s.pradosh : clip(s.pradosh, seg) });
           }
         }
       }
