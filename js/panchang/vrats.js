@@ -102,6 +102,9 @@
     var vaishnava = null;
     for (var j = -1; j < 3; j++) { var oo = addDays(d0, j), ss = ctx.sun(oo); if (ss.arunodaya && within(ss.arunodaya, E)) vaishnava = oo; }   /* the last day with Ekadashi at Arunodaya */
     if (!vaishnava) vaishnava = addDays(smarta, 1);
+    /* Dwadashi at two sunrises (Vanjuli Mahadwadashi): Vaishnavas fast on the first of them (Drik: Kolkata 13 Aug 2027) */
+    var dw1 = addDays(smarta, 1);
+    if (within(ctx.sun(dw1).rise, Dw) && within(ctx.sun(addDays(dw1, 1)).rise, Dw)) vaishnava = dw1;
     return { smarta: smarta, gauna: gauna, vaishnava: key(vaishnava) !== key(smarta) ? vaishnava : null };
   }
   function parana(ctx, fastDay, Dw) {
@@ -260,7 +263,19 @@
         var a0 = ctx.dayOf(seg.start), aday = null, darsha = null;
         for (var a = 0; a < 3; a++) { var oa = addDays(a0, a); if (within(ctx.sun(oa).rise, seg)) { aday = oa; break; } }
         if (!aday) aday = a0;
-        for (var b = 0; b < 3; b++) { var ob = addDays(a0, b), sb = ctx.sun(ob); if (sb.len && overlap({ start: sb.part(3), end: sb.part(4) }, seg)) { darsha = ob; break; } }
+        /* Darsha: the first day whose whole Aparahna is in Amavasya (Drik: New York 6 Jan, London 6 Feb 2027); else the
+           day whose Aparahna holds more of it, the later one if equal (Drik: Delhi 7 Mar, Kolkata and Patna 8 Mar 2027);
+           if no Aparahna touches it, the day it begins, when that is before sunset (Drik: New York 30 Aug 2027) */
+        var dFull = null, dBest = -1;
+        for (var b = 0; b < 3; b++) {
+          var ob = addDays(a0, b), sb = ctx.sun(ob), apr = sb.len && { start: sb.part(3), end: sb.part(4) };
+          if (!apr || !overlap(apr, seg)) continue;
+          if (!dFull && apr.start >= seg.start && apr.end <= seg.end) dFull = ob;
+          var ca = clip(apr, seg), cl = Math.round((ca.end - ca.start) / 6e4);   /* whole minutes, as Drik compares */
+          if (cl >= dBest) { dBest = cl; darsha = ob; }
+        }
+        if (dFull) darsha = dFull;
+        if (!darsha && ctx.sun(a0).set && seg.start < ctx.sun(a0).set) darsha = a0;
         if (inRange(aday)) {
           var ma = monthOf(ctx, aday), wda = new Date(Date.UTC(aday.y, aday.m - 1, aday.d)).getUTCDay();
           out.amavasya.push({ type: 'amavasya', date: key(aday), name: MASA[ma.purnimanta.index] + ' Amavasya',
