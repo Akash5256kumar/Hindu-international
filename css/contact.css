@@ -9,8 +9,6 @@
   --cx-red: #B5370E;
   --cx-saffron: #E8620F;
   --cx-text: #2F231D;
-  --cx-glass: linear-gradient(165deg, rgba(255, 255, 255, .82) 0%, rgba(255, 246, 240, .6) 55%, rgba(255, 238, 228, .5) 100%);
-  --cx-glass-border: rgba(238, 186, 120, .9);
   --cx-head: 'Playfair Display', Georgia, 'Times New Roman', serif;
   background: #FDEBDD;
 }
@@ -70,29 +68,24 @@
 .cx-lead { margin: 10px auto 0; max-width: 660px; text-align: center; font-size: clamp(1rem, 1.35vw, 1.2rem); line-height: 1.5; color: var(--cx-text); white-space: pre-line; }
 .cx-lead--small { font-size: clamp(.95rem, 1.15vw, 1.05rem); }
 
-/* ---------- Get in touch: 3 glass cards, icon in a raised tab ---------- */
+/* ---------- Get in touch: 3 glass cards ----------
+   The glass of the cards, the form and the FAQ rows is cut from the reference artwork
+   (assets/images/contact/glass-*.webp); text, fields and buttons sit on top of it. */
 .cx-touch { text-align: center; }
 .cx-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3vw; max-width: 1180px; margin: 64px auto 0; }
 .cx-card {
-  position: relative; padding: 40px 18px 26px; border-radius: 26px; text-align: center;
-  background: var(--cx-glass); border: 2px solid var(--cx-glass-border);
-  box-shadow: 0 14px 32px rgba(190, 80, 30, .14), inset 0 2px 0 rgba(255, 255, 255, .95), inset 0 -10px 22px rgba(255, 210, 190, .25);
-  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: center;
+  aspect-ratio: 265 / 115; padding: 9% 7% 2%; text-align: center;
 }
-/* the raised tab on the top edge, same glass and border as the card */
-.cx-card__tab {
-  position: absolute; left: 50%; top: -40px; width: 92px; height: 52px; transform: translateX(-50%);
-  border: 2px solid var(--cx-glass-border); border-bottom: 0; border-radius: 30px 30px 0 0;
-  background: linear-gradient(180deg, rgba(255, 255, 255, .95), rgba(255, 249, 244, .95));
-}
-.cx-card__tab::after { content: ""; position: absolute; left: -2px; right: -2px; bottom: -4px; height: 6px; background: rgba(255, 250, 246, 1); }
-.cx-card__icon { position: absolute; left: 50%; top: -32px; transform: translateX(-50%); display: grid; place-items: center; width: 56px; height: 52px; color: var(--cx-saffron); }
-.cx-card__icon .icon { width: 44px; height: 44px; stroke-width: 1.7; }
-.cx-card__title { margin: 0; font-family: var(--font-sans); font-size: clamp(1.05rem, 1.55vw, 1.4rem); font-weight: 700; color: var(--cx-red); }
-.cx-card__text { margin: 8px 0 0; font-size: clamp(.95rem, 1.2vw, 1.1rem); line-height: 1.4; color: var(--cx-text); }
+/* the glass with its raised dome and icon; the artwork reaches above and around the card box */
+.cx-card::before { content: ""; position: absolute; inset: -38.3% -3% -9.6%; z-index: -1; pointer-events: none; background: url(../assets/images/contact/glass-card-1.webp) center / 100% 100% no-repeat; }
+.cx-card:nth-of-type(3n+2)::before { background-image: url(../assets/images/contact/glass-card-2.webp); }
+.cx-card:nth-of-type(3n)::before { background-image: url(../assets/images/contact/glass-card-3.webp); }
+.cx-card__title { margin: 0; font-family: var(--font-sans); font-size: clamp(1.05rem, 1.55vw, 1.4rem); font-weight: 800; color: #7A1208; }
+.cx-card__text { margin: 4px 0 0; font-size: clamp(.95rem, 1.2vw, 1.1rem); line-height: 1.4; color: #2A1712; }
 
 /* ---------- Contact details + form ---------- */
-.cx-contact.container { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); align-items: center; max-width: none; width: 100%; margin: 46px 0 0; padding: 0 3.6% 0 27%; }
+.cx-contact.container { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.42fr); align-items: center; max-width: none; width: 100%; margin: 46px 0 0; padding: 0 3.6% 0 27%; }
 .cx-info { display: grid; gap: 50px; justify-self: stretch; padding: 10px 3vw 10px 0; border-right: 2px solid rgba(214, 110, 50, .7); }
 .cx-info__row { display: flex; align-items: flex-start; gap: 18px; }
 .cx-info__icon {
@@ -101,8 +94,8 @@
   box-shadow: 0 8px 18px rgba(232, 98, 15, .35), inset 0 2px 3px rgba(255, 255, 255, .45);
 }
 .cx-info__icon .icon { width: 30px; height: 30px; }
-.cx-info__title { margin: 4px 0 2px; font-family: var(--font-sans); font-size: clamp(1.2rem, 1.6vw, 1.45rem); font-weight: 700; color: var(--cx-red); }
-.cx-info__email { font-size: clamp(.98rem, 1.2vw, 1.1rem); color: var(--cx-text); text-decoration: none; overflow-wrap: break-word; }
+.cx-info__title { margin: 4px 0 2px; font-family: var(--font-sans); font-size: clamp(1.2rem, 1.6vw, 1.45rem); font-weight: 700; color: #7E1409; }
+.cx-info__email { font-size: clamp(.9rem, 1.15vw, 1.1rem); color: var(--cx-text); text-decoration: none; overflow-wrap: break-word; }
 .cx-info__email:hover { color: var(--cx-saffron); text-decoration: underline; }
 .cx-info__days { margin: 0; font-size: clamp(1.05rem, 1.45vw, 1.3rem); color: var(--cx-text); }
 .cx-info__pill {
@@ -112,37 +105,36 @@
 }
 .cx-info__pill .icon { width: 22px; height: 22px; stroke-width: 2.2; }
 
-.cx-form-card {
-  position: relative; margin-left: 46px; padding: 32px 34px 34px; border-radius: 28px;
-  background: linear-gradient(165deg, rgba(255, 255, 255, .7), rgba(255, 234, 236, .45) 60%, rgba(255, 226, 214, .5));
-  border: 2.5px solid rgba(240, 150, 160, .75);
-  box-shadow: 0 20px 46px rgba(190, 70, 60, .2), inset 0 2px 0 rgba(255, 255, 255, .95), inset 0 0 0 7px rgba(255, 255, 255, .3);
-  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+.cx-form-card { position: relative; isolation: isolate; margin-left: 3vw; padding: 32px 34px 34px; }
+/* the glass frame, nine-sliced so it fits any height */
+.cx-form-card::before {
+  content: ""; position: absolute; inset: -15px -8px -10px; z-index: -1; pointer-events: none;
+  border: solid; border-width: 70px 64px; border-image: url(../assets/images/contact/glass-form.webp) 70 64 fill / 70px 64px stretch;
 }
 .cx-lotusline--form { position: absolute; left: 50%; top: -20px; transform: translateX(-50%); width: 76%; }
 .cx-lotusline--form::before, .cx-lotusline--form::after { flex: 1; width: auto; }
-.cx-lotusline--form .cx-lotus { padding: 0 6px; background: #FCE7DE; border-radius: 10px; }
+.cx-lotusline--form .cx-lotus { padding: 0 6px; }
 .cx-form-card__title { margin: 4px 0 20px; text-align: center; font-family: var(--cx-head); font-size: clamp(1.6rem, 2.6vw, 2.3rem); font-weight: 700; color: var(--cx-maroon); }
 .cx-form { display: grid; gap: 12px; }
 .cx-field { position: relative; margin: 0; }
-.cx-field__icon { position: absolute; left: 16px; top: 12px; width: 22px; height: 22px; color: var(--cx-saffron); pointer-events: none; stroke-width: 2; }
+.cx-field__icon { position: absolute; z-index: 1; left: 16px; top: 12px; width: 22px; height: 22px; color: var(--cx-saffron); pointer-events: none; stroke-width: 2; }
 .cx-field .input {
-  min-height: 46px; padding: 10px 16px 10px 52px; border-radius: 10px; font-size: 1rem;
-  background: rgba(255, 255, 255, .82); border: 1px solid rgba(240, 214, 205, .95); color: var(--cx-text);
-  box-shadow: 0 2px 6px rgba(190, 90, 60, .06), inset 0 1px 0 #FFF;
+  min-height: 46px; padding: 10px 16px 10px 52px; border-radius: 10px; font-size: 1rem; color: var(--cx-text);
+  background: linear-gradient(180deg, rgba(255, 250, 248, .9), rgba(253, 240, 236, .82)); border: 1.5px solid rgba(255, 255, 255, .98);
+  box-shadow: 0 3px 8px rgba(200, 80, 60, .15), inset 0 1px 0 #FFF;
 }
 .cx-field .input::placeholder { color: #4A3A33; }
-.cx-field .input:focus { outline: none; border-color: var(--cx-saffron); box-shadow: 0 0 0 3px rgba(232, 98, 15, .16); background: #FFF; }
+.cx-field .input:focus { outline: none; border-color: var(--cx-saffron); box-shadow: 0 0 0 3px rgba(232, 98, 15, .16); background: rgba(255, 255, 255, .95); }
 .cx-field--select select.input { appearance: none; -webkit-appearance: none; padding-right: 44px; cursor: pointer; background-image: none; }
 .cx-field--select select.input.is-empty { color: #4A3A33; }
 .cx-field__chevron { position: absolute; right: 16px; top: 14px; width: 18px; height: 18px; fill: none; stroke: #C2310C; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
-.cx-field--area textarea.input { min-height: 92px; resize: vertical; }
+.cx-field--area textarea.input { min-height: 92px; border-radius: 12px; resize: vertical; }
 .cx-send {
   display: inline-flex; align-items: center; justify-content: center; gap: 14px; justify-self: center;
-  width: min(100%, 330px); min-height: 54px; margin-top: 10px; padding: 0 30px; border: 0; border-radius: 999px; cursor: pointer;
+  width: min(100%, 330px); min-height: 54px; margin-top: 10px; padding: 0 30px; border: 2px solid rgba(255, 232, 214, .95); border-radius: 999px; cursor: pointer;
   font-family: var(--cx-head); font-size: 1.3rem; font-weight: 700; color: #FFF;
-  background: linear-gradient(180deg, #F7852B 0%, #E2510C 50%, #C2300A 100%);
-  box-shadow: 0 12px 26px rgba(200, 50, 10, .38), inset 0 2px 0 rgba(255, 255, 255, .45), inset 0 -3px 6px rgba(140, 20, 0, .25);
+  background: linear-gradient(100deg, #F57A16 0%, #E2470C 45%, #C21C0A 80%, #A9120A 100%);
+  box-shadow: 0 12px 26px rgba(190, 40, 10, .38), 0 0 14px rgba(255, 190, 140, .6), inset 0 2px 0 rgba(255, 255, 255, .5), inset 0 -4px 8px rgba(120, 10, 0, .3);
   transition: filter .2s, transform .2s;
 }
 .cx-send:hover { filter: brightness(1.06); transform: translateY(-1px); }
@@ -155,16 +147,17 @@
 /* ---------- FAQ ---------- */
 .cx-faq { margin-top: 56px; text-align: center; }
 .cx-faq .cx-lotusline { margin-bottom: 4px; }
-.cx-faq__list { display: grid; gap: 12px; max-width: 920px; margin: 24px auto 0; text-align: left; }
-.cx-q {
-  border-radius: 16px; background: linear-gradient(180deg, rgba(255, 255, 255, .85), rgba(255, 244, 238, .65));
-  border: 1.5px solid rgba(240, 200, 170, .95); box-shadow: 0 6px 16px rgba(180, 80, 40, .1), inset 0 1px 0 #FFF;
-  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+.cx-faq__list { display: grid; gap: 12px; max-width: min(920px, 68vw); margin: 24px auto 0; text-align: left; }
+.cx-q { position: relative; isolation: isolate; }
+/* the glass row, nine-sliced so it also fits an open answer */
+.cx-q::before {
+  content: ""; position: absolute; inset: -4px -6px -5px; z-index: -1; pointer-events: none;
+  border: solid; border-width: 22px 26px; border-image: url(../assets/images/contact/glass-faq.webp) 22 26 fill / 22px 26px stretch;
 }
 .cx-q__btn {
-  display: flex; align-items: center; gap: 14px; width: 100%; padding: 12px 18px;
+  display: flex; align-items: center; gap: 14px; width: 100%; padding: 13px 26px;
   border: 0; background: none; cursor: pointer; text-align: left;
-  font: inherit; font-size: clamp(1rem, 1.3vw, 1.18rem); font-weight: 600; color: #2A1712;
+  font: inherit; font-size: clamp(1rem, 1.3vw, 1.18rem); font-weight: 700; color: #4A0C07;
 }
 .cx-q__btn > span:first-of-type { flex: 1; }
 .cx-q__btn:focus-visible { outline: 2px solid var(--cx-saffron); outline-offset: 2px; border-radius: 16px; }
@@ -189,13 +182,17 @@
   .cx-contact.container { padding-left: max(27%, 430px); padding-right: max(3.6%, (100% - 1500px) / 2); }
 }
 
-/* ---------- Tablet and phone ---------- */
-@media (max-width: 1100px) {
-  .cx-decor--lamp { display: none; }
-  .cx-contact.container { padding: 0 24px; max-width: 1180px; margin: 46px auto 0; }
+/* ---------- Laptop, tablet and phone ---------- */
+@media (min-width: 901px) {
+  .cx-cards { width: min(84vw, 1180px); max-width: none; gap: 2.9vw; }
+}
+@media (max-width: 1100px) and (min-width: 901px) {
+  .cx-card__text { font-size: .9rem; }
 }
 @media (max-width: 900px) {
-  .cx-contact.container { grid-template-columns: 1fr; gap: 40px; max-width: 608px; }
+  .cx-decor--lamp { display: none; }
+  .cx-contact.container { grid-template-columns: 1fr; gap: 40px; max-width: 608px; margin: 46px auto 0; padding: 0 24px; }
+  .cx-faq__list { max-width: 920px; }
   .cx-info { justify-self: center; grid-template-columns: auto; gap: 26px; margin: 0; padding: 0 0 30px; border-right: 0; border-bottom: 2px solid rgba(214, 110, 50, .5); }
   .cx-form-card { margin-left: 0; }
   .cx-decor--drape-l, .cx-decor--drape-r { width: 30vw; }
@@ -206,7 +203,8 @@
   .cx-banner__img { position: relative; order: 2; height: auto; aspect-ratio: 1024 / 300; min-height: 150px; object-position: 70% 50%; }
   .cx-banner__inner { position: relative; order: 1; inset: auto; background: linear-gradient(180deg, #FBE1D2, #F8D8CC); }
   .cx-banner__text { position: static; width: auto; padding: 26px 20px 18px; }
-  .cx-cards { grid-template-columns: 1fr; gap: 54px; max-width: 420px; margin-top: 60px; }
+  .cx-cards { grid-template-columns: 1fr; gap: 80px; max-width: 420px; margin-top: 80px; }
+  .cx-q__btn { padding: 14px 22px; }
   .cx-decor--drape-l, .cx-decor--drape-r, .cx-decor--garland, .cx-decor--flowers { display: none; }
   .cx-decor--diya-l, .cx-decor--diya-r { width: 110px; opacity: .85; }
   .cx-body { padding: 36px 0 110px; }
