@@ -70,6 +70,16 @@ if (!function_exists('utf8_substr')) {
  */
 function vps_auto_publish_patch(string $id): ?callable
 {
+    if ($id === 'contactbanner-20261211') {
+        /* New Contact banner as WebP: the default banner path moves once to the new file
+           (a banner the admin uploaded is left as it is). */
+        return static function (array $d): array {
+            if (($d['contactPage']['banner']['image'] ?? '') === 'assets/images/contact/banner.jpg') {
+                $d['contactPage']['banner']['image'] = 'assets/images/contact/banner.webp';
+            }
+            return $d;
+        };
+    }
     if ($id === 'how-20261209') {
         /* New How It Works design: the page content is replaced once by content/how.default.json
            (the old sections, numbers, icons and sunset CTA no longer exist in the design). */
