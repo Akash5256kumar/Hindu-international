@@ -38,6 +38,7 @@
 }
 
 /* ---------- Video mode: only the slide videos show, dissolving into each other ---------- */
+.hero__media.vid-wait img.hero__img { animation: none; }
 .hero__media.vid-mode img.hero__img { display: none; }
 .hero__vids { position: absolute; inset: 0; z-index: 0; overflow: hidden; isolation: isolate; }
 /* The clips carry black bars and a mark at top/bottom: the box is taller than the banner so they stay cropped */

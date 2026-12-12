@@ -198,7 +198,7 @@
   function logoMarkup(imagePath) {
     var dot = logoText.indexOf('.');
     var mark = isMedia(imagePath)
-      ? '<img class="logo__img" src="' + esc(imagePath) + '" alt="">'
+      ? '<img class="logo__img" src="' + esc(imagePath) + '" width="176" height="183" alt="">'
       : '<span class="logo__mark">' + icon('lotus') + '</span>';
     return mark + '<span class="logo__words">' +
         '<span class="logo__text ' + logoTextClass + '">' + (dot > 0

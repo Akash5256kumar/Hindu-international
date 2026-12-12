@@ -20,7 +20,7 @@
   function videoFor(image, own) {
     if (/^(assets|uploads)\/[\w\-./]+\.mp4$/i.test(own || '') && own.indexOf('..') === -1) return { src: own, poster: '' };
     var base = HERO_VIDEOS[String(image || '').replace(/^\/+/, '').split('?')[0]];
-    return base ? { src: base + '.mp4', poster: base + '.jpg' } : null;
+    return base ? { src: base + '.mp4', poster: base + '.webp' } : null;
   }
 
   /* Slides saved in the admin (Home page → Hero slider) replace the built-in ones */
@@ -180,6 +180,8 @@
      The next video starts playing underneath the last FADE_MS of the current one
      and dissolves in over it, so the three clips flow like one film. */
   var FADE_MS = 1500;
+  var START_DELAY_MS = 300;   // after the page's load event
+  var PRIME_AT = 2;           // seconds into a clip when the next clip starts downloading
   var RATE = 1;
   var rateParam = /[?&]herorate=([\d.]+)/.exec(location.search);
   if (rateParam) RATE = Math.min(2, Math.max(0.5, parseFloat(rateParam[1]) || 1));
@@ -199,27 +201,29 @@
       v.setAttribute('tabindex', '-1');
       v.style.cssText = img.style.cssText;
       var poster = img.getAttribute('data-src') || img.getAttribute('src');
-      if (poster && /\.(jpe?g|png|webp)$/i.test(poster)) v.poster = poster;
+      if (poster && /\.(jpe?g|png|webp)$/i.test(poster)) v.setAttribute('data-poster', poster);
       v.setAttribute('data-src', img.getAttribute('data-video'));
-      v.preload = i === 0 ? 'auto' : 'none';
-      if (i === 0) v.src = v.getAttribute('data-src');
+      v.preload = 'none';
       v.addEventListener('timeupdate', function () {
         if (vids[current] !== v || busy || document.hidden) return;
+        if (v.currentTime >= PRIME_AT) prime((current + 1) % count);
         if (isFinite(v.duration) && v.duration - v.currentTime <= FADE_MS / 1000 * RATE + 0.15) vGo((current + 1) % count);
       });
       v.addEventListener('ended', function () { if (vids[current] === v) vGo((current + 1) % count); });
-      v.addEventListener('playing', function () { if (vids[current] === v) prime((current + 1) % count); });
       wrap.appendChild(v);
       return v;
     });
     media.appendChild(wrap);
-    media.classList.add('vid-mode');
+    media.classList.add('vid-wait');
 
     var busy = false;
 
     var prime = function (i) {
       var v = vids[i];
-      if (!v.getAttribute('src')) { v.preload = 'auto'; v.src = v.getAttribute('data-src'); }
+      if (v.getAttribute('src')) return;
+      if (v.hasAttribute('data-poster')) v.poster = v.getAttribute('data-poster');
+      v.preload = 'auto';
+      v.src = v.getAttribute('data-src');
     };
 
     var playFromStart = function (v) {
@@ -244,6 +248,7 @@
       setTimeout(function () {
         pv.classList.remove('is-under');
         pv.pause();
+        media.classList.add('vid-mode');
         busy = false;
       }, FADE_MS + 60);
     };
@@ -257,9 +262,19 @@
       }, 12000);
     };
 
-    vids[0].classList.add('is-top');
-    playFromStart(vids[0]);
-    watch();
+    /* The first photo is the page's main picture: the clips start once the page has loaded,
+       fade in over it, and only then are the photos hidden */
+    var start = function () {
+      vids[0].addEventListener('playing', function () {
+        vids[0].classList.add('is-top');
+        setTimeout(function () { media.classList.add('vid-mode'); }, FADE_MS + 60);
+      }, { once: true });
+      playFromStart(vids[0]);
+      watch();
+    };
+    var afterLoad = function () { setTimeout(start, START_DELAY_MS); };
+    if (document.readyState === 'complete') afterLoad();
+    else window.addEventListener('load', afterLoad, { once: true });
 
     document.addEventListener('visibilitychange', function () {
       var v = vids[current];
