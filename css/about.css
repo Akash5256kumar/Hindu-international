@@ -170,6 +170,7 @@
 /* ---------- Round illustrated icon + heading row ---------- */
 .abx-row { display: grid; grid-template-columns: 64px minmax(0, 1fr); column-gap: 28px; align-items: start; }
 .abx-badge { width: 64px; height: 64px; border-radius: 50%; display: block; }
+.abx-badge--art { border-radius: 0; }   /* artwork with its own transparent edges: nothing is clipped */
 .abx-row .abx-h2 { padding-top: 10px; margin-bottom: 14px; }
 
 /* ---------- Lotus bullet lists ---------- */
