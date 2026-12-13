@@ -212,9 +212,13 @@
       wrap.appendChild(left);
       if (str(j.jaapMantra)) {
         var card = el('div', 'jp-mantra');
-        var om = el('span', 'jp-mantra__om', 'ॐ');
-        om.setAttribute('aria-hidden', 'true');
-        card.appendChild(om);
+        /* the large ॐ on top, unless the mantra itself already starts with it */
+        if (str(j.jaapMantra).charAt(0) !== 'ॐ') {
+          var om = el('span', 'jp-mantra__om', 'ॐ');
+          om.setAttribute('aria-hidden', 'true');
+          card.appendChild(om);
+        }
+        if (str(j.jaapMantraTitle)) card.appendChild(el('h3', 'jp-mantra__title', str(j.jaapMantraTitle)));
         var mt = lines(el('p', 'jp-mantra__text'), j.jaapMantra);
         mt.lang = 'sa';
         card.appendChild(mt);
@@ -230,7 +234,7 @@
       if (!items.length) return false;
       var wrap = el('div', 'container');
       if (str(j.jaapBenefitsTitle)) wrap.appendChild(headWithRule(str(j.jaapBenefitsTitle)));
-      if (str(j.jaapBenefitsIntro)) wrap.appendChild(el('p', 'jp-lead', str(j.jaapBenefitsIntro)));
+      if (str(j.jaapBenefitsIntro)) wrap.appendChild(lines(el('p', 'jp-lead'), j.jaapBenefitsIntro));
       var grid = el('ul', 'jp-benefits');
       grid.setAttribute('role', 'list');
       items.forEach(function (x) {
@@ -242,6 +246,49 @@
         grid.appendChild(li);
       });
       wrap.appendChild(grid);
+      if (str(j.jaapBenefitsNote)) wrap.appendChild(el('p', 'jp-note', str(j.jaapBenefitsNote)));
+      box.appendChild(wrap);
+    });
+  }
+
+  /* Article sections (meaning, vidhi, samagri …): heading, paragraphs, a list of points
+     ("Name: text" shows the name in bold) and a closing note. Each sits before or after the benefits. */
+  function renderArticle(j, place, id) {
+    fill(id, function (box) {
+      var parts = list(j.jaapArticle).filter(function (x) {
+        return (str(x.place) || 'before') === place && (str(x.title) || str(x.text) || str(x.points));
+      });
+      if (!parts.length) return false;
+      var wrap = el('div', 'container jp-article');
+      parts.forEach(function (x) {
+        var part = el('div', 'jp-article__part');
+        if (str(x.title)) part.appendChild(headWithRule(str(x.title)));
+        str(x.text).split(/\n\s*\n/).forEach(function (para) {
+          if (para.trim()) part.appendChild(lines(el('p', 'jp-lead'), para.trim()));
+        });
+        var points = str(x.points).split('\n').map(function (p) { return p.trim(); }).filter(Boolean);
+        if (points.length) {
+          var ul = el('ul', 'jp-points' + (points.length > 5 ? ' jp-points--two' : ''));
+          ul.setAttribute('role', 'list');
+          points.forEach(function (p) {
+            var li = el('li', 'jp-point');
+            li.appendChild(icon('lotus'));
+            var span = el('span');
+            var at = p.indexOf(': ');
+            if (at > 0 && at < 60) {
+              span.appendChild(el('strong', null, p.slice(0, at + 1)));
+              span.appendChild(document.createTextNode(p.slice(at + 1)));
+            } else {
+              span.textContent = p;
+            }
+            li.appendChild(span);
+            ul.appendChild(li);
+          });
+          part.appendChild(ul);
+        }
+        if (str(x.note)) part.appendChild(el('p', 'jp-note', str(x.note)));
+        wrap.appendChild(part);
+      });
       box.appendChild(wrap);
     });
   }
@@ -382,7 +429,9 @@
     applySeo(j);
     renderHero(j);
     renderAbout(j);
+    renderArticle(j, 'before', 'jp-article-before');
     renderBenefits(j);
+    renderArticle(j, 'after', 'jp-article-after');
     renderServices(j);
     renderBooking(j);
     renderFaq(j);

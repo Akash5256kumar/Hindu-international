@@ -762,14 +762,24 @@ $schema = [
 
                     ['key' => 'jaapIntroHeading', 'label' => 'About section — heading', 'type' => 'text', 'max' => 120, 'help' => 'e.g. About Mahamrityunjay Jaap'],
                     ['key' => 'jaapIntroText', 'label' => 'About section — text (use a blank line to separate paragraphs)', 'type' => 'textarea', 'rows' => 5, 'max' => 1800],
-                    ['key' => 'jaapMantra', 'label' => 'Mantra box (Sanskrit) — shown under the ॐ', 'type' => 'textarea', 'rows' => 5, 'max' => 600, 'help' => 'Press Enter between lines. Leave empty to hide the box.'],
+                    ['key' => 'jaapMantraTitle', 'label' => 'Mantra box — heading', 'type' => 'text', 'max' => 100, 'help' => 'e.g. Mahamrityunjaya Mantra. Leave empty for no heading.'],
+                    ['key' => 'jaapMantra', 'label' => 'Mantra box (Sanskrit) — shown under the ॐ', 'type' => 'textarea', 'rows' => 5, 'max' => 600, 'help' => 'Press Enter between lines. If the mantra starts with ॐ, the large ॐ on top is not repeated. Leave empty to hide the box.'],
+
+                    ['key' => 'jaapArticle', 'label' => 'Article sections (meaning, vidhi, samagri …)', 'type' => 'list', 'min' => 0, 'max' => 16, 'itemLabel' => 'Section', 'titleField' => 'title', 'help' => 'Shown in this order, each before or after the benefit cards. Empty parts are not shown.', 'fields' => [
+                        ['key' => 'place', 'label' => 'Where on the page', 'type' => 'select', 'options' => ['before' => 'Before the benefit cards', 'after' => 'After the benefit cards']],
+                        ['key' => 'title', 'label' => 'Heading', 'type' => 'text', 'max' => 140],
+                        ['key' => 'text', 'label' => 'Text (use a blank line to separate paragraphs)', 'type' => 'textarea', 'rows' => 6, 'max' => 3000],
+                        ['key' => 'points', 'label' => 'Points (one per line; "Name: text" shows the name in bold)', 'type' => 'textarea', 'rows' => 6, 'max' => 2000],
+                        ['key' => 'note', 'label' => 'Closing line under the points', 'type' => 'textarea', 'rows' => 2, 'max' => 600],
+                    ]],
 
                     ['key' => 'jaapBenefitsTitle', 'label' => 'Benefits — heading', 'type' => 'text', 'max' => 80, 'help' => 'e.g. Spiritual Significance & Benefits'],
-                    ['key' => 'jaapBenefitsIntro', 'label' => 'Benefits — line under the heading', 'type' => 'text', 'max' => 200],
+                    ['key' => 'jaapBenefitsIntro', 'label' => 'Benefits — text under the heading (Enter starts a new line)', 'type' => 'textarea', 'rows' => 2, 'max' => 400],
                     ['key' => 'jaapBenefits', 'label' => 'Benefit cards (6 fit in one row)', 'type' => 'list', 'min' => 0, 'max' => 12, 'itemLabel' => 'Benefit', 'titleField' => 'text', 'fields' => [
                         ['key' => 'icon', 'label' => 'Icon', 'type' => 'select', 'options' => $jaapIcons],
                         ['key' => 'text', 'label' => 'Benefit', 'type' => 'text', 'max' => 120, 'required' => true],
                     ]],
+                    ['key' => 'jaapBenefitsNote', 'label' => 'Benefits — closing line under the cards', 'type' => 'textarea', 'rows' => 2, 'max' => 400],
 
                     ['key' => 'jaapOfferingsTitle', 'label' => 'Services — heading', 'type' => 'text', 'max' => 80, 'help' => 'e.g. Our Mahamrityunjay Jaap Services'],
                     ['key' => 'jaapOfferingsSubtitle', 'label' => 'Services — line under the heading', 'type' => 'text', 'max' => 200],

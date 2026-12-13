@@ -117,6 +117,14 @@ function route_list(array $list): string
                 $faq .= '<h3>' . route_esc($q) . '</h3>' . route_paras($a);
                 continue;
             }
+            if (isset($x['points']) || isset($x['note'])) {   // an article section: heading, paragraphs, points, note
+                $title = route_text($x['title'] ?? '');
+                $points = array_filter(array_map('route_text', preg_split('/\r?\n/', (string) ($x['points'] ?? '')) ?: []));
+                $faq .= ($title !== '' ? '<h2>' . route_esc($title) . '</h2>' : '') . route_paras((string) ($x['text'] ?? ''))
+                    . ($points ? '<ul><li>' . implode('</li><li>', array_map('route_esc', $points)) . '</li></ul>' : '')
+                    . route_paras((string) ($x['note'] ?? ''));
+                continue;
+            }
             $head = route_text($x['title'] ?? ($x['name'] ?? ($x['bold'] ?? ($x['label'] ?? ''))));
             $body = route_text($x['text'] ?? ($x['desc'] ?? ($x['description'] ?? ($x['value'] ?? ''))));
             if ($head === '' && $body === '') {

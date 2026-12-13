@@ -68,8 +68,50 @@ if (!function_exists('utf8_substr')) {
  * One-time changes that go with an auto-save id. They run once (the flag file), so whatever
  * the admin changes afterwards is never undone.
  */
+/**
+ * The owner's new text for one Jaap & Paath page: the given fields are taken from
+ * content/jaap.default.json; photos, links, SEO and every other field stay as saved.
+ * Fields follow the default file's order, so new sections sit where the page shows them.
+ */
+function vps_jaap_text_from_defaults(array $d, string $slug, array $keys): array
+{
+    $defaults = json_decode((string) file_get_contents(CONTENT_DIR . '/jaap.default.json'), true);
+    $new = null;
+    foreach ($defaults['items'] ?? [] as $x) {
+        if (is_array($x) && ($x['slug'] ?? '') === $slug) {
+            $new = $x;
+        }
+    }
+    if (!$new) {
+        return $d;
+    }
+    foreach ($d['jaapServices']['items'] ?? [] as $i => $item) {
+        if (!is_array($item) || ($item['slug'] ?? '') !== $slug) {
+            continue;
+        }
+        $out = [];
+        foreach (array_keys($new) as $k) {
+            if (in_array($k, $keys, true)) {
+                $out[$k] = $new[$k];
+            } elseif (array_key_exists($k, $item)) {
+                $out[$k] = $item[$k];
+            }
+        }
+        $d['jaapServices']['items'][$i] = $out + $item;
+    }
+    return $d;
+}
+
 function vps_auto_publish_patch(string $id): ?callable
 {
+    if ($id === 'jaap-mahamrityunjay-20261213') {
+        /* The owner's full Mahamrityunjaya Jaap text (meaning, vidhi, samagri …), word for word */
+        return static function (array $d): array {
+            return vps_jaap_text_from_defaults($d, 'mahamrityunjay-jaap', ['heroTitle', 'heroSubtitle', 'heroText',
+                'jaapIntroHeading', 'jaapIntroText', 'jaapMantraTitle', 'jaapMantra', 'jaapArticle', 'jaapBenefitsTitle',
+                'jaapBenefitsIntro', 'jaapBenefits', 'jaapBenefitsNote', 'ctaTitle', 'ctaText']);
+        };
+    }
     if ($id === 'contactbanner-20261211') {
         /* New Contact banner as WebP: the default banner path moves once to the new file
            (a banner the admin uploaded is left as it is). */
