@@ -104,6 +104,25 @@ function vps_jaap_text_from_defaults(array $d, string $slug, array $keys): array
 
 function vps_auto_publish_patch(string $id): ?callable
 {
+    if ($id === 'jaap-mahamrityunjay-20261213b') {
+        /* Mahamrityunjaya Jaap: mantra source, word-by-word meaning, chant counts and mala, and one
+           spelling ("Mahamrityunjaya") in the page's buttons, headings and SEO texts */
+        return static function (array $d): array {
+            $d = vps_jaap_text_from_defaults($d, 'mahamrityunjay-jaap', ['jaapIntroText', 'jaapArticle']);
+            foreach ($d['jaapServices']['items'] ?? [] as $i => $item) {
+                if (!is_array($item) || ($item['slug'] ?? '') !== 'mahamrityunjay-jaap') {
+                    continue;
+                }
+                foreach (['name', 'heroButton', 'jaapOfferingsTitle', 'jaapOfferingsSubtitle', 'jaapBookingSubtitle',
+                    'jaapFaqIntro', 'ctaButton', 'seoTitle', 'seoDescription'] as $k) {
+                    if (is_string($item[$k] ?? null)) {
+                        $d['jaapServices']['items'][$i][$k] = preg_replace('/\bMahamrityunjay\b/', 'Mahamrityunjaya', $item[$k]);
+                    }
+                }
+            }
+            return $d;
+        };
+    }
     if ($id === 'jaap-mahamrityunjay-20261213') {
         /* The owner's full Mahamrityunjaya Jaap text (meaning, vidhi, samagri …), word for word */
         return static function (array $d): array {
