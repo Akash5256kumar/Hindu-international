@@ -1,0 +1,142 @@
+/* =====================================================================
+   HOME — "Our Services": four service cards after the Introduction.
+   Laptop: one row with previous / next arrows (the row turns round).
+   Phone: a 2 × 2 grid. Each card shows its service's own banner photo
+   under a frosted-glass name panel. Class names start with hi-services /
+   hi-service so nothing else on the page is affected.
+   ===================================================================== */
+.hi-services-section {
+  --hs-navy: #14294F;
+  --hs-orange: #E96516;
+  --hs-gap: 28px;
+  position: relative;
+  overflow: hidden;
+  padding: 64px 0 72px;
+  background:
+    radial-gradient(34% 70% at 0% 0%, rgba(247, 184, 120, .55), transparent 72%),
+    radial-gradient(48% 80% at 6% 0%, rgba(249, 215, 168, .55), transparent 72%),
+    radial-gradient(30% 70% at 100% 0%, rgba(244, 170, 160, .45), transparent 72%),
+    radial-gradient(44% 80% at 94% 0%, rgba(248, 220, 226, .8), transparent 72%),
+    linear-gradient(180deg, #FFFCF8 0%, #FFF9F4 100%);
+}
+
+/* soft peach and pink light curves in the top corners, as in the reference */
+.hi-services-section::before, .hi-services-section::after {
+  content: ""; position: absolute; z-index: 0; pointer-events: none; border-radius: 50%;
+}
+/* thin light sweeps over the corner glows */
+.hi-services-section::before {
+  top: -150px; left: -260px; width: 620px; height: 340px;
+  background: radial-gradient(closest-side, transparent 80%, rgba(255, 255, 255, .7) 88%, transparent 96%);
+  transform: rotate(-14deg);
+}
+.hi-services-section::after {
+  top: -170px; right: -280px; width: 640px; height: 340px;
+  background: radial-gradient(closest-side, transparent 80%, rgba(255, 255, 255, .6) 88%, transparent 96%);
+  transform: rotate(12deg);
+}
+.hi-services-section > .container { position: relative; z-index: 1; }
+
+/* ---------- Heading ---------- */
+.hi-services-head { text-align: center; }
+.hi-services-title {
+  display: inline-flex; align-items: center; gap: 18px; margin: 0;
+  font-family: var(--font-serif); font-style: italic; font-weight: 700;
+  font-size: clamp(2.1rem, 4.2vw, 3.4rem); line-height: 1.1; color: var(--hs-navy);
+}
+.hi-services-title em { font-style: italic; color: var(--hs-orange); }
+.hi-services-title::before, .hi-services-title::after {
+  content: ""; flex: none; width: clamp(34px, 6vw, 72px); height: 2px; border-radius: 2px; background: var(--hs-orange);
+}
+.hi-services-sub { margin: 14px auto 0; max-width: 640px; font-size: clamp(1rem, 1.35vw, 1.18rem); line-height: 1.5; color: #2A2622; }
+
+/* ---------- Carousel ---------- */
+.hi-services-carousel { position: relative; max-width: 1000px; margin: 38px auto 0; padding: 0 52px; }
+/* the cards scroll sideways (arrows, swipe or trackpad) and stop at a card */
+.hi-services-viewport {
+  overflow-x: auto; overflow-y: hidden; padding: 8px 0 22px; margin: -8px 0 -22px;
+  scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+}
+.hi-services-viewport::-webkit-scrollbar { display: none; }
+.hi-services-track { display: flex; gap: var(--hs-gap); }
+
+.hi-services-nav {
+  position: absolute; top: 50%; z-index: 2; display: grid; place-items: center;
+  width: 40px; height: 40px; padding: 0; margin-top: -20px;
+  border: 1px solid rgba(233, 101, 22, .35); border-radius: 50%; cursor: pointer;
+  color: var(--hs-orange); background: rgba(255, 255, 255, .9);
+  box-shadow: 0 4px 14px rgba(120, 75, 45, .12);
+  transition: background .2s, color .2s;
+}
+.hi-services-nav:hover { color: #FFFFFF; background: var(--hs-orange); }
+.hi-services-nav:focus-visible { outline: 2px solid var(--hs-navy); outline-offset: 2px; }
+.hi-services-nav svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.hi-services-nav--prev { left: 0; }
+.hi-services-nav--prev svg { transform: scaleX(-1); }
+.hi-services-nav--next { right: 0; }
+
+/* ---------- Card ---------- */
+.hi-service-card {
+  position: relative; display: block; flex: 0 0 calc((100% - 3 * var(--hs-gap)) / 4);
+  aspect-ratio: 215 / 238; overflow: hidden; border-radius: 22px; scroll-snap-align: start;
+  background: rgba(255, 255, 255, .12);
+  border: 1px solid rgba(255, 255, 255, .65);
+  box-shadow: 0 8px 24px rgba(120, 75, 45, .10);
+  text-decoration: none; color: var(--hs-navy);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.hi-service-card:hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(120, 75, 45, .16); }
+.hi-service-card:focus-visible { outline: 2px solid var(--hs-orange); outline-offset: 3px; }
+.hi-service-card__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
+
+/* the frosted-glass name panel */
+.hi-service-glass {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  min-height: 34%; padding: 12px 14px 12px 16px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .72), rgba(255, 250, 246, .6));
+  -webkit-backdrop-filter: blur(16px) saturate(130%);
+  backdrop-filter: blur(16px) saturate(130%);
+  border-top: 1px solid rgba(255, 255, 255, .7);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .55);
+  border-radius: 0 0 21px 21px;
+}
+.hi-service-glass__name {
+  font-family: var(--font-sans); font-size: clamp(.92rem, 1.15vw, 1.04rem); font-weight: 700; line-height: 1.25; color: var(--hs-navy);
+}
+.hi-service-glass__go {
+  flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%;
+  color: var(--hs-orange); background: rgba(255, 255, 255, .92);
+  box-shadow: 0 2px 8px rgba(233, 101, 22, .22);
+}
+.hi-service-glass__go svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---------- Tablet ---------- */
+@media (max-width: 1023px) {
+  .hi-services-section { --hs-gap: 20px; padding: 56px 0 64px; }
+  .hi-services-carousel { padding: 0 46px; }
+  .hi-service-glass { padding: 10px 10px 10px 12px; }
+}
+
+/* ---------- Phone: 2 × 2 in view, swipe sideways; small arrows under the cards ---------- */
+@media (max-width: 767px) {
+  .hi-services-section { --hs-gap: 14px; padding: 44px 0 48px; }
+  .hi-services-title { gap: 12px; }
+  .hi-services-sub { max-width: 330px; }
+  .hi-services-carousel { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin-top: 26px; padding: 0; }
+  .hi-services-viewport { flex: 1 1 100%; order: -1; }
+  .hi-services-track {
+    display: grid; grid-auto-flow: column; grid-template-rows: repeat(2, auto);
+    grid-auto-columns: calc((100% - var(--hs-gap)) / 2); gap: var(--hs-gap);
+  }
+  .hi-services-nav { position: static; margin: 0; width: 36px; height: 36px; }
+  .hi-service-card { order: var(--hs-order, 0); aspect-ratio: 183 / 214; border-radius: 18px; }
+  .hi-service-glass { min-height: 36%; padding: 9px 8px 9px 11px; gap: 6px; border-radius: 0 0 17px 17px; }
+  .hi-service-glass__name { font-size: .9rem; }
+  .hi-service-glass__go { width: 26px; height: 26px; }
+  .hi-service-glass__go svg { width: 13px; height: 13px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hi-service-card { transition: none; }
+}
