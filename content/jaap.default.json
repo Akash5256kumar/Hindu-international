@@ -1411,7 +1411,7 @@
         {
           "place": "before",
           "title": "Meaning of Gayatri Mantra Jaap",
-          "text": "Gayatri Mantra Jaap means repeating the Gayatri Mantra again and again with attention and devotion. The mantra praises the divine light of Savita and asks for inspiration for the human mind.\n\nIts main message is a prayer that our minds and understanding may be guided in the right direction. The word \"Jaap\" means the practice of repeating a mantra, either loudly, softly or in the mind.\n\nThis practice is not only about saying the same words again and again. It also encourages the devotee to think about the meaning of the mantra and to stay sincere while reciting.",
+          "text": "Gayatri Mantra Jaap means repeating the Gayatri Mantra again and again with attention and devotion. The mantra praises the divine light of Savita and asks for inspiration for the human mind.\n\nIts main message is a prayer that our minds and understanding may be guided in the right direction. The word \"Jaap\" means the practice of repeating a mantra, either loudly, softly or in the mind.\n\nThis practice is not only about saying the same words again and again. It also encourages the devotee to think about the meaning of the mantra and to stay sincere while reciting.\n\nIt is traditionally found in the Rigveda (3.62.10).",
           "points": "",
           "note": ""
         },
@@ -1605,7 +1605,7 @@
         {
           "place": "before",
           "title": "Meaning of Navarna Mantra Jaap",
-          "text": "Navarna Mantra Jaap means repeating the nine-syllable mantra for the Divine Mother again and again. The word \"Navarna\" means its nine sacred syllables.\n\nThe mantra has the seed sounds Aim, Hreem and Kleem, then the name of Goddess Chamunda and the last sacred sound Vichche. In Shakta traditions these syllables are understood through their spiritual and symbolic meaning.\n\nThe mantra is not only a prayer to ask for blessings. It is also a way of devotional connection with the energy of Maa Durga. Its deeper meaning can be different in different spiritual traditions and lineages.",
+          "text": "Navarna Mantra Jaap means repeating the nine-syllable mantra for the Divine Mother again and again. The word \"Navarna\" means its nine sacred syllables.\n\nThe mantra has the seed sounds Aim, Hreem and Kleem, then the name of Goddess Chamunda and the last sacred sound Vichche. In Shakta traditions these syllables are understood through their spiritual and symbolic meaning.\n\nThe mantra is not only a prayer to ask for blessings. It is also a way of devotional connection with the energy of Maa Durga. Its deeper meaning can be different in different spiritual traditions and lineages.\n\nIt is also called the Navakshari Mantra.",
           "points": "",
           "note": ""
         },
@@ -1776,44 +1776,108 @@
       "show": true,
       "slug": "akhand-ramayana-path",
       "name": "Akhand Ramayana Path",
-      "heroTitle": "Akhand\nRamayana Path",
-      "heroSubtitle": "A Continuous Recitation for Devotion, Strength and a Blessed Life",
-      "heroText": "Akhand Ramayana Path is a continuous recitation of the Shri Ramcharitmanas, performed without interruption. It is believed to remove obstacles, bring peace, prosperity and divine blessings, and create a positive and harmonious environment in life.",
+      "heroTitle": "Akhand Ramayana Path",
+      "heroSubtitle": "Meaning, Significance, Benefits and Puja Vidhi",
+      "heroText": "",
       "heroButton": "Book Akhand Ramayana Path",
       "heroLink": "booking",
       "heroImage": "assets/images/jaap/akhand-ramayana-path.jpg",
       "heroImageAlt": "Idols of Lord Rama, Mata Sita and Lakshman with the Ramcharitmanas and lit diyas",
-      "jaapIntroHeading": "About Akhand Ramayana Path",
-      "jaapIntroText": "Akhand Ramayana Path is a revered recitation of the Shri Ramcharitmanas, written by Goswami Tulsidas. It is performed continuously, usually over 24 hours or as per tradition, without any interruption. The path is considered highly auspicious and is performed by devotees to seek the blessings of Lord Rama, remove difficulties, bring peace, prosperity and harmony in family and surroundings.",
-      "jaapMantra": "मंगल भवन अमंगल हारी ।\nद्रवउ सो दसरथ अजिर बिहारी ॥",
-      "jaapBenefitsTitle": "Spiritual Significance & Benefits",
-      "jaapBenefitsIntro": "Akhand Ramayana Path holds deep spiritual significance in Hinduism. Devotees perform this path for:",
-      "jaapBenefits": [
+      "jaapIntroHeading": "Introduction",
+      "jaapIntroText": "Akhand Ramayana Path is the reading of the full Ramcharitmanas without a break. Goswami Tulsidas wrote it. It tells the story of Lord Rama, his life and the good values he followed. Many Hindu families do this path at home. They do it to get the blessings of Lord Rama and to sit together in prayer.\n\nThe word \"Akhand\" means without a break. Readers take turns, so the reading never stops till the whole Ramcharitmanas is finished. Families usually do it during festivals at a housewarming or on some special family day.",
+      "jaapMantraTitle": "A Famous Opening Doha from Ramcharitmanas",
+      "jaapMantra": "श्रीगुरु चरन सरोज रज, निज मनु मुकुरु सुधारि।\nबरनउँ रघुबर बिमल जसु, जो दायकु फल चारि॥",
+      "jaapMantraNote": "In these lines Tulsidas first bows to his Guru. Then he starts the story of Lord Rama.",
+      "jaapArticle": [
         {
-          "icon": "lotus",
-          "text": "Removal of obstacles"
+          "place": "before",
+          "title": "Significance of Akhand Ramayana Path",
+          "text": "The Ramcharitmanas teaches us many good things through the life of Lord Rama. It teaches truth, love in the family, devotion, courage and duty. In an Akhand Path we listen to the whole story in one sitting. It also brings the family and guests together to pray as one and that is a very beautiful thing.",
+          "points": "",
+          "note": ""
         },
         {
+          "place": "before",
+          "title": "Meaning of Akhand Ramayana Path",
+          "text": "It means reading the full Ramcharitmanas without a break. Goswami Tulsidas wrote it in Awadhi. It has seven Kaands, and each Kaand tells one part of the life of Lord Rama.\n\nThe verses are read one after the other in the right order. Readers can change but the reading does not stop till all seven Kaands are done.",
+          "points": "",
+          "note": ""
+        },
+        {
+          "place": "after",
+          "title": "Why is Akhand Ramayana Path Performed?",
+          "text": "Families do Akhand Ramayana Path to remember Lord Rama and take his blessings. Some families do it on a special day and some do it to keep their old family tradition going. Many people arrange it when they enter a new home or at a festival. It is also good for the children because when they listen to the whole Ramcharitmanas they learn about Lord Rama and his good values.",
+          "points": "",
+          "note": ""
+        },
+        {
+          "place": "after",
+          "title": "When is Akhand Ramayana Path Performed?",
+          "text": "There is no fixed date for this path. Families can choose a day that is good for them. Some popular days are:",
+          "points": "Ram Navami\nDiwali\nVijayadashami\nHousewarming ceremonies\nFamily celebrations and special religious occasions",
+          "note": "It is good to fix the date and the starting time early, so that everything is ready before the reading begins."
+        },
+        {
+          "place": "after",
+          "title": "Seven Kaands of Ramcharitmanas",
+          "text": "The Ramcharitmanas has seven Kaands. Each one tells one part of the story of Lord Rama.",
+          "points": "Baal Kaand: Birth and childhood of Lord Rama and his marriage to Sita.\nAyodhya Kaand: This part tells why Rama had to leave his home and go to the forest.\nAranya Kaand: This part tells about Rama's life in the forest and how Ravana takes Sita away.\nKishkindha Kaand: In this part Rama meets Hanuman and Sugriva and they help him to find Sita.\nSundar Kaand: In this part Hanuman crosses the sea, goes to Lanka and meets Sita.\nLanka Kaand: In this part there is a big war between Rama and Ravana and Rama wins.\nUttar Kaand: This is the last part of the story. Rama comes back to Ayodhya and we learn good lessons for life.",
+          "note": "A complete Akhand Ramayana Path has all seven Kaands."
+        },
+        {
+          "place": "after",
+          "title": "Akhand Ramayana Path Vidhi",
+          "text": "The ceremony is usually done like this:",
+          "points": "Clean the place where the reading will be done.\nKeep the Ramcharitmanas on a clean platform.\nKeep a picture or idol of Lord Rama, Sita, Lakshman and Hanuman near it.\nStart with the usual prayers and sankalp.\nBegin the reading from Baal Kaand.\nMake a time table for the readers so the reading does not stop.\nWhen all seven Kaands are finished do the last prayer and aarti.",
+          "note": "Every family has its own customs that is why the steps can be different. The Pandit can guide you."
+        },
+        {
+          "place": "after",
+          "title": "Samagri Required for Akhand Ramayana Path",
+          "text": "These things are usually needed:",
+          "points": "Complete Ramcharitmanas\nPictures or idols of Lord Rama and family\nFlowers and garlands\nDiya, ghee and cotton wicks\nIncense sticks\nKumkum and chandan\nAkshat & Fruits and sweets\nClean cloth for the puja platform\nAarti thali\nSeats for readers and guests",
+          "note": "If you also plan a havan or other rituals you need a few more things."
+        },
+        {
+          "place": "after",
+          "title": "Importance of an Experienced Pandit",
+          "text": "An Akhand Path needs good planning and an experienced Pandit makes it easy. He guides the family in all the rituals. When many readers are there he can make the reading schedule lead the first and last prayers and make sure that all seven Kaands are read in the right order.",
+          "points": "",
+          "note": ""
+        },
+        {
+          "place": "after",
+          "title": "Book Akhand Ramayana Path Online with Hindu.International",
+          "text": "Hindu.International helps devotees to connect with Pandits for Akhand Ramayana Path at home or at any place they choose. You can tell your date, place, number of readers and the family customs you want to follow.\n\nIt can be Ram Navami, a housewarming or any special day of your family. Tell us what you need and then the arrangements can be fixed.",
+          "points": "",
+          "note": ""
+        }
+      ],
+      "jaapBenefitsTitle": "Benefits of Akhand Ramayana Path",
+      "jaapBenefitsIntro": "Devotees believe this path brings peace and good thoughts in the home. Some benefits which people believe in are:",
+      "jaapBenefits": [
+        {
           "icon": "heart",
-          "text": "Peace and mental strength"
+          "text": "Devotion: Devotees feel close to Lord Rama."
         },
         {
           "icon": "family",
-          "text": "Harmony in family and relationships"
+          "text": "Family Bonding: Relatives sit together and pray."
         },
         {
           "icon": "lotus",
-          "text": "Prosperity and good fortune"
+          "text": "Peaceful Atmosphere: The home feels calm and full of devotion."
+        },
+        {
+          "icon": "shield",
+          "text": "Moral Values: Listeners remember honesty, patience and responsibility."
         },
         {
           "icon": "sun",
-          "text": "Spiritual growth and devotion"
-        },
-        {
-          "icon": "infinity",
-          "text": "Divine blessings for a better life"
+          "text": "Spiritual Learning: People understand the teachings of the Ramcharitmanas better."
         }
       ],
+      "jaapBenefitsNote": "These benefits are based on religious belief and personal experience.",
       "jaapOfferingsTitle": "Our Akhand Ramayana Path Services",
       "jaapOfferingsSubtitle": "We offer Akhand Ramayana Path with proper Vedic vidhi and sankalp, performed by experienced priests.",
       "jaapOfferings": [
@@ -1891,7 +1955,7 @@
         }
       ],
       "ctaTitle": "Invite the Blessings of Lord Rama into Your Life",
-      "ctaText": "Book Akhand Ramayana Path and seek peace, prosperity, harmony and divine blessings for you and your family.",
+      "ctaText": "Book Akhand Ramayana Path through Hindu.International and bring your family together for the continuous reading of the sacred Ramcharitmanas.",
       "ctaButton": "Enquire About Akhand Ramayana Path",
       "ctaLink": "booking",
       "ctaImage": "assets/images/jaap/akhand-ramayana-path-cta.jpg",

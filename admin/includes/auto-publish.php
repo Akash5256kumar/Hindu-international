@@ -104,6 +104,19 @@ function vps_jaap_text_from_defaults(array $d, string $slug, array $keys): array
 
 function vps_auto_publish_patch(string $id): ?callable
 {
+    if ($id === 'jaap-akhand-20261214') {
+        /* The owner's Akhand Ramayana Path text, word for word; the mantra's source line (Gayatri)
+           and other name (Navarna) come back at the end of their Meaning sections */
+        return static function (array $d): array {
+            $d = vps_jaap_text_from_defaults($d, 'akhand-ramayana-path', ['heroTitle', 'heroSubtitle', 'heroText',
+                'jaapIntroHeading', 'jaapIntroText', 'jaapMantraTitle', 'jaapMantra', 'jaapMantraNote', 'jaapArticle',
+                'jaapBenefitsTitle', 'jaapBenefitsIntro', 'jaapBenefits', 'jaapBenefitsNote', 'ctaText']);
+            foreach (['gayatri-mantra-jaap', 'navarna-mantra-jaap'] as $slug) {
+                $d = vps_jaap_text_from_defaults($d, $slug, ['jaapArticle']);
+            }
+            return $d;
+        };
+    }
     if ($id === 'jaap-mantranote-20261214') {
         /* Owner's choice: no English explanation under the mantra on these three pages */
         return static function (array $d): array {
