@@ -104,6 +104,17 @@ function vps_jaap_text_from_defaults(array $d, string $slug, array $keys): array
 
 function vps_auto_publish_patch(string $id): ?callable
 {
+    if ($id === 'jaap-mantranote-20261214') {
+        /* Owner's choice: no English explanation under the mantra on these three pages */
+        return static function (array $d): array {
+            foreach ($d['jaapServices']['items'] ?? [] as $i => $item) {
+                if (is_array($item) && in_array($item['slug'] ?? '', ['bhagavad-gita-path', 'gayatri-mantra-jaap', 'navarna-mantra-jaap'], true)) {
+                    $d['jaapServices']['items'][$i]['jaapMantraNote'] = '';
+                }
+            }
+            return $d;
+        };
+    }
     if ($id === 'jaap-eight-20261214') {
         /* The owner's full text for eight Jaap & Paath pages, word for word from her documents */
         return static function (array $d): array {
