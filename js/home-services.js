@@ -50,7 +50,9 @@
     return a;
   }
 
-  var services = ((window.SITE_CONTENT || {}).services || {}).items;
+  /* the home page loads only a short list of the services (content/serve.php → servicesBrief) */
+  var content = window.SITE_CONTENT || {};
+  var services = (content.services || {}).items || content.servicesBrief;
   if (Array.isArray(services)) {
     var live = services.filter(function (s) { return s && s.show !== false && s.slug; });
     var photoOf = function (s) { return isMedia(s.bannerImage) ? s.bannerImage : (isMedia(s.image) ? s.image : ''); };

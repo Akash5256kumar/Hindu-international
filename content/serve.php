@@ -45,6 +45,17 @@ if ($drop && $source !== '') {
     $end = strrpos($js, '}');
     $data = ($start !== false && $end !== false) ? json_decode(substr($js, $start, $end - $start + 1), true) : null;
     if (is_array($data)) {
+        /* without the full services, a short list stays: name, address and banner photo of each
+           (the home page's "Our Services" cards) */
+        if (in_array('services', $drop, true)) {
+            $data['servicesBrief'] = [];
+            foreach ($data['services']['items'] ?? [] as $s) {
+                if (is_array($s) && ($s['show'] ?? true) !== false && !empty($s['slug'])) {
+                    $data['servicesBrief'][] = ['slug' => $s['slug'], 'title' => $s['title'] ?? ($s['name'] ?? ''),
+                        'bannerImage' => $s['bannerImage'] ?? '', 'image' => $s['image'] ?? ''];
+                }
+            }
+        }
         foreach ($drop as $key) {
             unset($data[$key]);
         }
