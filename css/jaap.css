@@ -266,7 +266,7 @@
 .jaap-coverflow-section {
   --cf-w: clamp(250px, 25vw, 340px);       /* the middle card */
   --cf-off: calc(var(--cf-w) * .98);       /* how far the side cards sit */
-  position: relative; overflow: hidden; margin-top: 26px; padding: 30px 0 34px;
+  position: relative; overflow: hidden; margin-top: 26px; padding: 20px 0 22px;
   background:
     radial-gradient(30% 55% at 0% 0%, rgba(245, 160, 80, .45), transparent 72%),
     radial-gradient(28% 50% at 100% 0%, rgba(245, 199, 126, .4), transparent 72%),
@@ -297,12 +297,12 @@
 .jaap-coverflow-title::before, .jaap-coverflow-title::after {
   content: ""; flex: none; width: clamp(28px, 6vw, 80px); height: 2px; border-radius: 2px; background: #E96516;
 }
-.jaap-coverflow-sub { margin: 8px auto 0; max-width: 680px; font-size: 1rem; line-height: 1.55; color: var(--jp-text); }
+.jaap-coverflow-sub { margin: 6px auto 0; max-width: 680px; font-size: 1rem; line-height: 1.55; color: var(--jp-text); }
 
 /* the stage: cards sit on top of each other and move to their places */
 .jaap-coverflow-stage {
-  position: relative; margin: 22px auto 0; max-width: 1100px;
-  height: calc(var(--cf-w) * .88 + 34px);
+  position: relative; margin: 14px auto 0; max-width: 1100px;
+  height: calc(var(--cf-w) * .682 + 28px);
   touch-action: pan-y; user-select: none; -webkit-user-select: none;
 }
 /* the orbit: a thin saffron curve behind the cards */
@@ -313,7 +313,7 @@
 }
 .jaap-coverflow-track { position: absolute; inset: 0; z-index: 1; }
 .jaap-coverflow-card {
-  position: absolute; left: 50%; top: 16px; display: block; width: var(--cf-w); aspect-ratio: 440 / 388;
+  position: absolute; left: 50%; top: 14px; display: block; width: var(--cf-w); aspect-ratio: 440 / 300;
   overflow: hidden; border-radius: 28px; text-decoration: none; color: #14294F;
   background: #FFFFFF;
   border: 3px solid rgba(255, 255, 255, .95);
@@ -374,11 +374,11 @@
 .jaap-coverflow-nav--next { right: 0; }
 
 @media (max-width: 600px) {
-  .jaap-coverflow-section { --cf-w: 66vw; --cf-off: calc(var(--cf-w) * .82); padding: 26px 0 28px; }
+  .jaap-coverflow-section { --cf-w: 66vw; --cf-off: calc(var(--cf-w) * .82); padding: 20px 0 22px; }
   .jaap-coverflow-title { display: block; }
   .jaap-coverflow-title::before, .jaap-coverflow-title::after { display: none; }
   .jaap-coverflow-sub { font-size: .95rem; }
-  .jaap-coverflow-stage { margin-top: 16px; }
+  .jaap-coverflow-stage { margin-top: 14px; }
   .jaap-coverflow-card { border-radius: 22px; }
   .jaap-coverflow-name { left: 8px; right: 8px; bottom: 8px; padding: 9px 8px 9px 12px; border-radius: 14px; font-size: .98rem; }
   .jaap-coverflow-go { width: 30px; height: 30px; }
