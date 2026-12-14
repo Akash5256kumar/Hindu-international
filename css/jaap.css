@@ -260,6 +260,136 @@
 /* =====================================================================
    Tablet and phone
    ===================================================================== */
+/* =====================================================================
+   9. Other Jap & Paath Anushthan — centre-focused carousel after the FAQ
+   ===================================================================== */
+.jaap-coverflow-section {
+  --cf-w: clamp(250px, 25vw, 340px);       /* the middle card */
+  --cf-off: calc(var(--cf-w) * .98);       /* how far the side cards sit */
+  position: relative; overflow: hidden; margin-top: 26px; padding: 30px 0 34px;
+  background:
+    radial-gradient(30% 55% at 0% 0%, rgba(245, 160, 80, .45), transparent 72%),
+    radial-gradient(28% 50% at 100% 0%, rgba(245, 199, 126, .4), transparent 72%),
+    radial-gradient(34% 60% at 100% 100%, rgba(246, 170, 190, .4), transparent 72%),
+    radial-gradient(34% 60% at 0% 100%, rgba(250, 196, 150, .45), transparent 72%),
+    linear-gradient(180deg, #FFFDF9 0%, #FFF7EF 100%);
+}
+/* soft curved light sweeps in the corners, as in the reference */
+.jaap-coverflow-section::after {
+  content: ""; position: absolute; left: -12%; bottom: -55%; z-index: 0; pointer-events: none;
+  width: 124%; height: 90%; border-radius: 50%;
+  background: radial-gradient(closest-side, transparent 88%, rgba(247, 150, 70, .35) 92%, rgba(250, 190, 120, .25) 95%, transparent 99%);
+}
+/* a faint ॐ in the top right corner */
+.jaap-coverflow-section::before {
+  content: "ॐ"; position: absolute; top: -6px; right: 4%; z-index: 0; pointer-events: none;
+  font-family: 'Noto Serif Devanagari', serif; font-size: clamp(90px, 11vw, 160px); line-height: 1;
+  color: rgba(233, 101, 22, .08);
+}
+.jaap-coverflow-section > .container { position: relative; z-index: 1; }
+.jaap-coverflow-head { text-align: center; }
+.jaap-coverflow-title {
+  display: inline-flex; align-items: center; gap: 16px; margin: 0;
+  font-family: var(--jp-head); font-style: italic; font-weight: 700;
+  font-size: clamp(1.6rem, 2.7vw, 2.2rem); line-height: 1.15; color: #14294F;
+}
+.jaap-coverflow-title em { color: #E96516; }
+.jaap-coverflow-title::before, .jaap-coverflow-title::after {
+  content: ""; flex: none; width: clamp(28px, 6vw, 80px); height: 2px; border-radius: 2px; background: #E96516;
+}
+.jaap-coverflow-sub { margin: 8px auto 0; max-width: 680px; font-size: 1rem; line-height: 1.55; color: var(--jp-text); }
+
+/* the stage: cards sit on top of each other and move to their places */
+.jaap-coverflow-stage {
+  position: relative; margin: 22px auto 0; max-width: 1100px;
+  height: calc(var(--cf-w) * .88 + 34px);
+  touch-action: pan-y; user-select: none; -webkit-user-select: none;
+}
+/* the orbit: a thin saffron curve behind the cards */
+.jaap-coverflow-stage::before {
+  content: ""; position: absolute; left: 4%; right: 4%; top: 18%; height: 120%; z-index: 0; pointer-events: none; border-radius: 50%;
+  border-top: 3px solid rgba(245, 160, 80, .35);
+  box-shadow: inset 0 14px 22px -14px rgba(250, 190, 120, .5);
+}
+.jaap-coverflow-track { position: absolute; inset: 0; z-index: 1; }
+.jaap-coverflow-card {
+  position: absolute; left: 50%; top: 16px; display: block; width: var(--cf-w); aspect-ratio: 440 / 388;
+  overflow: hidden; border-radius: 28px; text-decoration: none; color: #14294F;
+  background: #FFFFFF;
+  border: 3px solid rgba(255, 255, 255, .95);
+  box-shadow: 0 0 0 1px rgba(220, 166, 75, .35), 0 14px 30px rgba(100, 65, 35, .16);
+  transform: translateX(-50%) scale(.6); opacity: 0; z-index: 1;
+  transition: transform .5s ease, opacity .5s ease, box-shadow .5s ease, border-color .5s ease;
+}
+.jaap-coverflow-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 68% 50%; display: block; pointer-events: none; }
+/* glassy shine over the photo */
+.jaap-coverflow-card::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit;
+  background: linear-gradient(155deg, rgba(255, 255, 255, .38) 0%, rgba(255, 255, 255, .08) 26%, transparent 44%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .5), inset 0 2px 10px rgba(255, 255, 255, .4);
+}
+.jaap-coverflow-card[data-pos="0"] {
+  transform: translateX(-50%) scale(1); opacity: 1; z-index: 3;
+  border-color: #F4A14A;
+  box-shadow: 0 0 0 1.5px #FFE0B0, 0 0 22px 4px rgba(247, 140, 50, .5), 0 22px 40px rgba(170, 80, 20, .25);
+}
+.jaap-coverflow-card[data-pos="-1"] { transform: translateX(calc(-50% - var(--cf-off))) scale(.86); opacity: 1; z-index: 2; }
+.jaap-coverflow-card[data-pos="1"]  { transform: translateX(calc(-50% + var(--cf-off))) scale(.86); opacity: 1; z-index: 2; }
+.jaap-coverflow-card[data-pos="-2"] { transform: translateX(calc(-50% - var(--cf-off) * 1.6)) scale(.7); opacity: 0; }
+.jaap-coverflow-card[data-pos="2"]  { transform: translateX(calc(-50% + var(--cf-off) * 1.6)) scale(.7); opacity: 0; }
+.jaap-coverflow-card:focus-visible { outline: 3px solid #E96516; outline-offset: 3px; }
+
+/* the name on bright frosted glass */
+.jaap-coverflow-name {
+  position: absolute; left: 10px; right: 10px; bottom: 10px; z-index: 1;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 11px 10px 11px 16px; border-radius: 18px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .88), rgba(255, 255, 255, .66));
+  -webkit-backdrop-filter: blur(14px) saturate(150%); backdrop-filter: blur(14px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, .95);
+  box-shadow: inset 0 1px 0 #FFFFFF, 0 6px 16px rgba(100, 65, 35, .14);
+  font-family: var(--jp-head); font-size: clamp(1rem, 1.3vw, 1.15rem); font-weight: 700; line-height: 1.25;
+}
+.jaap-coverflow-go {
+  flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%;
+  color: #E96516; background: #FFFFFF; box-shadow: 0 2px 10px rgba(233, 101, 22, .3), inset 0 0 0 1px rgba(233, 101, 22, .15);
+  transition: background .3s, color .3s;
+}
+.jaap-coverflow-go .jp-icon { width: 17px; height: 17px; stroke-width: 3; }
+.jaap-coverflow-active:hover .jaap-coverflow-go { color: #FFFFFF; background: #E96516; }
+
+/* arrows */
+.jaap-coverflow-nav {
+  position: absolute; top: 50%; z-index: 4; display: grid; place-items: center;
+  width: 46px; height: 46px; padding: 0; margin-top: -23px; cursor: pointer;
+  border: 1px solid rgba(233, 101, 22, .2); border-radius: 50%;
+  color: #E96516; background: rgba(255, 255, 255, .96); box-shadow: 0 6px 16px rgba(120, 75, 45, .18), inset 0 1px 0 #FFFFFF;
+  transition: background .2s, color .2s;
+}
+.jaap-coverflow-nav:hover { color: #FFFFFF; background: #E96516; }
+.jaap-coverflow-nav:focus-visible { outline: 2px solid #14294F; outline-offset: 2px; }
+.jaap-coverflow-nav .jp-icon { width: 20px; height: 20px; stroke-width: 3.2; }
+.jaap-coverflow-nav--prev { left: 0; }
+.jaap-coverflow-nav--prev .jp-icon { transform: scaleX(-1); }
+.jaap-coverflow-nav--next { right: 0; }
+
+@media (max-width: 600px) {
+  .jaap-coverflow-section { --cf-w: 66vw; --cf-off: calc(var(--cf-w) * .82); padding: 26px 0 28px; }
+  .jaap-coverflow-title { display: block; }
+  .jaap-coverflow-title::before, .jaap-coverflow-title::after { display: none; }
+  .jaap-coverflow-sub { font-size: .95rem; }
+  .jaap-coverflow-stage { margin-top: 16px; }
+  .jaap-coverflow-card { border-radius: 22px; }
+  .jaap-coverflow-name { left: 8px; right: 8px; bottom: 8px; padding: 9px 8px 9px 12px; border-radius: 14px; font-size: .98rem; }
+  .jaap-coverflow-go { width: 30px; height: 30px; }
+  .jaap-coverflow-nav { width: 36px; height: 36px; margin-top: -18px; }
+  .jaap-coverflow-nav--prev { left: -4px; }
+  .jaap-coverflow-nav--next { right: -4px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .jaap-coverflow-card, .jaap-coverflow-go { transition: none; }
+}
+
 @media (max-width: 1100px) {
   .jp-benefits { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .jp-services { grid-template-columns: repeat(2, minmax(0, 1fr)); }

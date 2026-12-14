@@ -51,6 +51,7 @@
     check: '<path d="M20 10.6A8.4 8.4 0 1 1 15.6 4.4"/><path d="M8.2 11.6l3.2 3.2 8.8-9.6"/>',
     trishul: '<path d="M12 6v15.5"/><path d="M12 2.4l-1.5 3h3z" fill="currentColor"/><path d="M6 4.6c-.3 4.2 1.6 6.9 6 6.9s6.3-2.7 6-6.9"/><path d="M6 4.6 4.9 6.2M6 4.6l1.3 1.3M18 4.6l1.1 1.6M18 4.6l-1.3 1.3"/><path d="M9.6 14.2h4.8"/>',
     arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+    chevron: '<path d="M9 5l7 7-7 7"/>',
     speaker: '<path d="M4 9.5h3.6L12.4 5v14l-4.8-4.5H4z" fill="currentColor"/><path d="M15.6 9a4.2 4.2 0 0 1 0 6M18.2 6.4a7.8 7.8 0 0 1 0 11.2"/>',
     stop: '<rect x="6.5" y="6.5" width="11" height="11" rx="1.6" fill="currentColor"/>',
     plus: '<path d="M12 5v14M5 12h14"/>'
@@ -437,6 +438,107 @@
     });
   }
 
+  /* "Other Jap & Paath Anushthan": the other live Jaap & Paath pages in a centre-focused carousel.
+     The middle card is the large one; arrows, swipe or drag bring the next one to the middle,
+     round and round. Clicking a side card brings it to the middle, the middle card opens its page. */
+  function renderOthers(j, items) {
+    fill('jp-others', function (box) {
+      var others = items.filter(function (x) {
+        return x && x.show !== false && str(x.slug) && x.slug !== j.slug && isMedia(x.heroImage);
+      });
+      if (others.length < 3) return false;
+      var wrap = el('div', 'container');
+      var head = el('div', 'jaap-coverflow-head');
+      var h = el('h2', 'jaap-coverflow-title');
+      h.id = 'jp-others-title';
+      var words = el('span');
+      words.appendChild(document.createTextNode('Other '));
+      words.appendChild(el('em', null, 'Jap & Paath'));
+      words.appendChild(document.createTextNode(' Anushthan'));
+      h.appendChild(words);
+      head.appendChild(h);
+      head.appendChild(el('p', 'jaap-coverflow-sub', 'Explore a range of sacred Jap and Paath services for peace, protection and spiritual well-being.'));
+      wrap.appendChild(head);
+
+      var stage = el('div', 'jaap-coverflow-stage');
+      stage.setAttribute('role', 'region');
+      stage.setAttribute('aria-roledescription', 'carousel');
+      stage.setAttribute('aria-label', 'Other Jap and Paath services');
+      var track = el('div', 'jaap-coverflow-track');
+      var cards = others.map(function (x) {
+        var a = el('a', 'jaap-coverflow-card');
+        a.href = itemSlug('jaap', x.slug);
+        var img = image(x.heroImage, str(x.heroImageAlt) || str(x.name));
+        img.sizes = '(max-width: 600px) 80vw, 440px';
+        img.draggable = false;
+        a.appendChild(img);
+        var bar = el('span', 'jaap-coverflow-name');
+        bar.appendChild(el('span', null, str(x.name)));
+        var go = el('span', 'jaap-coverflow-go');
+        go.appendChild(icon('chevron'));
+        bar.appendChild(go);
+        a.appendChild(bar);
+        track.appendChild(a);
+        return a;
+      });
+      stage.appendChild(track);
+      var prev = el('button', 'jaap-coverflow-nav jaap-coverflow-nav--prev');
+      prev.type = 'button';
+      prev.setAttribute('aria-label', 'Previous service');
+      prev.appendChild(icon('chevron'));
+      var next = el('button', 'jaap-coverflow-nav jaap-coverflow-nav--next');
+      next.type = 'button';
+      next.setAttribute('aria-label', 'Next service');
+      next.appendChild(icon('chevron'));
+      stage.appendChild(prev);
+      stage.appendChild(next);
+      wrap.appendChild(stage);
+      box.appendChild(wrap);
+
+      var n = cards.length, active = 0;
+      /* each card's place relative to the middle one: 0 middle, -1 / 1 sides, the rest wait behind */
+      function place() {
+        cards.forEach(function (c, i) {
+          var d = (i - active + n) % n;
+          if (d > n / 2) d -= n;
+          c.setAttribute('data-pos', Math.abs(d) > 2 ? 'far' : String(d));
+          c.classList.toggle('jaap-coverflow-active', d === 0);
+          c.setAttribute('aria-hidden', d === 0 ? 'false' : 'true');
+          c.tabIndex = d === 0 ? 0 : -1;
+        });
+      }
+      function move(by) { active = (active + by + n) % n; place(); }
+      prev.addEventListener('click', function () { move(-1); });
+      next.addEventListener('click', function () { move(1); });
+      cards.forEach(function (c, i) {
+        c.addEventListener('click', function (e) {
+          if (dragged) { e.preventDefault(); return; }
+          if (i !== active) { e.preventDefault(); active = i; place(); }
+        });
+      });
+      stage.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowLeft') { move(-1); e.preventDefault(); }
+        if (e.key === 'ArrowRight') { move(1); e.preventDefault(); }
+      });
+      /* swipe on phones, drag with the mouse */
+      var startX = null, dragged = false;
+      stage.addEventListener('pointerdown', function (e) { startX = e.clientX; dragged = false; });
+      stage.addEventListener('pointermove', function (e) {
+        if (startX !== null && Math.abs(e.clientX - startX) > 10) dragged = true;
+      });
+      var end = function (e) {
+        if (startX === null) return;
+        var dx = e.clientX - startX;
+        startX = null;
+        if (Math.abs(dx) > 40) move(dx < 0 ? 1 : -1);
+        setTimeout(function () { dragged = false; }, 0);
+      };
+      stage.addEventListener('pointerup', end);
+      stage.addEventListener('pointercancel', function () { startX = null; });
+      place();
+    });
+  }
+
   function renderCta(j) {
     fill('jp-cta', function (box) {
       if (!str(j.ctaTitle) && !str(j.ctaText)) return false;
@@ -495,6 +597,7 @@
     renderServices(j);
     renderBooking(j);
     renderFaq(j);
+    renderOthers(j, list(data.items));
     renderCta(j);
   }
 
