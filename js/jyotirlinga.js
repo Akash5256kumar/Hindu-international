@@ -175,6 +175,7 @@
       var img = image(j.heroImage, j.heroImageAlt, true);
       if (img) { img.setAttribute('fetchpriority', 'high'); media.appendChild(img); }
       box.appendChild(media);
+      if (img && window.vpsHeroInk) window.vpsHeroInk(box, img);   // text colour that suits the photo (laptops)
 
       var inner = el('div', 'container jl-hero__inner');
 

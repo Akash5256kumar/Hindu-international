@@ -246,6 +246,7 @@
         var media = el('div', 'jp-hero__media');
         media.appendChild(img);
         box.appendChild(media);
+        if (window.vpsHeroInk) window.vpsHeroInk(box, img);   // text colour that suits the photo (laptops)
       }
       var inner = el('div', 'container jp-hero__inner');
       var text = el('div', 'jp-hero__text');

@@ -1,0 +1,36 @@
+/* =====================================================================
+   Full-picture banners, as on the Tithi & Vrat pages — laptops only (js/hero-ink.js)
+   Jaap & Paath (.jp-hero) and Jyotirlinga (.jl-hero) pages, when the picture is
+   banner-shaped: it fills the whole band at its own shape (clear, no fade, nothing
+   cut) and the text sits on it in colours that suit its left side.
+   ===================================================================== */
+@media (min-width: 901px) {
+  .hero-ink--photo { min-height: min(calc(100vw * var(--ink-ratio)), 640px); background: none; }
+  .hero-ink--photo .jp-hero__media, .hero-ink--photo .jl-hero__media { left: 0; width: 100%; }
+  .hero-ink--photo .jp-hero__media img, .hero-ink--photo .jl-hero__media img {
+    object-position: center center;
+    -webkit-mask-image: none; mask-image: none;
+  }
+
+  /* each line: navy on light spots, cream on dark ones, with a halo for mixed ones */
+  .hero-ink--photo .ink-navy {
+    color: #0B2545;
+    text-shadow: 0 0 2px rgba(255, 248, 238, .95), 0 0 10px rgba(255, 248, 238, .8), 0 0 22px rgba(255, 248, 238, .55);
+  }
+  .hero-ink--photo .ink-cream {
+    color: #FFF6E8;
+    text-shadow: 0 0 2px rgba(0, 0, 0, .6), 0 2px 12px rgba(0, 0, 0, .6), 0 0 24px rgba(0, 0, 0, .35);
+  }
+  .hero-ink--photo .jp-hero__sub, .hero-ink--photo .jp-hero__lead,
+  .hero-ink--photo .jl-hero__sub, .hero-ink--photo .jl-hero__text { font-weight: 600; }
+  /* premium touch: headings on dark spots in glowing ivory-to-gold, subtitles in soft gold */
+  .hero-ink--photo .jp-hero__title.ink-cream, .hero-ink--photo .jl-hero__title.ink-cream {
+    color: transparent; text-shadow: none;
+    background: linear-gradient(180deg, #FFFBEF 0%, #FFE7B0 52%, #F3BE57 100%);
+    -webkit-background-clip: text; background-clip: text;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, .55)) drop-shadow(0 0 16px rgba(0, 0, 0, .35));
+  }
+  .hero-ink--photo .jp-hero__sub.ink-cream, .hero-ink--photo .jl-hero__sub.ink-cream { color: #FFD98E; }
+  /* headings on light spots in deep royal navy */
+  .hero-ink--photo .jp-hero__title.ink-navy, .hero-ink--photo .jl-hero__title.ink-navy { color: #081A3D; }
+}
