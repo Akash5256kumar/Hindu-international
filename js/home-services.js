@@ -68,26 +68,59 @@
     });
     if (cards.length) {
       track.textContent = '';
-      cards.forEach(function (c, i) {
-        /* phones fill two columns of two: this order keeps each group of four row by row (1 2 / 3 4) */
-        c.style.setProperty('--hs-order', i - (i % 4) + [0, 2, 1, 3][i % 4]);
-        track.appendChild(c);
-      });
+      cards.forEach(function (c) { track.appendChild(c); });
     }
   }
 
-  /* ---------- 2. Arrows: one view at a time, round and round ----------
-     One view = four cards: a row of four on laptops, two columns of two on phones. */
-  function go(dir) {
-    var max = viewport.scrollWidth - viewport.clientWidth;
-    var all = track.children;
-    if (max < 2 || all.length < 5) return;
-    var step = all[4].offsetLeft - all[0].offsetLeft;
-    var to = viewport.scrollLeft + dir * step;
-    if (dir > 0 && viewport.scrollLeft >= max - 2) to = 0;        // after the last view, back to the start
-    if (dir < 0 && viewport.scrollLeft <= 2) to = max;            // before the first, to the end
-    viewport.scrollTo({ left: to, behavior: 'smooth' });
+  /* ---------- 2. Endless rotation, four cards at a time ----------
+     One view = four cards: a row of four on laptops, two columns of two on phones.
+     One view of cards always waits on each side; when the cards come to rest, cards that
+     went out of view on one side move to the other, so the row never reaches an end. */
+  var VIEW = 4;
+  var all = track.children;
+
+  /* phones fill two columns of two: this order keeps each group of four row by row (1 2 / 3 4) */
+  function renumber() {
+    for (var i = 0; i < all.length; i++) all[i].style.setProperty('--hs-order', i - (i % 4) + [0, 2, 1, 3][i % 4]);
   }
+  function step() { return all[VIEW].offsetLeft - all[0].offsetLeft; }
+
+  /* bring the row back to "one view in", turning the cards that passed by round */
+  function settle() {
+    var d = step();
+    if (!d) return;
+    var views = Math.round(viewport.scrollLeft / d) - 1;
+    if (!views) return;
+    var n = Math.abs(views) * VIEW;
+    for (var k = 0; k < n; k++) {
+      if (views > 0) track.appendChild(all[0]);
+      else track.insertBefore(all[all.length - 1], all[0]);
+    }
+    renumber();
+    viewport.style.scrollSnapType = 'none';     // jump without the snap pulling it
+    viewport.scrollLeft -= views * d;
+    viewport.style.scrollSnapType = '';
+  }
+
+  var endless = all.length >= VIEW * 3;
+  if (endless) {
+    for (var k = 0; k < VIEW; k++) track.insertBefore(all[all.length - 1], all[0]);   // the view before the first
+  }
+  renumber();
+  if (!endless) {
+    [].forEach.call(section.querySelectorAll('.hi-services-nav'), function (b) { b.hidden = true; });
+    return;
+  }
+  var start = function () { viewport.style.scrollSnapType = 'none'; viewport.scrollLeft = step(); viewport.style.scrollSnapType = ''; };
+  start();
+  window.addEventListener('load', start, { once: true });       // photos and fonts may change the widths
+  window.addEventListener('resize', function () { viewport.scrollLeft = step(); });
+
+  var timer = null;
+  var rest = function () { clearTimeout(timer); timer = setTimeout(settle, 140); };
+  viewport.addEventListener('scroll', rest, { passive: true });
+
+  function go(dir) { viewport.scrollBy({ left: dir * step(), behavior: 'smooth' }); }
   section.querySelector('.hi-services-nav--next').addEventListener('click', function () { go(1); });
   section.querySelector('.hi-services-nav--prev').addEventListener('click', function () { go(-1); });
 })();
