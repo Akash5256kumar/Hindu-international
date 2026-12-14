@@ -243,8 +243,11 @@
         var mt = lines(el('p', 'jp-mantra__text'), j.jaapMantra);
         mt.lang = 'sa';
         card.appendChild(mt);
-        paras(card, j.jaapMantraNote, 'jp-mantra__note');
-        wrap.appendChild(card);
+        /* the explanation sits under the box, in small text */
+        var side = el('div', 'jp-mantra-side');
+        side.appendChild(card);
+        paras(side, j.jaapMantraNote, 'jp-mantra__note');
+        wrap.appendChild(side);
       }
       box.appendChild(wrap);
     });

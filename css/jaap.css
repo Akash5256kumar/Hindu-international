@@ -133,7 +133,7 @@
 }
 .jp-mantra__title { position: relative; margin: 0; font-family: var(--jp-head); font-size: 1.3rem; font-weight: 700; line-height: 1.3; color: var(--jp-ink); }
 .jp-mantra__title + .jp-mantra__text { margin-top: 14px; }
-.jp-mantra__note { position: relative; margin: 14px 0 0; font-size: .95rem; line-height: 1.6; color: var(--jp-text); }
+.jp-mantra__note { margin: 12px 6px 0; text-align: center; font-size: .86rem; font-style: italic; line-height: 1.55; color: var(--jp-soft); }
 .jp-verse { margin: 16px 0 0; font-family: 'Noto Serif Devanagari', serif; font-weight: 500; font-size: 1.2rem; line-height: 1.6; color: #A23C0B; }
 .jp-benefit p strong { display: block; font-weight: 700; color: var(--jp-ink); }
 
@@ -264,7 +264,7 @@
   .jp-hero__inner { padding-top: 6px; padding-bottom: 8px; }
   .jp-hero__text { margin-left: 0; max-width: 640px; }
   .jp-about { grid-template-columns: 1fr; gap: 24px; }
-  .jp-mantra { max-width: 440px; width: 100%; margin: 0 auto; }
+  .jp-mantra-side { max-width: 440px; width: 100%; margin: 0 auto; }
   .jp-steps { display: grid; grid-template-columns: 1fr 1fr; gap: 26px 10px; }
   .jp-step__arrow { display: none; }
   .jp-faq { grid-template-columns: 1fr; }
