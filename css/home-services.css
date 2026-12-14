@@ -13,14 +13,27 @@
   overflow: hidden;
   padding: 44px 0 46px;
   background:
+    /* thin gold lines at the top and bottom of the section */
+    linear-gradient(90deg, transparent 4%, rgba(212, 160, 70, .55) 30%, rgba(212, 160, 70, .55) 70%, transparent 96%) top / 100% 1px no-repeat,
+    linear-gradient(90deg, transparent 4%, rgba(212, 160, 70, .55) 30%, rgba(212, 160, 70, .55) 70%, transparent 96%) bottom / 100% 1px no-repeat,
+    linear-gradient(180deg, #FFF4EA 0%, #FFF8F2 100%);
+}
+/* the peach and pink glows drift very slowly, like lamp light */
+.hi-services-glow {
+  position: absolute; inset: -8%; z-index: 0; pointer-events: none;
+  background:
     radial-gradient(30% 75% at 0% 0%, rgba(247, 170, 96, .7), transparent 72%),
     radial-gradient(46% 90% at 8% 0%, rgba(249, 210, 150, .75), transparent 72%),
     radial-gradient(26% 70% at 100% 0%, rgba(240, 150, 150, .6), transparent 72%),
     radial-gradient(42% 90% at 92% 0%, rgba(248, 205, 215, .9), transparent 72%),
     radial-gradient(40% 60% at 0% 100%, rgba(252, 220, 200, .7), transparent 72%),
     radial-gradient(40% 60% at 100% 100%, rgba(250, 214, 224, .7), transparent 72%),
-    radial-gradient(60% 70% at 50% 45%, rgba(255, 252, 247, .95), transparent 80%),
-    linear-gradient(180deg, #FFF4EA 0%, #FFF8F2 100%);
+    radial-gradient(60% 70% at 50% 45%, rgba(255, 252, 247, .35), transparent 80%);
+  animation: hs-glow 16s ease-in-out infinite alternate;
+}
+@keyframes hs-glow {
+  from { transform: translate(-2%, -1%) scale(1); }
+  to   { transform: translate(2%, 2%) scale(1.05); }
 }
 
 /* soft peach and pink light curves in the top corners, as in the reference */
@@ -83,14 +96,21 @@
   position: relative; display: block; flex: 0 0 calc((100% - 3 * var(--hs-gap)) / 4);
   aspect-ratio: 215 / 238; overflow: hidden; border-radius: 22px; scroll-snap-align: start;
   background: rgba(255, 255, 255, .12);
-  border: 1px solid rgba(255, 255, 255, .65);
-  box-shadow: 0 8px 24px rgba(120, 75, 45, .10);
+  box-shadow: 0 10px 26px rgba(196, 120, 40, .18), 0 2px 6px rgba(120, 75, 45, .08);
   text-decoration: none; color: var(--hs-navy);
-  transition: transform .25s ease, box-shadow .25s ease;
+  transition: transform .35s ease, box-shadow .35s ease;
 }
-.hi-service-card:hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(120, 75, 45, .16); }
+/* a thin gold border, drawn over the photo */
+.hi-service-card::after {
+  content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; border-radius: inherit; padding: 1.5px;
+  background: linear-gradient(140deg, #F8DE95, #D39A3C 38%, #FCEBBE 58%, #C9862B 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+}
+.hi-service-card:hover { transform: translateY(-6px); box-shadow: 0 20px 38px rgba(214, 120, 40, .28), 0 4px 10px rgba(120, 75, 45, .1); }
 .hi-service-card:focus-visible { outline: 2px solid var(--hs-orange); outline-offset: 3px; }
-.hi-service-card__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
+.hi-service-card__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; transition: transform .8s ease; }
+.hi-service-card:hover .hi-service-card__img { transform: scale(1.07); }
 
 /* the frosted-glass name panel */
 .hi-service-glass {
@@ -103,15 +123,29 @@
   border-top: 1px solid rgba(255, 255, 255, .7);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .55);
   border-radius: 0 0 21px 21px;
+  overflow: hidden;
+}
+/* a line of light runs over the glass on hover */
+.hi-service-glass::after {
+  content: ""; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%; pointer-events: none;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .8), transparent);
+  transform: skewX(-18deg); opacity: 0;
+}
+.hi-service-card:hover .hi-service-glass::after { animation: hs-shine .9s ease forwards; }
+@keyframes hs-shine {
+  from { left: -60%; opacity: 1; }
+  to   { left: 130%; opacity: 1; }
 }
 .hi-service-glass__name {
-  font-family: var(--font-sans); font-size: clamp(.92rem, 1.15vw, 1.04rem); font-weight: 700; line-height: 1.25; color: var(--hs-navy);
+  position: relative; z-index: 1; font-family: var(--font-serif); font-size: clamp(1rem, 1.25vw, 1.15rem); font-weight: 700; line-height: 1.25; color: var(--hs-navy);
 }
 .hi-service-glass__go {
   flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%;
-  color: var(--hs-orange); background: rgba(255, 255, 255, .92);
+  position: relative; z-index: 1; color: var(--hs-orange); background: rgba(255, 255, 255, .92);
   box-shadow: 0 2px 8px rgba(233, 101, 22, .22);
+  transition: background .3s, color .3s;
 }
+.hi-service-card:hover .hi-service-glass__go { color: #FFFFFF; background: var(--hs-orange); }
 .hi-service-glass__go svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 
 /* ---------- Tablet ---------- */
@@ -136,11 +170,12 @@
   .hi-services-nav { position: static; margin: 0; width: 36px; height: 36px; }
   .hi-service-card { order: var(--hs-order, 0); aspect-ratio: 183 / 214; border-radius: 18px; }
   .hi-service-glass { min-height: 36%; padding: 9px 8px 9px 11px; gap: 6px; border-radius: 0 0 17px 17px; }
-  .hi-service-glass__name { font-size: .9rem; }
+  .hi-service-glass__name { font-size: .95rem; }
   .hi-service-glass__go { width: 26px; height: 26px; }
   .hi-service-glass__go svg { width: 13px; height: 13px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hi-service-card { transition: none; }
+  .hi-service-card, .hi-service-card__img { transition: none; }
+  .hi-services-glow, .hi-service-card:hover .hi-service-glass::after { animation: none; }
 }
