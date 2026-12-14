@@ -111,7 +111,7 @@
     btn.addEventListener('click', function () {
       if (btn.classList.contains('is-playing')) { synth.cancel(); label(false); return; }
       synth.cancel();
-      var say = new window.SpeechSynthesisUtterance(str(text).replace(/[।॥]/g, ', '));
+      var say = new window.SpeechSynthesisUtterance(str(text).replace(/[।॥]/g, ', ').replace(/\n/g, ' '));
       var voice = hindiVoice();
       try { if (voice) say.voice = voice; } catch (e) { /* the language alone is enough */ }
       say.lang = voice ? voice.lang : 'hi-IN';
@@ -285,7 +285,7 @@
         var mt = lines(el('p', 'jp-mantra__text'), j.jaapMantra);
         mt.lang = 'sa';
         card.appendChild(mt);
-        addListenButton(card, j.jaapMantra);
+        addListenButton(card, str(j.jaapMantraSpeech) || j.jaapMantra);
         /* the explanation sits under the box, in small text */
         var side = el('div', 'jp-mantra-side');
         side.appendChild(card);

@@ -73,7 +73,7 @@ function route_image(string $path): string
    hidden from the start and removed once the page has loaded, and the
    design they see is the one JavaScript draws, as before.
    --------------------------------------------------------------------- */
-const ROUTE_SKIP = '~^(show|status|design|slug|number|icon|vrat|tone|styles|upcomingRows|bannerSlides|places?Note|rulesNoteItalic|show[A-Z].*|seo[A-Z].*|.*(Image|Img|Alt|Link|Button|Icon|Focus|Accent|Mobile|Color|Font|Size)|image|link)$~';
+const ROUTE_SKIP = '~^(show|status|design|slug|number|icon|vrat|tone|styles|upcomingRows|bannerSlides|places?Note|rulesNoteItalic|jaapMantraSpeech|show[A-Z].*|seo[A-Z].*|.*(Image|Img|Alt|Link|Button|Icon|Focus|Accent|Mobile|Color|Font|Size)|image|link)$~';
 
 function route_esc(string $s): string
 {

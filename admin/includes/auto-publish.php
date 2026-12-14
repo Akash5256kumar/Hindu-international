@@ -104,6 +104,16 @@ function vps_jaap_text_from_defaults(array $d, string $slug, array $keys): array
 
 function vps_auto_publish_patch(string $id): ?callable
 {
+    if ($id === 'jaap-speech-20261214') {
+        /* The listen button's own text for each mantra (long words split, ः as ह); the mantra shown stays as it is */
+        return static function (array $d): array {
+            foreach (['mahamrityunjay-jaap', 'sundarkand-path', 'durga-saptashati-path', 'hanuman-chalisa-path', 'rudrabhishek',
+                'vishnu-sahasranama-path', 'bhagavad-gita-path', 'gayatri-mantra-jaap', 'navarna-mantra-jaap', 'akhand-ramayana-path'] as $slug) {
+                $d = vps_jaap_text_from_defaults($d, $slug, ['jaapMantraSpeech']);
+            }
+            return $d;
+        };
+    }
     if ($id === 'jaap-akhand-20261214') {
         /* The owner's Akhand Ramayana Path text, word for word; the mantra's source line (Gayatri)
            and other name (Navarna) come back at the end of their Meaning sections */

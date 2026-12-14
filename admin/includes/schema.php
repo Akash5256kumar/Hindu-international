@@ -764,6 +764,7 @@ $schema = [
                     ['key' => 'jaapIntroText', 'label' => 'About section — text (use a blank line to separate paragraphs)', 'type' => 'textarea', 'rows' => 5, 'max' => 3000],
                     ['key' => 'jaapMantraTitle', 'label' => 'Mantra box — heading', 'type' => 'text', 'max' => 100, 'help' => 'e.g. Mahamrityunjaya Mantra. Leave empty for no heading.'],
                     ['key' => 'jaapMantra', 'label' => 'Mantra box (Sanskrit) — shown under the ॐ', 'type' => 'textarea', 'rows' => 5, 'max' => 600, 'help' => 'Press Enter between lines. If the mantra starts with ॐ, the large ॐ on top is not repeated. Leave empty to hide the box.'],
+                    ['key' => 'jaapMantraSpeech', 'label' => 'Mantra box — text for the listen button (optional, not shown)', 'type' => 'textarea', 'rows' => 3, 'max' => 800, 'help' => 'The speaker button reads this aloud. Long Sanskrit words split into parts (भूत भव्य) and ः written as ह help the voice say them clearly. Empty = it reads the mantra as shown.'],
                     ['key' => 'jaapMantraNote', 'label' => 'Mantra box — explanation under the mantra (blank line = new paragraph)', 'type' => 'textarea', 'rows' => 3, 'max' => 1200],
 
                     ['key' => 'jaapArticle', 'label' => 'Article sections (meaning, vidhi, samagri …)', 'type' => 'list', 'min' => 0, 'max' => 16, 'itemLabel' => 'Section', 'titleField' => 'title', 'help' => 'Shown in this order, each before or after the benefit cards. Empty parts are not shown.', 'fields' => [
