@@ -131,6 +131,17 @@
   font-family: 'Noto Serif Devanagari', serif; font-weight: 500;
   font-size: 1.2rem; line-height: 1.6; color: #A23C0B;
 }
+.jp-mantra__speak {
+  position: absolute; top: 8px; right: 8px; z-index: 2; display: grid; place-items: center;
+  width: 30px; height: 30px; padding: 0; border: 1px solid #F1D4AE; border-radius: 50%; cursor: pointer;
+  color: var(--jp-orange); background: rgba(255, 255, 255, .85); box-shadow: 0 2px 8px rgba(196, 120, 40, .15);
+  transition: background .2s, color .2s;
+}
+.jp-mantra__speak:hover, .jp-mantra__speak.is-playing { color: #FFFFFF; background: var(--jp-orange); border-color: var(--jp-orange); }
+.jp-mantra__speak:focus-visible { outline: 2px solid var(--jp-ink); outline-offset: 2px; }
+.jp-mantra__speak .jp-icon { width: 16px; height: 16px; stroke-width: 1.9; }
+.jp-mantra__speak[hidden] { display: none; }
+.jp-mantra:has(.jp-mantra__speak:not([hidden])) .jp-mantra__title { padding: 0 28px; }
 .jp-mantra__title { position: relative; margin: 0; font-family: var(--jp-head); font-size: 1.3rem; font-weight: 700; line-height: 1.3; color: var(--jp-ink); }
 .jp-mantra__title + .jp-mantra__text { margin-top: 14px; }
 .jp-mantra__note { margin: 12px 6px 0; text-align: center; font-size: .86rem; font-style: italic; line-height: 1.55; color: var(--jp-soft); }

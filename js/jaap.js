@@ -51,6 +51,8 @@
     check: '<path d="M20 10.6A8.4 8.4 0 1 1 15.6 4.4"/><path d="M8.2 11.6l3.2 3.2 8.8-9.6"/>',
     trishul: '<path d="M12 6v15.5"/><path d="M12 2.4l-1.5 3h3z" fill="currentColor"/><path d="M6 4.6c-.3 4.2 1.6 6.9 6 6.9s6.3-2.7 6-6.9"/><path d="M6 4.6 4.9 6.2M6 4.6l1.3 1.3M18 4.6l1.1 1.6M18 4.6l-1.3 1.3"/><path d="M9.6 14.2h4.8"/>',
     arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+    speaker: '<path d="M4 9.5h3.6L12.4 5v14l-4.8-4.5H4z" fill="currentColor"/><path d="M15.6 9a4.2 4.2 0 0 1 0 6M18.2 6.4a7.8 7.8 0 0 1 0 11.2"/>',
+    stop: '<rect x="6.5" y="6.5" width="11" height="11" rx="1.6" fill="currentColor"/>',
     plus: '<path d="M12 5v14M5 12h14"/>'
   };
   function icon(name) {
@@ -82,6 +84,46 @@
     });
     return node;
   }
+  /* Listen to the mantra: the browser reads it aloud in its Hindi voice (Google's voice in Chrome).
+     The button shows only where such a voice exists. */
+  function hindiVoice() {
+    var voices = window.speechSynthesis.getVoices();
+    var hi = voices.filter(function (v) { return /^hi([-_]|$)/i.test(v.lang); });
+    return hi.filter(function (v) { return /google/i.test(v.name); })[0] || hi[0] || null;
+  }
+  function addListenButton(card, text) {
+    if (!('speechSynthesis' in window) || !window.SpeechSynthesisUtterance || !str(text)) return;
+    var synth = window.speechSynthesis;
+    var btn = el('button', 'jp-mantra__speak');
+    btn.type = 'button';
+    btn.hidden = true;
+    var label = function (on) {
+      btn.setAttribute('aria-label', on ? 'Stop the mantra' : 'Listen to the mantra');
+      btn.title = on ? 'Stop' : 'Listen';
+      btn.textContent = '';
+      btn.appendChild(icon(on ? 'stop' : 'speaker'));
+      btn.classList.toggle('is-playing', on);
+    };
+    label(false);
+    var show = function () { if (hindiVoice()) btn.hidden = false; };
+    show();
+    if (synth.addEventListener) synth.addEventListener('voiceschanged', show);
+    btn.addEventListener('click', function () {
+      if (btn.classList.contains('is-playing')) { synth.cancel(); label(false); return; }
+      synth.cancel();
+      var say = new window.SpeechSynthesisUtterance(str(text).replace(/[।॥]/g, ', '));
+      var voice = hindiVoice();
+      try { if (voice) say.voice = voice; } catch (e) { /* the language alone is enough */ }
+      say.lang = voice ? voice.lang : 'hi-IN';
+      say.rate = 0.8;
+      say.onend = say.onerror = function () { label(false); };
+      label(true);
+      synth.speak(say);
+    });
+    window.addEventListener('pagehide', function () { synth.cancel(); });
+    card.appendChild(btn);
+  }
+
   /* "Name: text" → the name in bold */
   function named(node, text) {
     var at = text.indexOf(': ');
@@ -243,6 +285,7 @@
         var mt = lines(el('p', 'jp-mantra__text'), j.jaapMantra);
         mt.lang = 'sa';
         card.appendChild(mt);
+        addListenButton(card, j.jaapMantra);
         /* the explanation sits under the box, in small text */
         var side = el('div', 'jp-mantra-side');
         side.appendChild(card);
