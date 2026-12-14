@@ -133,6 +133,9 @@
 }
 .jp-mantra__title { position: relative; margin: 0; font-family: var(--jp-head); font-size: 1.3rem; font-weight: 700; line-height: 1.3; color: var(--jp-ink); }
 .jp-mantra__title + .jp-mantra__text { margin-top: 14px; }
+.jp-mantra__note { position: relative; margin: 14px 0 0; font-size: .95rem; line-height: 1.6; color: var(--jp-text); }
+.jp-verse { margin: 16px 0 0; font-family: 'Noto Serif Devanagari', serif; font-weight: 500; font-size: 1.2rem; line-height: 1.6; color: #A23C0B; }
+.jp-benefit p strong { display: block; font-weight: 700; color: var(--jp-ink); }
 
 /* Article sections: heading with the trishul line, paragraphs, lotus points, a closing note */
 .jp-article { display: grid; gap: 34px; }
@@ -148,7 +151,7 @@
 /* =====================================================================
    3. Benefits — six cards with orange round icons
    ===================================================================== */
-.jp-benefits { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; margin: 18px 0 0; padding: 0; list-style: none; }
+.jp-benefits { display: grid; grid-template-columns: repeat(var(--cols, 6), minmax(0, 1fr)); gap: 12px; margin: 18px 0 0; padding: 0; list-style: none; }
 .jp-benefit {
   display: flex; flex-direction: column; align-items: center; text-align: center;
   padding: 20px 16px 22px; background: #FFFFFF;

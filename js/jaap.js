@@ -82,6 +82,27 @@
     });
     return node;
   }
+  /* "Name: text" → the name in bold */
+  function named(node, text) {
+    var at = text.indexOf(': ');
+    if (at > 0 && at < 60) {
+      node.appendChild(el('strong', null, text.slice(0, at + 1)));
+      node.appendChild(document.createTextNode(text.slice(at + 1)));
+    } else {
+      node.textContent = text;
+    }
+    return node;
+  }
+  /* Paragraphs separated by a blank line; a line in Devanagari is shown as a verse */
+  function paras(node, text, cls) {
+    str(text).split(/\n\s*\n/).forEach(function (para) {
+      para = para.trim();
+      if (!para) return;
+      var p = lines(el('p', /[\u0900-\u097F]/.test(para) ? 'jp-verse' : cls), para);
+      if (p.className === 'jp-verse') p.lang = 'sa';
+      node.appendChild(p);
+    });
+  }
   /* line — trishul — line */
   function rule() {
     var d = el('div', 'jp-rule');
@@ -222,6 +243,7 @@
         var mt = lines(el('p', 'jp-mantra__text'), j.jaapMantra);
         mt.lang = 'sa';
         card.appendChild(mt);
+        paras(card, j.jaapMantraNote, 'jp-mantra__note');
         wrap.appendChild(card);
       }
       box.appendChild(wrap);
@@ -237,12 +259,14 @@
       if (str(j.jaapBenefitsIntro)) wrap.appendChild(lines(el('p', 'jp-lead'), j.jaapBenefitsIntro));
       var grid = el('ul', 'jp-benefits');
       grid.setAttribute('role', 'list');
+      /* six in a row; seven or eight sit in two even rows of four */
+      grid.style.setProperty('--cols', items.length <= 6 ? Math.max(items.length, 3) : 4);
       items.forEach(function (x) {
         var li = el('li', 'jp-benefit');
         var ic = el('span', 'jp-benefit__icon');
         ic.appendChild(icon(str(x.icon)));
         li.appendChild(ic);
-        li.appendChild(el('p', null, str(x.text)));
+        li.appendChild(named(el('p'), str(x.text)));
         grid.appendChild(li);
       });
       wrap.appendChild(grid);
@@ -263,9 +287,7 @@
       parts.forEach(function (x) {
         var part = el('div', 'jp-article__part');
         if (str(x.title)) part.appendChild(headWithRule(str(x.title)));
-        str(x.text).split(/\n\s*\n/).forEach(function (para) {
-          if (para.trim()) part.appendChild(lines(el('p', 'jp-lead'), para.trim()));
-        });
+        paras(part, x.text, 'jp-lead');
         var points = str(x.points).split('\n').map(function (p) { return p.trim(); }).filter(Boolean);
         if (points.length) {
           var ul = el('ul', 'jp-points' + (points.length > 5 ? ' jp-points--two' : ''));
@@ -273,20 +295,12 @@
           points.forEach(function (p) {
             var li = el('li', 'jp-point');
             li.appendChild(icon('lotus'));
-            var span = el('span');
-            var at = p.indexOf(': ');
-            if (at > 0 && at < 60) {
-              span.appendChild(el('strong', null, p.slice(0, at + 1)));
-              span.appendChild(document.createTextNode(p.slice(at + 1)));
-            } else {
-              span.textContent = p;
-            }
-            li.appendChild(span);
+            li.appendChild(named(el('span'), p));
             ul.appendChild(li);
           });
           part.appendChild(ul);
         }
-        if (str(x.note)) part.appendChild(el('p', 'jp-note', str(x.note)));
+        paras(part, x.note, 'jp-lead');
         wrap.appendChild(part);
       });
       box.appendChild(wrap);

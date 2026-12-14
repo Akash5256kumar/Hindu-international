@@ -104,6 +104,22 @@ function vps_jaap_text_from_defaults(array $d, string $slug, array $keys): array
 
 function vps_auto_publish_patch(string $id): ?callable
 {
+    if ($id === 'jaap-eight-20261214') {
+        /* The owner's full text for eight Jaap & Paath pages, word for word from her documents */
+        return static function (array $d): array {
+            $text = ['heroTitle', 'heroSubtitle', 'heroText', 'jaapIntroHeading', 'jaapIntroText', 'jaapMantraTitle',
+                'jaapMantra', 'jaapMantraNote', 'jaapArticle', 'jaapBenefitsTitle', 'jaapBenefitsIntro', 'jaapBenefits',
+                'jaapBenefitsNote', 'ctaText'];
+            foreach (['sundarkand-path', 'durga-saptashati-path', 'hanuman-chalisa-path', 'rudrabhishek',
+                'vishnu-sahasranama-path'] as $slug) {
+                $d = vps_jaap_text_from_defaults($d, $slug, array_merge($text, ['ctaTitle']));
+            }
+            foreach (['bhagavad-gita-path', 'gayatri-mantra-jaap', 'navarna-mantra-jaap'] as $slug) {
+                $d = vps_jaap_text_from_defaults($d, $slug, $text);   // these keep their banner heading
+            }
+            return $d;
+        };
+    }
     if ($id === 'jaap-mahamrityunjay-20261213b') {
         /* Mahamrityunjaya Jaap: mantra source, word-by-word meaning, chant counts and mala, and one
            spelling ("Mahamrityunjaya") in the page's buttons, headings and SEO texts */
