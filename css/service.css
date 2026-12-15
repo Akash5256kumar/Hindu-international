@@ -300,6 +300,13 @@
 .sd-v2 .sd-place__loc ~ .sd-place__btn, .sd-v2 .sd-place__text ~ .sd-place__btn { margin-top: auto; }
 .sd-v2 .sd-place__body > :nth-last-child(2) { margin-bottom: 14px; }
 .sd-v2 .sd-place__body .sd-place__text { font-size: .88rem; color: var(--muted); }
+/* a card that opens its own page: the whole card is clickable (through the title link) */
+.sd-place--linked { position: relative; transition: transform .25s ease, box-shadow .25s ease; }
+.sd-place--linked .sd-place__title-link::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+.sd-place--linked .sd-place__btn { position: relative; z-index: 2; gap: 8px; }
+.sd-place--linked .sd-place__btn .icon { width: 16px; height: 16px; }
+.sd-place--linked:hover { transform: translateY(-3px); box-shadow: 0 12px 26px rgba(90, 48, 12, .14); }
+.sd-place--linked:hover h3 { color: var(--saffron-deep); }
 .sd-v2 .sd-places__intro { text-align: center; }
 @media (max-width: 1100px) { .sd-v2 .sd-places__track { grid-auto-columns: calc((100% - 2 * 18px) / 3); } }
 @media (max-width: 640px) {

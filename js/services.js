@@ -716,8 +716,9 @@
 
   /* A card button that still opens the contact form (the old default) opens the temple's own
      page instead once that page exists: Admin → 12 Jyotirlinga pages, matched by the card name */
-  /* Cards named like a Jaap & Paath page (Admin → Jaap & Paath pages) link to that page: the card
-     title becomes the link (same look), and a button still on its default link points there too */
+  /* Cards named like a Jaap & Paath page (Admin → Jaap & Paath pages) link to that page: the whole
+     card opens it, a card without a button gets an "Explore More" button, and a button still on
+     its default link points there too */
   function linkJaapPages() {
     var cards = document.querySelectorAll('.sd-place');
     if (!cards.length) return;
@@ -743,6 +744,13 @@
         }
         var btn = card.querySelector('.sd-place__btn');
         if (btn && /^(contact(-us)?|booking)(#|$)/.test(btn.getAttribute('href') || '')) btn.href = slug;
+        if (!btn) {
+          btn = el('a', 'sd-place__btn', 'Explore More ');
+          btn.href = slug;
+          btn.appendChild(icon('arrow'));
+          card.querySelector('.sd-place__body').appendChild(btn);
+        }
+        card.classList.add('sd-place--linked');
       });
     }, function () {});
   }
