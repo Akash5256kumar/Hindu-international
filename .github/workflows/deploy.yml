@@ -54,9 +54,17 @@ jobs:
           if [ -n "$SSH_KNOWN_HOSTS" ]; then
             printf '%s\n' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
           else
-            ssh-keyscan -p "$SSH_PORT" "$SSH_HOST" > ~/.ssh/known_hosts 2>/dev/null
+            # The server sometimes answers slowly: ask for its keys up to 5 times before giving up
+            for try in 1 2 3 4 5; do
+              ssh-keyscan -T 15 -p "$SSH_PORT" "$SSH_HOST" > ~/.ssh/known_hosts 2>/dev/null || true
+              [ -s ~/.ssh/known_hosts ] && break
+              echo "Server did not answer (try $try of 5), waiting before the next try"
+              sleep $((try * 5))
+            done
+            [ -s ~/.ssh/known_hosts ] \
+              || { echo "::error::The server did not answer ssh-keyscan; add its keys as the SSH_KNOWN_HOSTS secret"; exit 1; }
           fi
-          echo "RSH=ssh -i $HOME/.ssh/deploy_key -p $SSH_PORT -o StrictHostKeyChecking=yes" >> "$GITHUB_ENV"
+          echo "RSH=ssh -i $HOME/.ssh/deploy_key -p $SSH_PORT -o StrictHostKeyChecking=yes -o ConnectTimeout=20 -o ConnectionAttempts=3" >> "$GITHUB_ENV"
 
       - name: Upload site files
         run: |
