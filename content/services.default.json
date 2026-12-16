@@ -1375,13 +1375,57 @@
       "bannerImage": "assets/images/services/banners/pandit-booking-service-v2.jpg",
       "bannerImageAlt": "A priest performing aarti with lamps at the ghat",
       "aboutLabel": "",
-      "aboutTitle": "What Is Pandit Ji Booking Service?",
-      "aboutText1": "Pandits play an important role in Hindu religious traditions by performing pujas, havans, and other rituals according to established customs. Families often seek a knowledgeable pandit for religious occasions, festivals, ceremonies, and important moments in their lives. Having the right guidance can help them understand the rituals and prepare for the occasion.",
-      "aboutText2": "However, finding a suitable pandit and coordinating the arrangements can sometimes be difficult, especially when you have a busy schedule or live away from your family location. Our Pandit Ji Booking Service helps you explore available booking options according to your religious needs and occasion. You can share your requirements, check the available arrangements, and confirm your booking through a simple process.",
+      "aboutTitle": "Introduction",
+      "aboutText1": "In Hindu families puja is not just a ritual. It is a part of our faith and family tradition. Whether it is Griha Pravesh, marriage, Satyanarayan Puja or any other occasion every family wants it to be done in the right way. We clean the house, invite our relatives and start preparing many days before. But with all these arrangements, it is also important to have a Pandit who knows the rituals and can guide the family properly.",
+      "aboutText2": "Nowadays finding such a Pandit is not always easy. People are busy with their work and many families live far from their hometown. When they shift to a new city they do not know whom to contact or whom to trust and the puja date comes near, the tension also increases. In this situation online Pandit booking can be helpful. Through Hindu.International you can share your requirements and discuss the arrangements before booking.",
       "aboutImage": "assets/images/faith/heritage-aarti.jpg",
       "aboutImageAlt": "Hands holding a puja thali with a lit diya and flowers before temples",
       "showShloka": false,
       "shloka": "",
+      "article": [
+        {
+          "place": "after",
+          "title": "Why Do You Need a Pandit?",
+          "text": "Many of us have seen puja at home since childhood but we do not know the correct mantras or the rituals. Every ceremony has its own way and even a small confusion can disturb the mind during puja.\n\nA Pandit helps the family in these ways:",
+          "points": "He performs the puja according to religious tradition and explains each step.\nHe recites the mantras correctly and guides the family members when they have to repeat them or make offerings.\nHe keeps the ceremony organised so that the important rituals are not missed.",
+          "note": "This way the family can sit in the puja with a peaceful mind and take part with full faith."
+        },
+        {
+          "place": "after",
+          "title": "Which Pandit and Puja Can You Book?",
+          "text": "Every puja is different so the knowledge needed is also different. That is why you should first be clear about the ceremony you want to organise.\n\nYou can share your requirement according to the occasion:",
+          "points": "For new home and family occasions you can book a Pandit for Griha Pravesh, Satyanarayan Puja or festival puja.\nFor weddings a Marriage Pandit guides the couple and both families through the Hindu rituals.\nFor spiritual peace there are services like Rudrabhishek, Graha Shanti, Havan, Jaap and Path.\nFor ancestors, you can book a Pandit for Shraddh and Pind Daan.",
+          "note": "If your family follows any special custom tell it in the beginning so that the arrangements can be made accordingly."
+        },
+        {
+          "place": "after",
+          "title": "What Should You Check Before Booking?",
+          "text": "Do not book a Pandit without asking the details first otherwise there can be problems on the puja day. So ask your questions before booking and clear all your doubts.\n\nSome important points are:",
+          "points": "Ask whether the Pandit has experience in your puja and speaks a language your family understands.\nKnow about the time of the puja, total charges and if samagri is included or not.\nAlso ask about travel, stay and how many Pandits are needed.",
+          "note": "When these things are clear from the start both the family and the Pandit can prepare properly."
+        },
+        {
+          "place": "after",
+          "title": "How to Book a Pandit Online?",
+          "text": "Once you know your requirement the booking process is simple. You only need to keep your basic details ready.\n\nFollow these steps:",
+          "points": "Select your puja and share the preferred date, time and complete address.\nDiscuss the language, rituals, family customs and samagri arrangement.\nCheck the Pandit's availability and then confirm your booking.",
+          "note": "After confirmation you can give your attention to the preparation at home."
+        },
+        {
+          "place": "after",
+          "title": "Why Book Through Hindu.International?",
+          "text": "Finding a Pandit for a puja or religious ceremony can sometimes take time. You need to contact different people before finding someone available on your preferred date. Hindu.International makes this process easier by bringing religious services together on one platform.",
+          "points": "Explore different Pandit Ji and religious services.\nShare your puja or ceremony requirements.\nDiscuss the details before confirming your booking.\nCheck service availability for your preferred date.\nGet information about the booking process.",
+          "note": "Hindu.International makes it easier to find and book religious services according to your needs."
+        },
+        {
+          "place": "after",
+          "title": "Book Your Pandit Today",
+          "text": "A puja is a special moment for every family and it should not be spoiled by last minute running around. If you are planning any religious ceremony, share your puja details, date and location with Hindu.International.\n\nBook your Pandit today and complete your puja with faith and peace of mind.",
+          "points": "",
+          "note": ""
+        }
+      ],
       "processSubtitle": "A simple way to book a pandit for your religious needs.",
       "processSteps": [
         {
@@ -1408,81 +1452,15 @@
       "receiveTitle": "What You",
       "receiveAccent": "Receive",
       "receiveSubtitle": "Support for Your Religious Ceremonies",
-      "receive": [
-        {
-          "icon": "pandit",
-          "title": "Pandit for Your Selected Ritual",
-          "text": "Explore available pandit booking options according to the puja, havan, or ceremony you wish to arrange.",
-          "image": "assets/images/services/pandit-booking.jpg",
-          "imageAlt": "A pandit reading a sacred text at a wooden desk"
-        },
-        {
-          "icon": "bookopen",
-          "title": "Guidance on Ritual Requirements",
-          "text": "Receive information about the details needed for your selected ceremony and its arrangements.",
-          "image": "assets/images/services/religious-awareness.jpg",
-          "imageAlt": "An open scripture with a rudraksha mala beside it"
-        },
-        {
-          "icon": "handshake",
-          "title": "Coordinated Booking Arrangements",
-          "text": "The team coordinates the arrangements included in your confirmed booking.",
-          "image": "assets/images/services/samagri-store.jpg",
-          "imageAlt": "Brass kalash, bowls and flowers arranged for a ritual"
-        },
-        {
-          "icon": "check",
-          "title": "Booking Confirmation",
-          "text": "Receive confirmation and relevant instructions for your selected pandit service.",
-          "image": "assets/images/services/punya-snan/receive-sankalp.jpg",
-          "imageAlt": "A priest holding a puja thali with a lit diya"
-        }
-      ],
+      "receive": [],
       "whyTitle": "Why Choose Our Pandit Ji Booking Service?",
       "whyAccent": "",
-      "why": [
-        {
-          "icon": "edit",
-          "title": "Convenient Booking Process",
-          "text": "Explore available pandit services and make your booking enquiry without having to search for every arrangement yourself."
-        },
-        {
-          "icon": "calendar",
-          "title": "Suitable for Different Occasions",
-          "text": "Whether you need a pandit for a puja, havan, family ceremony, or another religious occasion, you can explore the available options."
-        },
-        {
-          "icon": "info",
-          "title": "Clear Booking Information",
-          "text": "Understand the available arrangements, share your requirements, and confirm the booking details before proceeding."
-        },
-        {
-          "icon": "namaste",
-          "title": "Support for Your Religious Traditions",
-          "text": "Our service helps you explore pandit booking options for observing the religious customs and ceremonies that matter to you."
-        }
-      ],
+      "why": [],
       "whoTitle": "Who Can Use",
       "whoAccent": "This Service?",
-      "whoIntro": "The Pandit Ji Booking Service may be suitable for:",
-      "whoList": [
-        {
-          "text": "Families arranging pujas or religious ceremonies."
-        },
-        {
-          "text": "Devotees looking for a pandit for a specific ritual."
-        },
-        {
-          "text": "People planning havans or special religious occasions."
-        },
-        {
-          "text": "Individuals who need help coordinating pandit arrangements."
-        },
-        {
-          "text": "Families living away from their usual location who wish to enquire about available services."
-        }
-      ],
-      "whoClosing": "Every occasion has different requirements. You can explore the available options and confirm the arrangements that suit your needs.",
+      "whoIntro": "",
+      "whoList": [],
+      "whoClosing": "",
       "showPlaces": false,
       "placesTitle": "",
       "placesSubtitle": "",
@@ -1523,8 +1501,8 @@
       "bannerSlides": [
         {
           "label": "Pandit Ji Booking",
-          "title": "Pandit Booking\nService",
-          "accent": "Service",
+          "title": "Pandit Ji Booking Service:\nBook a Pandit Online for Hindu Puja",
+          "accent": "Book a Pandit Online for Hindu Puja",
           "text": "Find the right pandit for your religious occasion and make your arrangements with ease.",
           "buttonText": "Book a Pandit",
           "buttonLink": "booking"
@@ -2509,13 +2487,64 @@
       "bannerImage": "assets/images/services/banners/graha-shanti-dosh-nivaran-puja-v2.jpg",
       "bannerImageAlt": "A priest performing a ritual with lamps and offerings",
       "aboutLabel": "",
-      "aboutTitle": "What Is Graha Shanti & Dosh Nivaran Puja?",
-      "aboutText1": "Graha Shanti and Dosh Nivaran Pujas are performed to seek peace, balance, and positive energy in life. According to Hindu traditions, certain planetary positions and doshas such as Kaal Sarp Dosh, Mangal Dosh, Pitru Dosh or an afflicted Navgraha can create challenges in different areas of life.",
-      "aboutText2": "This service helps you explore and book suitable Graha Shanti and Dosh Nivaran Pujas according to your name and gotra. The puja is performed by experienced priests with proper Vedic procedures and you can also join the puja through live video. It offers a convenient way to seek blessings and perform these important rituals even from your home.",
+      "aboutTitle": "Introduction",
+      "aboutText1": "In Hindu astrology, the nine planets are known as Navagraha, and it is believed that they have an effect on our life. Sometimes a person faces one problem after another, like delay in marriage, trouble in work or no peace at home. In such a time many families check the horoscope and take advice from an astrologer. If any planetary dosh is found, they perform Graha Shanti or Dosh Nivaran Puja with faith.",
+      "aboutText2": "Many people want to do this puja but they do not know which puja is needed, what samagri is required or which Pandit to contact. In this situation, proper guidance is very important. Through Hindu.International, you can share your requirement, ask about the rituals and discuss the arrangements with a Pandit before booking.",
       "aboutImage": "assets/images/services/havan-yagya.jpg",
       "aboutImageAlt": "Sacred fire of a havan with an offering being made",
       "showShloka": false,
       "shloka": "",
+      "article": [
+        {
+          "place": "after",
+          "title": "What is Graha Shanti and Dosh Nivaran Puja?",
+          "text": "Graha Shanti Puja is done to worship the nine planets. Dosh Nivaran Puja is done for a particular dosh found in the horoscope.\n\nThe nine Grahas are:",
+          "points": "Surya, Chandra and Mangal\nBudh, Brihaspati and Shukra\nShani, Rahu and Ketu",
+          "note": "In this puja, devotees pray to the Grahas for peace and balance in life."
+        },
+        {
+          "place": "after",
+          "title": "Types of Puja",
+          "text": "Every person's horoscope is different, so the puja is also selected according to it.\n\nYou can book:",
+          "points": "Navagraha Shanti Puja for all nine planets.\nSurya Shanti or Chandra Shanti Puja for Surya Dev or Chandra Dev.\nMangal Dosh Nivaran Puja for Mangal Dosh.\nShani Shanti or Rahu Ketu Shanti Puja for these planets.",
+          "note": "Take advice from an astrologer or Pandit before selecting the puja."
+        },
+        {
+          "place": "after",
+          "title": "Why and When is This Puja Done?",
+          "text": "People do this puja for their faith and to seek the blessings of the Navagraha.\n\nIt is generally performed:",
+          "points": "Before marriage or any big family function.\nBefore starting a new business or important work.\nWhen an astrologer suggests it after seeing the horoscope.",
+          "note": "The date and time are selected according to the horoscope and Hindu calendar."
+        },
+        {
+          "place": "after",
+          "title": "Puja Vidhi",
+          "text": "The vidhi can be different for each puja, but some main steps are common.",
+          "points": "First the puja place is cleaned and samagri is arranged.\nThe puja starts with Ganesh Puja and Sankalp.\nThen Navagraha Puja and mantra jaap are done.\nHavan is performed, if it is part of the puja.\nAt last, the puja is completed with aarti.",
+          "note": "The Pandit guides the family at every step."
+        },
+        {
+          "place": "after",
+          "title": "Samagri Required",
+          "text": "It is better to arrange the samagri before the puja day.\n\nThe common items are:",
+          "points": "Navagraha puja items, flowers and garlands\nDiya, ghee, cotton wicks and incense sticks\nKumkum, chandan and akshat\nFruits, sweets, grains and clean water\nHavan samagri, if required",
+          "note": "Ask your Pandit for the final list, as it depends on the puja."
+        },
+        {
+          "place": "after",
+          "title": "Why is an Experienced Pandit Important?",
+          "text": "This puja has special mantras and rules, so an experienced Pandit is needed.\n\nHe helps you to:",
+          "points": "Select the right way of doing the puja.\nTake Sankalp and chant the mantras correctly.\nComplete the puja and havan according to tradition.",
+          "note": "Tell him the purpose of your puja and what your astrologer has advised."
+        },
+        {
+          "place": "after",
+          "title": "Book Puja with Hindu.International",
+          "text": "If you want to perform Graha Shanti or Dosh Nivaran Puja, you can book it through Hindu.International.\n\nShare these details:",
+          "points": "Type of puja\nPreferred date and location\nNeed for Pandit and samagri",
+          "note": "Book your Graha Shanti Puja with Hindu.International and pray for peace and happiness in your family."
+        }
+      ],
       "processSubtitle": "A simple way to book your Graha Shanti or Dosh Nivaran Puja.",
       "processSteps": [
         {
@@ -2542,81 +2571,15 @@
       "receiveTitle": "What You",
       "receiveAccent": "Receive",
       "receiveSubtitle": "Complete Ritual Support for Your Peace and Well-being",
-      "receive": [
-        {
-          "icon": "lotus",
-          "title": "Vedic Rituals by Experienced Priests",
-          "text": "Puja is performed by knowledgeable priests with proper Vedic procedures.",
-          "image": "assets/images/services/pandit-booking.jpg",
-          "imageAlt": "A pandit reading a sacred text at a wooden desk"
-        },
-        {
-          "icon": "bookopen",
-          "title": "Rituals as per Your Details",
-          "text": "Puja is performed using your name, gotra and other details as required for the selected ritual.",
-          "image": "assets/images/services/samagri-store.jpg",
-          "imageAlt": "Brass kalash, bowls and flowers arranged for a ritual"
-        },
-        {
-          "icon": "video",
-          "title": "Live Video Access",
-          "text": "You can join the puja through a live video link and be part of the ritual from your location.",
-          "image": "assets/images/services/punya-snan/receive-video.jpg",
-          "imageAlt": "A camera recording a ritual"
-        },
-        {
-          "icon": "check",
-          "title": "Puja Completion and Prasad",
-          "text": "After the puja, you will receive completion details and prasad as per the available process.",
-          "image": "assets/images/services/puja-booking.jpg",
-          "imageAlt": "Brass diyas and bowls of flowers"
-        }
-      ],
+      "receive": [],
       "whyTitle": "Why Choose Our Graha Shanti & Dosh Nivaran Puja?",
       "whyAccent": "",
-      "why": [
-        {
-          "icon": "lotus",
-          "title": "Traditional Vedic Procedures",
-          "text": "Pujas are performed following traditional Vedic methods and ritual practices."
-        },
-        {
-          "icon": "people",
-          "title": "Personalized Rituals",
-          "text": "Puja is performed with your name, gotra and relevant details for the selected dosh or graha-related puja."
-        },
-        {
-          "icon": "globe",
-          "title": "Convenient Online Access",
-          "text": "Join the puja live from your home without the need to travel."
-        },
-        {
-          "icon": "info",
-          "title": "Guidance for Your Needs",
-          "text": "Explore suitable pujas for different doshas and graha-related concerns and seek blessings for peace and well-being."
-        }
-      ],
+      "why": [],
       "whoTitle": "Who Can Use",
       "whoAccent": "This Service?",
-      "whoIntro": "The Graha Shanti & Dosh Nivaran Puja service may be suitable for:",
-      "whoList": [
-        {
-          "text": "Individuals enquiring about planetary doshas such as Kaal Sarp, Mangal Dosh or Pitru Dosh."
-        },
-        {
-          "text": "Families seeking Navgraha Shanti or other graha-related pujas."
-        },
-        {
-          "text": "People who want to perform specific pujas for peace and well-being."
-        },
-        {
-          "text": "Individuals living away from their hometowns who prefer online puja options."
-        },
-        {
-          "text": "Devotees who wish to seek guidance from experienced priests."
-        }
-      ],
-      "whoClosing": "Every person may have different requirements. You can explore the available pujas and select one that suits your needs.",
+      "whoIntro": "",
+      "whoList": [],
+      "whoClosing": "",
       "showPlaces": true,
       "placesTitle": "Explore Our Graha Shanti & Dosh Nivaran Pujas",
       "placesSubtitle": "Discover traditional Vedic rituals for different graha doshas and astrological concerns.",
@@ -2714,7 +2677,7 @@
       "bannerSlides": [
         {
           "label": "Graha Shanti",
-          "title": "Graha Shanti &\nDosh Nivaran Puja",
+          "title": "Graha Shanti and\nDosh Nivaran Puja",
           "accent": "Dosh Nivaran Puja",
           "text": "Kaal Sarp, Mangal Dosh, Pitru Dosh, Navgraha Shanti jaisi pujayen, aapke naam aur gotra se, live video ke saath.",
           "buttonText": "Book Graha Shanti Puja",
@@ -3204,13 +3167,64 @@
       "bannerImage": "assets/images/services/banners/12-jyotirlinga-darshan-puja-seva-v2.jpg",
       "bannerImageAlt": "A temple on a hill at sunrise",
       "aboutLabel": "",
-      "aboutTitle": "Discover the Sacred Twelve Jyotirlingas",
-      "aboutText1": "The twelve Jyotirlingas are among the most sacred shrines dedicated to Lord Shiva in Hindu tradition. Each Jyotirlinga holds deep spiritual significance and attracts devotees who wish to seek the blessings of Lord Shiva through darshan, prayer, and traditional rituals.",
-      "aboutText2": "Through our 12 Jyotirlinga Darshan & Puja Seva service, devotees can explore these sacred temples and learn about available puja and abhishek arrangements. Service details may vary by temple, and booking or live participation options are provided only where arrangements are available.",
+      "aboutTitle": "Introduction",
+      "aboutText1": "The 12 Jyotirlingas are among the most sacred temples of Lord Shiva. Devotees from all over India visit these temples with faith to have darshan, perform puja and seek the blessings of Mahadev. Every temple has its own story and importance. For many Shiva devotees, it is a wish of life to visit all of them at least once.",
+      "aboutText2": "But visiting all 12 Jyotirlingas is not always easy. The temples are in different states, so it takes time and proper planning. Many people also do not know about the puja, temple timings or booking rules. Hindu.International helps devotees to know about Darshan and Puja Seva for these temples. You can share your requirements and ask about the available services.",
       "aboutImage": "assets/images/services/punya-snan/banner.jpg",
       "aboutImageAlt": "Temples and boats on the river ghats at sunrise",
       "showShloka": false,
       "shloka": "",
+      "article": [
+        {
+          "place": "intro",
+          "title": "Religious Significance",
+          "text": "The word Jyotirlinga means the form of Lord Shiva as light. These 12 places are considered very holy in Hindu tradition.\n\nDevotees visit them for:",
+          "points": "Darshan and blessings of Lord Shiva.\nPrayer for peace and well-being of the family.\nKnowing the story and tradition of the temple.",
+          "note": "This yatra connects a devotee more closely with faith and devotion."
+        },
+        {
+          "place": "after",
+          "title": "Darshan and Puja Seva",
+          "text": "Along with darshan, many devotees also wish to perform puja at the temple.\n\nYou can ask about:",
+          "points": "Abhishek Puja and Rudrabhishek with mantras and offerings.\nArchana, where prayers are offered by reciting the names of God.\nSpecial offerings according to the temple custom.",
+          "note": "The services are not the same in every temple, so check them before planning."
+        },
+        {
+          "place": "after",
+          "title": "Best Time for Darshan",
+          "text": "You can visit the Jyotirlingas during the year, but some occasions are more special for Shiva devotees.\n\nThese are:",
+          "points": "Maha Shivratri\nShravan month\nMonthly Pradosh\nKartik month",
+          "note": "There is usually more crowd on these days. Some temples like Kedarnath do not remain open all year, so check the dates first."
+        },
+        {
+          "place": "after",
+          "title": "How to Plan Your Yatra",
+          "text": "Good planning makes the yatra comfortable, especially for elderly family members.\n\nKeep these points in mind:",
+          "points": "Select the temple and check its darshan timings.\nDecide whether you want only darshan or puja also.\nPlan your travel, stay and local transport.\nKnow the dress code and temple rules.\nFor all 12 temples, make your route according to distance and weather.",
+          "note": ""
+        },
+        {
+          "place": "after",
+          "title": "Before Booking Puja Seva",
+          "text": "Some basic details are needed for booking.\n\nShare these details:",
+          "points": "Name of the temple\nDate of darshan or puja\nType of puja\nPersonal details required for booking",
+          "note": "Also ask about the charges and other arrangements. Every temple has its own rules, and the puja is done according to them."
+        },
+        {
+          "place": "after",
+          "title": "Why Choose Hindu.International?",
+          "text": "Arranging puja at a temple far from home can be difficult. Hindu.International aims to make it easier for devotees.\n\nHere you can:",
+          "points": "Share your preferred temple and date.\nAsk about the available puja options.\nDiscuss the arrangements before confirming.",
+          "note": "This helps you to plan your yatra with clear information."
+        },
+        {
+          "place": "after",
+          "title": "Book 12 Jyotirlinga Darshan and Puja Seva",
+          "text": "Visiting a Jyotirlinga is a very special moment for a Shiva devotee. Whether you want to visit one temple or all 12, start your planning in advance.\n\nConnect with Hindu.International, share your temple, date and puja details, and plan your darshan with faith and devotion. Har Har Mahadev!",
+          "points": "",
+          "note": ""
+        }
+      ],
       "processTitle": "How Our Jyotirlinga Seva Works",
       "processSubtitle": "A simple way to explore and book your Jyotirlinga darshan or puja.",
       "processSteps": [
@@ -3238,81 +3252,15 @@
       "receiveTitle": "What You Receive Through Our Seva",
       "receiveAccent": "",
       "receiveSubtitle": "",
-      "receive": [
-        {
-          "icon": "bookopen",
-          "title": "Jyotirlinga Information",
-          "text": "Explore temple details, locations, and spiritual significance to help you learn about each sacred shrine.",
-          "image": "assets/images/services/temple-darshan.jpg",
-          "imageAlt": "Temples with saffron flags"
-        },
-        {
-          "icon": "lotus",
-          "title": "Available Puja Arrangements",
-          "text": "Get information about puja and abhishek options wherever arrangements are confirmed.",
-          "image": "assets/images/services/puja-booking.jpg",
-          "imageAlt": "Brass diyas and bowls of flowers"
-        },
-        {
-          "icon": "video",
-          "title": "Seva Booking Guidance",
-          "text": "Understand the available booking process and the details required for your selected temple seva.",
-          "image": "assets/images/services/punya-snan/receive-video.jpg",
-          "imageAlt": "A camera recording a ritual"
-        },
-        {
-          "icon": "check",
-          "title": "Seva Confirmation Details",
-          "text": "Receive confirmation and relevant ritual details for the seva you have successfully booked, where applicable.",
-          "image": "assets/images/services/punya-snan/receive-sankalp.jpg",
-          "imageAlt": "A priest holding a puja thali with a lit diya"
-        }
-      ],
+      "receive": [],
       "whyTitle": "Why Choose Our Jyotirlinga Seva",
       "whyAccent": "",
-      "why": [
-        {
-          "icon": "temple",
-          "title": "Explore All Twelve Shrines",
-          "text": "Discover the twelve sacred Jyotirlingas together in one convenient place."
-        },
-        {
-          "icon": "lotus",
-          "title": "Clear Seva Information",
-          "text": "Understand the available darshan, puja, and abhishek arrangements before proceeding."
-        },
-        {
-          "icon": "info",
-          "title": "Simple Booking Guidance",
-          "text": "Follow a clear process to enquire about and confirm available seva arrangements."
-        },
-        {
-          "icon": "people",
-          "title": "Respect for Sacred Traditions",
-          "text": "Explore temple worship information with respect for traditional practices and individual temple guidelines."
-        }
-      ],
+      "why": [],
       "whoTitle": "Who Can Use",
       "whoAccent": "This Service?",
-      "whoIntro": "This service is suitable for devotees of Lord Shiva, people planning a Jyotirlinga pilgrimage, families wishing to learn about traditional puja arrangements, and devotees who want to explore available temple seva options.",
-      "whoList": [
-        {
-          "text": "Devotees who wish to seek the blessings of Lord Shiva."
-        },
-        {
-          "text": "Families planning a Jyotirlinga yatra."
-        },
-        {
-          "text": "People who cannot immediately visit every temple in person."
-        },
-        {
-          "text": "Individuals looking for information about available puja arrangements."
-        },
-        {
-          "text": "Devotees who want to stay connected with Jyotirlinga shrines."
-        }
-      ],
-      "whoClosing": "It can also help people who cannot immediately visit every temple in person and want to understand the available arrangements before planning their visit.",
+      "whoIntro": "",
+      "whoList": [],
+      "whoClosing": "",
       "showPlaces": true,
       "placesTitle": "Explore the Twelve Sacred Jyotirlingas",
       "placesSubtitle": "Discover the sacred abodes of Lord Shiva and explore the darshan and traditional seva arrangements available at each temple.",
@@ -3462,8 +3410,8 @@
       "bannerSlides": [
         {
           "label": "Jyotirlinga Seva",
-          "title": "12 Jyotirlinga\nDarshan & Puja Seva",
-          "accent": "Darshan & Puja Seva",
+          "title": "12 Jyotirlinga\nDarshan and Puja Seva",
+          "accent": "Darshan and Puja Seva",
           "text": "Explore the sacred twelve Jyotirlingas of Lord Shiva and discover available darshan, puja, and abhishek arrangements.",
           "buttonText": "Explore Jyotirlingas",
           "buttonLink": "#sd-places"

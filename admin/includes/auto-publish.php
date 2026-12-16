@@ -102,8 +102,50 @@ function vps_jaap_text_from_defaults(array $d, string $slug, array $keys): array
     return $d;
 }
 
+/** Fields of one service taken from content/services.default.json; the first banner slide gets only its heading */
+function vps_service_text_from_defaults(array $d, string $slug, array $keys): array
+{
+    $defaults = json_decode((string) file_get_contents(CONTENT_DIR . '/services.default.json'), true);
+    $new = null;
+    foreach ($defaults['items'] ?? [] as $x) {
+        if (is_array($x) && ($x['slug'] ?? '') === $slug) {
+            $new = $x;
+        }
+    }
+    if (!$new) {
+        return $d;
+    }
+    foreach ($d['services']['items'] ?? [] as $i => $item) {
+        if (!is_array($item) || ($item['slug'] ?? '') !== $slug) {
+            continue;
+        }
+        foreach ($keys as $k) {
+            if (array_key_exists($k, $new)) {
+                $d['services']['items'][$i][$k] = $new[$k];
+            }
+        }
+        $slide = $new['bannerSlides'][0] ?? null;
+        if (is_array($slide) && isset($item['bannerSlides'][0]) && is_array($item['bannerSlides'][0])) {
+            $d['services']['items'][$i]['bannerSlides'][0]['title'] = $slide['title'] ?? '';
+            $d['services']['items'][$i]['bannerSlides'][0]['accent'] = $slide['accent'] ?? '';
+        }
+    }
+    return $d;
+}
+
 function vps_auto_publish_patch(string $id): ?callable
 {
+    if ($id === 'services-content-20261216') {
+        /* The owner's text for Pandit Ji Booking, 12 Jyotirlinga and Graha Shanti, word for word;
+           her article replaces the What You Receive, Why Choose and Who Can Use sections */
+        return static function (array $d): array {
+            foreach (['pandit-booking-service', '12-jyotirlinga-darshan-puja-seva', 'graha-shanti-dosh-nivaran-puja'] as $slug) {
+                $d = vps_service_text_from_defaults($d, $slug, ['aboutTitle', 'aboutText1', 'aboutText2', 'article',
+                    'receive', 'why', 'whoIntro', 'whoList', 'whoClosing']);
+            }
+            return $d;
+        };
+    }
     if ($id === 'jaap-speech-20261214') {
         /* The listen button's own text for each mantra (long words split, ः as ह); the mantra shown stays as it is */
         return static function (array $d): array {

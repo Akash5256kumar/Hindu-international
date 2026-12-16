@@ -563,6 +563,14 @@ $schema = [
                     ['key' => 'showShloka', 'label' => 'Show the Sanskrit shloka', 'type' => 'toggle', 'default' => false],
                     ['key' => 'shloka', 'label' => 'Sanskrit shloka', 'type' => 'textarea', 'rows' => 3, 'max' => 600, 'help' => 'Press Enter between the lines.'],
 
+                    ['key' => 'article', 'label' => 'Article sections (shown in this order)', 'type' => 'list', 'min' => 0, 'max' => 16, 'itemLabel' => 'Section', 'titleField' => 'title', 'help' => 'Each part has a heading, text, points and a line under the points. Empty parts are not shown.', 'fields' => [
+                        ['key' => 'place', 'label' => 'Where on the page', 'type' => 'select', 'options' => ['after' => 'After the process and the scrolling cards', 'intro' => 'Right after the introduction (before the process)']],
+                        ['key' => 'title', 'label' => 'Heading', 'type' => 'text', 'max' => 140],
+                        ['key' => 'text', 'label' => 'Text (use a blank line to separate paragraphs)', 'type' => 'textarea', 'rows' => 6, 'max' => 3000],
+                        ['key' => 'points', 'label' => 'Points (one per line)', 'type' => 'textarea', 'rows' => 6, 'max' => 2000],
+                        ['key' => 'note', 'label' => 'Text under the points (blank line = new paragraph)', 'type' => 'textarea', 'rows' => 3, 'max' => 2000],
+                    ]],
+
                     ['key' => 'processTitle', 'label' => 'Process — heading (this service only)', 'type' => 'text', 'max' => 80, 'help' => 'Empty = the shared heading (Our Process).'],
                     ['key' => 'processSubtitle', 'label' => 'Process — line under the heading (this service only)', 'type' => 'text', 'max' => 200, 'help' => 'Empty = the shared line set above.'],
                     ['key' => 'processSteps', 'label' => 'Process — steps for this service only', 'type' => 'list', 'min' => 0, 'max' => 4, 'itemLabel' => 'Step', 'titleField' => 'title', 'help' => 'Leave empty to show the shared four steps (edited under “How It Works”).', 'fields' => [

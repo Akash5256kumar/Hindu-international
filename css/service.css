@@ -111,6 +111,27 @@
 .sd-about__media { position: relative; border-radius: 16px; overflow: hidden; box-shadow: 0 16px 36px rgba(90, 48, 12, .16); aspect-ratio: 1.6 / 1; background: var(--beige); }
 .sd-about__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 
+/* ---------- Article sections written for the service: one card each ---------- */
+.sd-section--article { background: #FFFCF7; }
+.sd-article { display: grid; gap: 22px; }
+.sd-article__part {
+  padding: 30px 36px; border: 1px solid var(--line); border-left: 4px solid var(--saffron); border-radius: 16px;
+  background: var(--white); box-shadow: 0 8px 24px rgba(90, 48, 12, .05);
+}
+.sd-article .sd-title { margin-bottom: 12px; font-size: clamp(1.4rem, 2vw, 1.75rem); }
+.sd-article__para { max-width: 980px; margin: 0 0 12px; color: var(--ink-2); line-height: 1.7; }
+.sd-article__para:last-child { margin-bottom: 0; }
+.sd-points { list-style: none; margin: 4px 0 16px; padding: 0; display: grid; gap: 10px; }
+.sd-points:last-child { margin-bottom: 0; }
+.sd-points--two { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 32px; }
+.sd-point { display: flex; align-items: flex-start; gap: 12px; color: var(--ink-2); line-height: 1.55; }
+.sd-point .icon { flex: none; width: 20px; height: 20px; margin-top: 2px; color: var(--saffron); }
+@media (max-width: 680px) {
+  .sd-article { gap: 16px; }
+  .sd-article__part { padding: 22px 18px 22px 20px; }
+  .sd-points--two { grid-template-columns: minmax(0, 1fr); }
+}
+
 /* ---------- 3. Process (shared .steps design) ---------- */
 .sd-section--process { background: #FFFBF5; }
 
@@ -266,7 +287,8 @@
 .sd-v2 #sd-places-faq .sd-pair > * { padding: 0 36px; }
 .sd-v2 #sd-places-faq .sd-pair > :first-child { padding-left: 0; }
 .sd-v2 #sd-places-faq .sd-pair > :last-child { padding-right: 0; border-left: 1px solid var(--line-strong); }
-.sd-v2 #sd-places-faq .sd-pair--single > * { padding: 0; border: 0; }
+.sd-v2 #sd-places-faq .sd-pair--single { grid-template-columns: minmax(0, 1fr); }
+.sd-v2 #sd-places-faq .sd-pair--single > *, .sd-v2 #sd-places-faq .sd-pair--single > :last-child { padding: 0; border: 0; }
 .sd-v2 .sd-who__list { padding: 0; background: none; }
 .sd-v2 .sd-faq__list summary { font-family: var(--font-serif); font-weight: 600; color: var(--roots-ink); }
 .sd-v2 .sd-faq__num { min-width: 0; font-size: inherit; color: inherit; }

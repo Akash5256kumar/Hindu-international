@@ -409,6 +409,41 @@
     });
   }
 
+  /* Article sections written for this service: heading, paragraphs (blank line = new one),
+     points (one per line) and a closing note. "intro" parts sit right after the introduction,
+     the rest after the process and the scrolling cards. */
+  function paras(node, text) {
+    str(text).split(/\n\s*\n/).forEach(function (t) { if (t.trim()) node.appendChild(el('p', 'sd-article__para', t.trim())); });
+  }
+  function renderArticle(s, place, id) {
+    fill(id, function (box) {
+      var parts = list(s.article).filter(function (x) {
+        return (str(x.place) === 'intro' ? 'intro' : 'after') === place && (str(x.title) || str(x.text) || str(x.points));
+      });
+      if (!parts.length) return false;
+      var wrap = el('div', 'container sd-article');
+      parts.forEach(function (x) {
+        var part = el('div', 'sd-article__part');
+        if (str(x.title)) part.appendChild(el('h2', 'sd-title', str(x.title)));
+        paras(part, x.text);
+        var points = str(x.points).split('\n').map(function (p) { return p.trim(); }).filter(Boolean);
+        if (points.length) {
+          var ul = el('ul', 'sd-points' + (points.length > 3 ? ' sd-points--two' : ''));
+          points.forEach(function (p) {
+            var li = el('li', 'sd-point');
+            li.appendChild(icon('lotus'));
+            li.appendChild(el('span', null, p));
+            ul.appendChild(li);
+          });
+          part.appendChild(ul);
+        }
+        paras(part, x.note);
+        wrap.appendChild(part);
+      });
+      box.appendChild(wrap);
+    });
+  }
+
   function renderProcess(s, data) {
     var p = data.process || {};
     var head = document.getElementById('sd-process-head');
@@ -698,14 +733,17 @@
       return;
     }
     renderAbout(s);
+    renderArticle(s, 'intro', 'sd-article-intro');
     renderReceive(s);
     if (isV2(s)) {
       /* new design: the scrolling cards right after the process, Why Choose across the full
          width, then Who Can Use beside the FAQs */
       pair('sd-places', placesBlock(s), null);
+      renderArticle(s, 'after', 'sd-article');
       pair('sd-why-who', whyBlock(s), null);
       pair('sd-places-faq', whoBlock(s), faqBlock(s));
     } else {
+      renderArticle(s, 'after', 'sd-article');
       pair('sd-why-who', whyBlock(s), whoBlock(s));
       pair('sd-places-faq', placesBlock(s), faqBlock(s));
     }
