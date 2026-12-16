@@ -720,7 +720,7 @@
       if (!media || !window.matchMedia) return;
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       prepare(media, big, WIDE, 'vp-hero__anim');
-      prepare(media, small, NARROW, 'vp-hero__anim vp-hero__anim--phone');
+      prepare(media, small || big, NARROW, 'vp-hero__anim vp-hero__anim--phone');          /* no phone picture: phones move the big one */
     }
   };
 })();

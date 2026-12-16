@@ -223,7 +223,7 @@
       if (/\.(jpe?g|png|webp)$/i.test(str(v.heroImage))) {
         var sized = function (w) { return 'media.php?src=' + encodeURIComponent(str(v.heroImage)) + '&w=' + w; };
         img.srcset = sized(480) + ' 480w, ' + sized(828) + ' 828w, ' + light(str(v.heroImage)) + ' 1600w';
-        img.sizes = '100vw';
+        img.sizes = isMedia(v.heroImageMobile) ? '100vw' : '(max-width: 680px) 140vw, 100vw';          /* a phone shows only the right part of it, larger */
       }
       if (isMedia(v.heroImageMobile)) {          /* own picture for phones */
         var pic = el('picture'), src = el('source');

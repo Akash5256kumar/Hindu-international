@@ -135,6 +135,18 @@ function vps_service_text_from_defaults(array $d, string $slug, array $keys): ar
 
 function vps_auto_publish_patch(string $id): ?callable
 {
+    if ($id === 'vrat-phone-banner-20261216') {
+        /* The 1080 x 600 phone banners cut the deity / kalash off at the right edge:
+           phones show the laptop banner instead (its right side kept, see css/vrat-page.css) */
+        return static function (array $d): array {
+            foreach ($d['vratPages']['items'] ?? [] as $i => $item) {
+                if (is_array($item) && strpos((string) ($item['heroImageMobile'] ?? ''), '-1080x600-') !== false) {
+                    $d['vratPages']['items'][$i]['heroImageMobile'] = '';
+                }
+            }
+            return $d;
+        };
+    }
     if ($id === 'services-content-20261216') {
         /* The owner's text for Pandit Ji Booking, 12 Jyotirlinga and Graha Shanti, word for word;
            her article replaces the What You Receive, Why Choose and Who Can Use sections */
