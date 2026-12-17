@@ -181,6 +181,10 @@ function vps_auto_publish_patch(string $id): ?callable
             return $d;
         };
     }
+    if ($id === 'hanuman-chalisa-doha-20261217') {
+        /* Hanuman Chalisa Path: the two "॥ दोहा ॥" labels taken out, at the owner's request */
+        return static fn (array $d): array => vps_jaap_text_from_defaults($d, 'hanuman-chalisa-path', ['jaapMantra']);
+    }
     if ($id === 'hanuman-chalisa-title-20261217') {
         /* Hanuman Chalisa Path: the box now holds the whole Chalisa, so its heading says so */
         return static fn (array $d): array => vps_jaap_text_from_defaults($d, 'hanuman-chalisa-path', ['jaapMantraTitle']);
