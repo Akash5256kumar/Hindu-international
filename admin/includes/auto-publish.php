@@ -181,6 +181,10 @@ function vps_auto_publish_patch(string $id): ?callable
             return $d;
         };
     }
+    if ($id === 'hanuman-chalisa-20261217') {
+        /* Hanuman Chalisa Path: the whole Chalisa in the mantra box, as the owner gave it */
+        return static fn (array $d): array => vps_jaap_text_from_defaults($d, 'hanuman-chalisa-path', ['jaapMantra', 'jaapMantraSpeech']);
+    }
     if ($id === 'jaap-mantranote-20261214') {
         /* Owner's choice: no English explanation under the mantra on these three pages */
         return static function (array $d): array {
