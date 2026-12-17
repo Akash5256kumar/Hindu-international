@@ -282,7 +282,8 @@
         '</div>' +
         '<div class="container">' +
           '<div class="footer__bottom"><p>&copy; <span data-year>2025</span> ' + esc(logoText) + '. ' +
-            esc(SITE.copyright == null ? 'All rights reserved.' : SITE.copyright) + '</p></div>' +
+            esc(SITE.copyright == null ? 'All rights reserved.' : SITE.copyright) + '</p>' +
+            '<p class="footer__credit">Designed &amp; Developed by <strong>Squared Creation</strong></p></div>' +
         '</div>' +
       '</footer>';
   }

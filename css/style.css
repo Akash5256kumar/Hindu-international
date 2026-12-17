@@ -366,6 +366,12 @@ h3 { font-size: 1.2rem; }
   text-align: center; font-size: .88rem; color: rgba(255, 255, 255, .6);
 }
 .footer__bottom p { margin: 0; }
+/* copyright on the left, the website credit on the right; one under the other on phones */
+.footer__bottom { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px 24px; text-align: left; }
+.footer__credit strong { font-weight: 600; color: #DFA953; }
+@media (max-width: 640px) {
+  .footer__bottom { flex-direction: column; justify-content: center; text-align: center; }
+}
 
 /* ---------- 6. Home ---------- */
 
