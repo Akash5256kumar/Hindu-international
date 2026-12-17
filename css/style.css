@@ -368,7 +368,8 @@ h3 { font-size: 1.2rem; }
 .footer__bottom p { margin: 0; }
 /* copyright on the left, the website credit on the right; one under the other on phones */
 .footer__bottom { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px 24px; text-align: left; }
-.footer__credit strong { font-weight: 600; color: #DFA953; }
+.footer__credit a { font-weight: 600; color: #DFA953; text-decoration: none; }
+.footer__credit a:hover, .footer__credit a:focus-visible { color: #F0C27A; text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 640px) {
   .footer__bottom { flex-direction: column; justify-content: center; text-align: center; }
 }
