@@ -85,12 +85,12 @@
     });
     return node;
   }
-  /* Listen to the mantra: the browser reads it aloud in its Hindi voice (Google's voice in Chrome).
+  /* Listen to the mantra: the browser reads it aloud in a Hindi voice (Google's voice in Chrome).
      The button shows only where such a voice exists. */
-  function hindiVoice() {
-    var voices = window.speechSynthesis.getVoices();
-    var hi = voices.filter(function (v) { return /^hi([-_]|$)/i.test(v.lang); });
-    return hi.filter(function (v) { return /google/i.test(v.name); })[0] || hi[0] || null;
+  function hindiVoices() {
+    var hi = window.speechSynthesis.getVoices().filter(function (v) { return /^hi([-_]|$)/i.test(v.lang); });
+    var google = hi.filter(function (v) { return /google/i.test(v.name); });
+    return google.concat(hi.filter(function (v) { return google.indexOf(v) < 0; }));
   }
   function addListenButton(card, text) {
     if (!('speechSynthesis' in window) || !window.SpeechSynthesisUtterance || !str(text)) return;
@@ -106,22 +106,56 @@
       btn.classList.toggle('is-playing', on);
     };
     label(false);
-    var show = function () { if (hindiVoice()) btn.hidden = false; };
+    var show = function () { if (hindiVoices().length) btn.hidden = false; };
     show();
     if (synth.addEventListener) synth.addEventListener('voiceschanged', show);
-    btn.addEventListener('click', function () {
-      if (btn.classList.contains('is-playing')) { synth.cancel(); label(false); return; }
-      synth.cancel();
-      var say = new window.SpeechSynthesisUtterance(str(text).replace(/[।॥]/g, ', ').replace(/\n/g, ' '));
-      var voice = hindiVoice();
+
+    /* Read one verse at a time, each starting when the one before ends: browsers cut a long text
+       off after a few seconds. Chrome also drops a text spoken right after cancel() and can be left
+       paused, and a voice can fail without a sound (Google's voices need the internet), so a verse
+       that has not started within a few seconds is tried again with the next Hindi voice, and last
+       with the browser's own choice for Hindi. */
+    var parts = str(text).split(/[।॥\n]+/).map(function (x) { return x.trim(); }).filter(Boolean);
+    var run = 0, current = null, timer = 0;
+    var stop = function () {
+      run++;
+      clearTimeout(timer);
+      if (synth.speaking || synth.pending) synth.cancel();
+      label(false);
+    };
+    var speak = function (mine, voices, v, i) {
+      if (mine !== run) return;
+      if (i >= parts.length) { label(false); return; }
+      var voice = voices[v] || null;
+      var say = new window.SpeechSynthesisUtterance(parts[i]);
       try { if (voice) say.voice = voice; } catch (e) { /* the language alone is enough */ }
       say.lang = voice ? voice.lang : 'hi-IN';
       say.rate = 0.8;
-      say.onend = say.onerror = function () { label(false); };
-      label(true);
+      var started = false;
+      var retry = function () {
+        if (mine !== run || started) return;
+        clearTimeout(timer);
+        synth.cancel();
+        if (v < voices.length) setTimeout(function () { speak(mine, voices, v + 1, i); }, 150);
+        else { label(false); btn.title = 'This browser could not play the voice'; }
+      };
+      say.onstart = function () { started = true; clearTimeout(timer); };
+      say.onend = function () { if (started) speak(mine, voices, v, i + 1); else retry(); };
+      say.onerror = function (e) { if (e.error !== 'interrupted' && e.error !== 'canceled') retry(); };
+      current = say;   // kept, so the browser does not drop it before it has finished
+      synth.resume();
       synth.speak(say);
+      timer = setTimeout(retry, 4000);
+    };
+    btn.addEventListener('click', function () {
+      if (btn.classList.contains('is-playing')) { stop(); return; }
+      var busy = synth.speaking || synth.pending;
+      stop();
+      var mine = run;
+      label(true);
+      setTimeout(function () { speak(mine, hindiVoices(), 0, 0); }, busy ? 250 : 0);
     });
-    window.addEventListener('pagehide', function () { synth.cancel(); });
+    window.addEventListener('pagehide', stop);
     card.appendChild(btn);
   }
 
@@ -284,6 +318,9 @@
           card.appendChild(om);
         }
         if (str(j.jaapMantraTitle)) card.appendChild(el('h3', 'jp-mantra__title', str(j.jaapMantraTitle)));
+        /* a long text (e.g. the whole Hanuman Chalisa): the box ends where the introduction ends
+           and the text scrolls inside it */
+        if (str(j.jaapMantra).split('\n').filter(function (x) { return x.trim(); }).length > 8) wrap.classList.add('jp-about--long');
         var mt = lines(el('p', 'jp-mantra__text'), j.jaapMantra);
         mt.lang = 'sa';
         card.appendChild(mt);
