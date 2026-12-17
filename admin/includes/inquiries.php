@@ -12,7 +12,7 @@ declare(strict_types=1);
 
 final class Inquiries
 {
-    public const TYPES = ['request' => 'Booking request', 'contact' => 'Contact message', 'donation' => 'Donation'];
+    public const TYPES = ['request' => 'Booking request', 'contact' => 'Contact message', 'enquiry' => 'Service enquiry', 'donation' => 'Donation'];
 
     public static function dir(): string
     {

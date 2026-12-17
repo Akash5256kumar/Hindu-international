@@ -380,66 +380,24 @@
     }, SLIDE_DELAY);
   }
 
+  /* Introduction: centred heading, the text across the full width */
   function renderAbout(s) {
     fill('sd-about', function (box) {
       var texts = [s.aboutText1, s.aboutText2].map(str).filter(Boolean);
       var shloka = s.showShloka && str(s.shloka);
       if (!str(s.aboutTitle) && !texts.length) return false;
       var wrap = el('div', 'container sd-about');
-      var text = el('div', 'sd-about__text');
-      if (str(s.aboutLabel)) text.appendChild(el('p', 'sd-label', str(s.aboutLabel)));
-      if (str(s.aboutTitle)) text.appendChild(el('h2', 'sd-title', str(s.aboutTitle)));
-      texts.forEach(function (t) { text.appendChild(el('p', 'sd-about__para', t)); });
+      if (str(s.aboutLabel)) wrap.appendChild(el('p', 'sd-label', str(s.aboutLabel)));
+      if (str(s.aboutTitle)) {
+        wrap.appendChild(el('h2', 'sd-title', str(s.aboutTitle)));
+        wrap.appendChild(lotusRule());
+      }
+      texts.forEach(function (t) { wrap.appendChild(el('p', 'sd-about__para', t)); });
       if (shloka) {
-        text.appendChild(lotusRule());
         var q = lines(el('p', 'sd-shloka'), s.shloka);
         q.lang = 'sa';
-        text.appendChild(q);
+        wrap.appendChild(q);
       }
-      wrap.appendChild(text);
-      var img = image(s.aboutImage, s.aboutImageAlt);
-      if (img) {
-        var fig = el('div', 'sd-about__media');
-        fig.appendChild(img);
-        wrap.appendChild(fig);
-      } else {
-        wrap.classList.add('sd-about--solo');
-      }
-      box.appendChild(wrap);
-    });
-  }
-
-  /* Article sections written for this service: heading, paragraphs (blank line = new one),
-     points (one per line) and a closing note. "intro" parts sit right after the introduction,
-     the rest after the process and the scrolling cards. */
-  function paras(node, text) {
-    str(text).split(/\n\s*\n/).forEach(function (t) { if (t.trim()) node.appendChild(el('p', 'sd-article__para', t.trim())); });
-  }
-  function renderArticle(s, place, id) {
-    fill(id, function (box) {
-      var parts = list(s.article).filter(function (x) {
-        return (str(x.place) === 'intro' ? 'intro' : 'after') === place && (str(x.title) || str(x.text) || str(x.points));
-      });
-      if (!parts.length) return false;
-      var wrap = el('div', 'container sd-article');
-      parts.forEach(function (x) {
-        var part = el('div', 'sd-article__part');
-        if (str(x.title)) part.appendChild(el('h2', 'sd-title', str(x.title)));
-        paras(part, x.text);
-        var points = str(x.points).split('\n').map(function (p) { return p.trim(); }).filter(Boolean);
-        if (points.length) {
-          var ul = el('ul', 'sd-points' + (points.length > 3 ? ' sd-points--two' : ''));
-          points.forEach(function (p) {
-            var li = el('li', 'sd-point');
-            li.appendChild(icon('lotus'));
-            li.appendChild(el('span', null, p));
-            ul.appendChild(li);
-          });
-          part.appendChild(ul);
-        }
-        paras(part, x.note);
-        wrap.appendChild(part);
-      });
       box.appendChild(wrap);
     });
   }
@@ -471,101 +429,89 @@
     });
   }
 
-  function renderReceive(s) {
-    fill('sd-receive', function (box) {
-      var cards = list(s.receive).filter(function (c) { return str(c.title); });
-      if (!cards.length) return false;
-      var wrap = el('div', 'container');
-      var head = el('div', 'sd-head');
-      head.appendChild(heading('h2', s.receiveTitle, s.receiveAccent, 'sd-title'));
-      if (str(s.receiveSubtitle)) head.appendChild(el('p', 'sd-sub', str(s.receiveSubtitle)));
-      wrap.appendChild(head);
-      var grid = el('ul', 'sd-receive');
-      cards.forEach(function (c) {
-        var li = el('li', 'sd-receive__card');
-        var media = el('div', 'sd-receive__media');
-        var img = image(c.image, c.imageAlt);
-        if (img) media.appendChild(img); else media.classList.add('is-empty');
-        li.appendChild(media);
-        var body = el('div', 'sd-receive__body');
-        var ic = el('span', 'sd-receive__icon');
-        ic.appendChild(icon(c.icon));
-        body.appendChild(ic);
-        var t = el('div');
-        t.appendChild(el('h3', null, str(c.title)));
-        if (str(c.text)) t.appendChild(el('p', null, str(c.text)));
-        body.appendChild(t);
-        li.appendChild(body);
-        grid.appendChild(li);
-      });
-      wrap.appendChild(grid);
-      box.appendChild(wrap);
+  /* ---------- Main column: one block per section — heading, paragraphs, points ---------- */
+  function paras(node, text) {
+    str(text).split(/\n\s*\n/).forEach(function (t) { if (t.trim()) node.appendChild(el('p', 'sd-sec__para', t.trim())); });
+  }
+  /* points are plain text, or { title, text } shown as "Title – text" */
+  function points(node, items) {
+    items = items.filter(function (p) { return typeof p === 'string' ? str(p) : str(p.title) || str(p.text); });
+    if (!items.length) return;
+    var ul = el('ul', 'sd-sec__points');
+    items.forEach(function (p) {
+      var li = el('li');
+      if (typeof p === 'string') li.textContent = str(p);
+      else {
+        if (str(p.title)) li.appendChild(el('strong', null, str(p.title)));
+        if (str(p.title) && str(p.text)) li.appendChild(document.createTextNode(' – '));
+        if (str(p.text)) li.appendChild(document.createTextNode(str(p.text)));
+      }
+      ul.appendChild(li);
+    });
+    node.appendChild(ul);
+  }
+  function section(title, cls) {
+    var sec = el('section', 'sd-sec' + (cls ? ' ' + cls : ''));
+    if (str(title)) {
+      var head = el('div', 'sd-sec__head');
+      head.appendChild(el('h2', 'sd-sec__title', str(title)));
+      head.appendChild(lotusRule());
+      sec.appendChild(head);
+    }
+    return sec;
+  }
+  function joined(title, accent) { return [str(title), str(accent)].filter(Boolean).join(' '); }
+
+  function articleSections(s, place) {
+    return list(s.article).filter(function (x) {
+      return (str(x.place) === 'intro' ? 'intro' : 'after') === place && (str(x.title) || str(x.text) || str(x.points));
+    }).map(function (x) {
+      var sec = section(x.title);
+      paras(sec, x.text);
+      points(sec, str(x.points).split('\n'));
+      paras(sec, x.note);
+      return sec;
     });
   }
-
-  function whyBlock(s) {
+  function receiveSection(s) {
+    var cards = list(s.receive).filter(function (c) { return str(c.title); });
+    if (!cards.length) return null;
+    var sec = section(joined(s.receiveTitle, s.receiveAccent));
+    paras(sec, s.receiveSubtitle);
+    points(sec, cards);
+    return sec;
+  }
+  function whySection(s) {
     var items = list(s.why).filter(function (b) { return str(b.title); });
     if (!items.length) return null;
-    var col = el('div', 'sd-why');
-    col.appendChild(heading('h2', s.whyTitle, s.whyAccent, 'sd-title'));
-    var grid = el('ul', 'sd-why__grid');
-    items.forEach(function (b) {
-      var li = el('li', 'sd-why__item');
-      var ic = el('span', 'sd-why__icon');
-      ic.appendChild(icon(b.icon));
-      li.appendChild(ic);
-      var t = el('div');
-      t.appendChild(el('h3', null, str(b.title)));
-      if (str(b.text)) t.appendChild(el('p', null, str(b.text)));
-      li.appendChild(t);
-      grid.appendChild(li);
-    });
-    col.appendChild(grid);
-    return col;
+    var sec = section(joined(s.whyTitle, s.whyAccent));
+    points(sec, items);
+    return sec;
+  }
+  function whoSection(s) {
+    var items = list(s.whoList).map(function (w) { return str(w.text); }).filter(Boolean);
+    if (!items.length && !str(s.whoIntro) && !str(s.whoClosing)) return null;
+    var sec = section(joined(s.whoTitle, s.whoAccent));
+    paras(sec, s.whoIntro);
+    points(sec, items);
+    paras(sec, s.whoClosing);
+    return sec;
   }
 
-  function whoBlock(s) {
-    var points = list(s.whoList).filter(function (w) { return str(w.text); });
-    if (!points.length && !str(s.whoIntro) && !str(s.whoClosing)) return null;
-    var col = el('div', 'sd-who');
-    col.appendChild(heading('h2', s.whoTitle, s.whoAccent, 'sd-title'));
-    if (str(s.whoIntro)) col.appendChild(el('p', 'sd-who__intro', str(s.whoIntro)));
-    if (points.length) {
-      var ul = el('ul', 'sd-who__list');
-      points.forEach(function (w) {
-        var li = el('li');
-        li.appendChild(icon('check'));
-        li.appendChild(el('span', null, str(w.text)));
-        ul.appendChild(li);
-      });
-      col.appendChild(ul);
-    }
-    if (str(s.whoClosing)) col.appendChild(el('p', 'sd-who__closing', str(s.whoClosing)));
-    return col;
-  }
-
-  function placesBlock(s) {
+  /* Scrolling photo cards (e.g. the twelve Jyotirlingas), arrows at both ends */
+  function placesSection(s) {
     var places = list(s.places).filter(function (p) { return str(p.name); });
     if (!s.showPlaces || !places.length) return null;
-    var col = el('div', 'sd-places');
-    var head = el('div', 'sd-places__head');
-    var titles = el('div');
-    titles.appendChild(el('h2', 'sd-title', str(s.placesTitle) || 'Sacred Places'));
-    if (str(s.placesSubtitle)) titles.appendChild(el('p', 'sd-sub', str(s.placesSubtitle)));
-    head.appendChild(titles);
-    var nav = el('div', 'sd-places__nav');
+    var sec = section(str(s.placesTitle) || 'Sacred Places', 'sd-sec--places');
+    paras(sec, s.placesSubtitle);
+    paras(sec, s.placesIntro);
     var prev = el('button', 'sd-arrow sd-arrow--prev');
     var next = el('button', 'sd-arrow sd-arrow--next');
     [prev, next].forEach(function (b, i) {
       b.type = 'button';
-      b.setAttribute('aria-label', i ? 'Next places' : 'Previous places');
+      b.setAttribute('aria-label', i ? 'Next' : 'Previous');
       b.appendChild(icon('arrow'));
-      nav.appendChild(b);
     });
-    head.appendChild(nav);
-    col.appendChild(head);
-    if (str(s.placesIntro)) col.appendChild(el('p', 'sd-places__intro', str(s.placesIntro)));
-
     var track = el('ul', 'sd-places__track');
     track.setAttribute('tabindex', '0');
     track.setAttribute('aria-label', str(s.placesTitle) || 'Sacred Places');
@@ -579,7 +525,7 @@
       body.appendChild(el('h3', null, str(p.name)));
       if (str(p.location)) {
         var loc = el('p', 'sd-place__loc');
-        if (isV2(s)) loc.appendChild(icon('pin'));
+        loc.appendChild(icon('pin'));
         loc.appendChild(document.createTextNode(str(p.location)));
         body.appendChild(loc);
       }
@@ -594,97 +540,111 @@
       li.appendChild(body);
       track.appendChild(li);
     });
-    if (isV2(s)) {
-      /* new design: arrows at both ends of the row */
-      var row = el('div', 'sd-places__row');
-      row.appendChild(prev);
-      row.appendChild(track);
-      row.appendChild(next);
-      col.appendChild(row);
-    } else {
-      col.appendChild(track);
-    }
-    if (str(s.placesNote)) col.appendChild(el('p', 'sd-places__note', str(s.placesNote)));
+    var row = el('div', 'sd-places__row');
+    row.appendChild(prev);
+    row.appendChild(track);
+    row.appendChild(next);
+    sec.appendChild(row);
+    if (str(s.placesNote)) sec.appendChild(el('p', 'sd-places__note', str(s.placesNote)));
 
-    /* one card at a time; in the new design a whole screen of cards (the next 4) */
+    /* the arrows move one screen of cards */
     function step() {
-      var card = track.querySelector('.sd-place');
-      var gap = parseFloat(getComputedStyle(track).columnGap || getComputedStyle(track).gap) || 0;
-      if (isV2(s)) return track.clientWidth + gap;
-      return card ? card.getBoundingClientRect().width + gap : track.clientWidth;
+      return track.clientWidth + (parseFloat(getComputedStyle(track).columnGap) || 0);
     }
     function update() {
-      var max = track.scrollWidth - track.clientWidth - 2;
       prev.disabled = track.scrollLeft <= 2;
-      next.disabled = track.scrollLeft >= max;
+      next.disabled = track.scrollLeft >= track.scrollWidth - track.clientWidth - 2;
     }
     prev.addEventListener('click', function () { track.scrollBy({ left: -step(), behavior: 'smooth' }); });
     next.addEventListener('click', function () { track.scrollBy({ left: step(), behavior: 'smooth' }); });
     track.addEventListener('scroll', function () { window.requestAnimationFrame(update); }, { passive: true });
     window.addEventListener('resize', update);
-    setTimeout(update, 0);
     window.addEventListener('load', update);
-    return col;
+    setTimeout(update, 0);
+    return sec;
   }
 
-  function faqBlock(s) {
-    var faqs = list(s.faqs).filter(function (f) { return str(f.q) && str(f.a); });
-    if (!faqs.length) return null;
-    var col = el('div', 'sd-faq');
-    col.appendChild(heading('h2', str(s.faqTitle) || 'Frequently Asked Questions', s.faqAccent, 'sd-title'));
-    var box = el('div', 'faq sd-faq__list');
-    faqs.forEach(function (f, i) {
-      var d = el('details');
-      var sum = el('summary');
-      sum.appendChild(el('span', 'sd-faq__num', isV2(s) ? (i + 1) + '.' : (i < 9 ? '0' : '') + (i + 1)));
-      sum.appendChild(el('span', 'sd-faq__q', str(f.q)));
-      d.appendChild(sum);
-      d.appendChild(lines(el('p'), f.a));
-      box.appendChild(d);
-    });
-    col.appendChild(box);
-    return col;
-  }
-
-  /* Two blocks side by side; one alone takes the full width */
-  function pair(id, left, right) {
-    fill(id, function (box) {
-      if (!left && !right) return false;
-      var wrap = el('div', 'container sd-pair' + (left && right ? '' : ' sd-pair--single'));
-      if (left) wrap.appendChild(left);
-      if (right) wrap.appendChild(right);
+  /* Questions: after the process, across the full width */
+  function renderFaq(s) {
+    fill('sd-faq', function (box) {
+      var faqs = list(s.faqs).filter(function (f) { return str(f.q) && str(f.a); });
+      if (!faqs.length) return false;
+      var wrap = el('div', 'container sd-faq');
+      var head = el('div', 'sd-sec__head');
+      head.appendChild(el('h2', 'sd-sec__title', joined(str(s.faqTitle) || 'Frequently Asked Questions', s.faqAccent)));
+      head.appendChild(lotusRule());
+      wrap.appendChild(head);
+      var accordion = el('div', 'faq sd-faq__list');
+      faqs.forEach(function (f, i) {
+        var d = el('details');
+        var sum = el('summary');
+        sum.appendChild(el('span', 'sd-faq__num', (i + 1) + '.'));
+        sum.appendChild(el('span', 'sd-faq__q', str(f.q)));
+        d.appendChild(sum);
+        d.appendChild(lines(el('p'), f.a));
+        accordion.appendChild(d);
+      });
+      wrap.appendChild(accordion);
       box.appendChild(wrap);
     });
   }
 
-  function renderCta(s) {
-    fill('sd-cta', function (box) {
-      if (!str(s.ctaTitle)) return false;
-      /* new design: the banner is a rounded card inside the page width */
-      if (isV2(s)) {
-        var outer = el('div', 'container');
-        var card = el('div', 'sd-cta__card');
-        outer.appendChild(card);
-        box.appendChild(outer);
-        box = card;
-      }
-      var media = el('div', 'sd-cta__media');
-      media.setAttribute('aria-hidden', 'true');
-      var img = image(s.ctaImage, '');
-      if (img) media.appendChild(img);
-      box.appendChild(media);
-      var inner = el('div', (isV2(s) ? '' : 'container ') + 'sd-cta__inner');
-      inner.appendChild(el('h2', 'sd-cta__title', str(s.ctaTitle)));
-      if (str(s.ctaText)) inner.appendChild(el('p', 'sd-cta__text', str(s.ctaText)));
-      if (str(s.ctaButton)) {
-        var a = el('a', 'btn btn--primary sd-cta__btn', str(s.ctaButton) + ' ');
-        a.href = safeLink(s.ctaLink, 'booking');
-        if (/^https?:/i.test(a.getAttribute('href'))) { a.target = '_blank'; a.rel = 'noopener'; }
-        a.appendChild(icon('arrow'));
-        inner.appendChild(a);
-      }
-      box.appendChild(inner);
+  function renderMain(s) {
+    var main = document.getElementById('sd-main');
+    if (!main) return;
+    main.textContent = '';
+    /* the service's own text first, the photo cards after it */
+    [].concat(
+      articleSections(s, 'intro'),
+      articleSections(s, 'after'),
+      [receiveSection(s), whySection(s), whoSection(s), placesSection(s)]
+    ).forEach(function (sec) { if (sec) main.appendChild(sec); });
+  }
+
+  /* ---------- Sidebar ---------- */
+  var SIDE_COUNT = 5;
+  function thumb(path, alt) {
+    var src = isMedia(path) ? path : '';
+    var box = el('span', 'sd-others__img');
+    if (!src) { box.appendChild(icon('lotus')); return box; }
+    var img = el('img');
+    img.src = /\.(jpe?g|png|webp)$/i.test(src) ? 'media.php?src=' + encodeURIComponent(src) + '&w=480' : src;
+    img.alt = str(alt);
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    box.appendChild(img);
+    return box;
+  }
+  /* The next five services after this one in the admin order (starting again at the top),
+     so every page shows a different set and never itself */
+  function renderOthers(s, items) {
+    var box = document.getElementById('sd-others');
+    var ul = document.getElementById('sd-others-list');
+    if (!box || !ul) return;
+    var all = items.filter(function (x) { return x.show !== false && str(x.title) && x.design !== 'jaap'; });
+    var at = all.indexOf(s);
+    var others = all.slice(at + 1).concat(all.slice(0, Math.max(at, 0))).filter(function (x) { return x !== s; }).slice(0, SIDE_COUNT);
+    ul.textContent = '';
+    others.forEach(function (x) {
+      var li = el('li');
+      var a = el('a', 'sd-others__link');
+      a.href = detailHref(x);
+      a.appendChild(thumb(x.bannerImage || x.image, ''));
+      a.appendChild(el('span', 'sd-others__name', str(x.title)));
+      a.appendChild(icon('arrow'));
+      li.appendChild(a);
+      ul.appendChild(li);
     });
+    box.hidden = !others.length;
+  }
+
+  /* ---------- Enquiry at the end of the page: the same for every service, with its name ---------- */
+  function renderEnquiry(s) {
+    var box = document.getElementById('sd-enquiry');
+    if (!box) return;
+    Array.prototype.forEach.call(box.querySelectorAll('[data-service-name]'), function (n) { n.textContent = str(s.title); });
+    box.querySelector('input[name="event"]').value = str(s.title);
+    box.hidden = false;
   }
 
   /* Shown for a draft page or an unknown address */
@@ -725,29 +685,17 @@
     applySeo(s);
     document.body.classList.toggle('sd-v2', isV2(s));
     renderBanner(s, fallbackImage);
-
     renderProcess(s, data);
-
     if (s.status !== 'published') {
       renderNotice('Full details are coming soon', str(s.text), safeLink(s.link, 'booking'), 'Enquire about this service');
       return;
     }
     renderAbout(s);
-    renderArticle(s, 'intro', 'sd-article-intro');
-    renderReceive(s);
-    if (isV2(s)) {
-      /* new design: the scrolling cards right after the process, Why Choose across the full
-         width, then Who Can Use beside the FAQs */
-      pair('sd-places', placesBlock(s), null);
-      renderArticle(s, 'after', 'sd-article');
-      pair('sd-why-who', whyBlock(s), null);
-      pair('sd-places-faq', whoBlock(s), faqBlock(s));
-    } else {
-      renderArticle(s, 'after', 'sd-article');
-      pair('sd-why-who', whyBlock(s), whoBlock(s));
-      pair('sd-places-faq', placesBlock(s), faqBlock(s));
-    }
-    renderCta(s);
+    renderMain(s);
+    renderOthers(s, items);
+    show(document.getElementById('sd-body'), true);
+    renderFaq(s);
+    renderEnquiry(s);
     linkJyotirlingaPages();
     linkJaapPages();
   }
@@ -842,7 +790,8 @@
     }, function () {});
   }
 
-  /* Admin → Services → “Page design”: the newer layout, chosen per service */
+
+  /* Admin → Services → “Page design”: the newer process cards, chosen per service */
   function isV2(s) { return s && s.design === 'v2'; }
 
   function start() {

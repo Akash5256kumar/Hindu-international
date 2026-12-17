@@ -101,7 +101,7 @@ if (isset($_SESSION['vps_last']) && ($now - (int) $_SESSION['vps_last']) < VPS_T
 }
 
 $type    = clean_line('form_type', 20);
-$type    = in_array($type, ['request', 'donation'], true) ? $type : 'contact';
+$type    = in_array($type, ['request', 'donation', 'enquiry'], true) ? $type : 'contact';
 $name    = clean_line('name', 120);
 $email   = clean_line('email', 160);
 $phone   = clean_line('phone', 40);
@@ -116,6 +116,10 @@ if (!vps_name_ok($name)) {
 }
 if ($type === 'contact' && $message === '') {
     respond(false, 'Please enter your message.', 422);
+}
+// Service page enquiry: the service's name comes with the form; the message is optional
+if ($type === 'enquiry' && $event === '') {
+    respond(false, 'Refresh the page and try again.', 422);
 }
 if (vps_link_count($message) > 2) {
     respond(false, 'Please remove the links from your message.', 422);
@@ -174,12 +178,14 @@ $subjects = [
     'request'  => 'New Virtual Punya Snan request — ' . $name,
     'donation' => 'New donation (' . $amountText . ', ' . ($methodLabels[$method] ?? '') . ') — ' . $name,
     'contact'  => 'New contact message — ' . $name,
+    'enquiry'  => 'New enquiry: ' . $event . ' — ' . $name,
 ];
 $intros = [
     'request'  => 'A new service request was submitted on the website.',
     'donation' => 'A donor submitted their details on the Donate page. Please confirm the payment was received'
         . ($method === 'upi' ? ' (UPI).' : ' and send them a secure payment link for ' . ($methodLabels[$method] ?? 'the chosen method') . '.'),
     'contact'  => 'A new message was sent from the contact form.',
+    'enquiry'  => 'A new enquiry was sent from a service page.',
 ];
 $subject = $subjects[$type];
 
@@ -195,6 +201,10 @@ if ($type === 'donation') {
     $lines[] = 'Method:  ' . $methodLabels[$method];
 }
 if ($type === 'contact' && $event !== '') {
+    $lines[] = 'Service: ' . $event;
+}
+if ($type === 'enquiry') {
+    $lines[] = 'Phone / WhatsApp: ' . $phone;
     $lines[] = 'Service: ' . $event;
 }
 if ($type === 'request') {

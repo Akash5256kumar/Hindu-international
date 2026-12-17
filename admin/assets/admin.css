@@ -256,7 +256,7 @@ select.input { cursor: pointer; }
 .inq-card__top time { color: var(--muted); font-size: 13px; }
 .inq-badge { padding: 2px 9px; border-radius: 999px; font-size: 12px; font-weight: 600; background: #EEE9E2; color: var(--ink-2); }
 .inq-badge--new { background: var(--brand); color: #fff; }
-.inq-badge--request { background: var(--brand-tint); color: var(--brand); }
+.inq-badge--request, .inq-badge--enquiry { background: var(--brand-tint); color: var(--brand); }
 .inq-badge--donation { background: var(--ok-bg); color: var(--ok); }
 .inq-card__facts { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px 20px; margin: 14px 0 0; }
 .inq-card__facts dt { font-size: 12px; color: var(--muted); }

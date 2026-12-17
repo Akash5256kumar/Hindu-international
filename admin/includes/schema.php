@@ -532,7 +532,7 @@ $schema = [
                 ['key' => 'items', 'label' => 'Services', 'type' => 'list', 'min' => 0, 'max' => 40, 'itemLabel' => 'Service', 'titleField' => 'title', 'fields' => [
                     $showField,
                     ['key' => 'status', 'label' => 'Detail page status', 'type' => 'select', 'options' => ['draft' => 'Draft (detail page not ready yet)', 'published' => 'Published'], 'help' => 'While a service is a draft, its “View Details” button opens the link below instead of the detail page.'],
-                    ['key' => 'design', 'label' => 'Detail page design', 'type' => 'select', 'options' => ['standard' => 'Standard', 'v2' => 'New (banner text + button, Why Choose in 4 columns, Who Can Use beside FAQs, rounded bottom banner)']],
+                    ['key' => 'design', 'label' => 'Detail page design', 'type' => 'select', 'options' => ['standard' => 'Standard', 'v2' => 'New (Our Process as numbered white cards)']],
                     ['key' => 'slug', 'label' => 'Page address (slug)', 'type' => 'slug', 'max' => 80, 'required' => true, 'help' => 'Small letters, numbers and dashes, e.g. pandit-booking-service. This is the page’s web address: hindu.international/pandit-booking-service. Must be different for every page. Changing it changes the address, so old links stop working; keep it once Google has found the page.'],
                     $serviceIconField,
                     ['key' => 'title', 'label' => 'Service name', 'type' => 'text', 'max' => 90, 'required' => true],
@@ -627,12 +627,6 @@ $schema = [
                         ['key' => 'q', 'label' => 'Question', 'type' => 'text', 'max' => 200, 'required' => true],
                         ['key' => 'a', 'label' => 'Answer', 'type' => 'textarea', 'rows' => 3, 'max' => 2000, 'required' => true],
                     ]],
-
-                    ['key' => 'ctaTitle', 'label' => 'Bottom banner — heading', 'type' => 'text', 'max' => 100, 'help' => 'Leave empty to hide the bottom banner.'],
-                    ['key' => 'ctaText', 'label' => 'Bottom banner — text', 'type' => 'text', 'max' => 200],
-                    ['key' => 'ctaButton', 'label' => 'Bottom banner — button text', 'type' => 'text', 'max' => 40, 'help' => 'Leave empty to hide the button.'],
-                    $link('ctaLink', 'Bottom banner — button link'),
-                    ['key' => 'ctaImage', 'label' => 'Bottom banner — photo', 'type' => 'image', 'help' => 'Very wide photo; the left side fades behind the text.'],
 
                     ['key' => 'seoTitle', 'label' => 'SEO title (browser tab, Google)', 'type' => 'text', 'max' => 90, 'help' => 'Empty = “service name | Hindu.International”.'],
                     ['key' => 'seoDescription', 'label' => 'SEO description', 'type' => 'textarea', 'rows' => 2, 'max' => 300],
