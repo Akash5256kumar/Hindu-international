@@ -165,9 +165,9 @@
     return s;
   }
   function drawFlame(c, o, t, dx, dy) {
-    var f = o.f, s = o.seed, h = f.bot - f.top, ft = t * 1.35, amt = .16;
+    var f = o.f, s = o.seed, h = f.bot - f.top, ft = t * 1.35 * (o.sp || 1), amt = .16;
     var n1 = noise(ft * 1.8, s), n2 = noise(ft * 2.3, s + 3), n3 = noise(ft * 1.4, s + 7);
-    var sy = 1 + amt * (.6 + .4 * n1), sx = 1 + amt * .3 * (.5 + .5 * n2), sk = amt * .5 * n3 + .05 * Math.sin(t * 1.3 + f.cx);
+    var sy = 1 + amt * (.6 + .4 * n1), sx = 1 + amt * .3 * (.5 + .5 * n2), sk = amt * .5 * n3 + .05 * Math.sin(ft + f.cx);
     if (o.glow) {
       var gx = f.cx + dx, gy = f.top + h * .55 + dy, R = h * 1.7, a = o.glow * (.8 + .2 * n1);
       var g = c.createRadialGradient(gx, gy, 0, gx, gy, R);
@@ -180,6 +180,7 @@
   function flame(f, opt) {
     var o = { f: f, glow: .12, seed: f.cx % 9 };
     opt = opt || {};
+    o.sp = opt.sp;
     if (opt.glow != null) o.glow = opt.glow;
     return {
       prep: function (sc) { o.s = flameSprite(sc.orig, f, opt.lum); },
@@ -209,12 +210,12 @@
         o.items.forEach(function (it, i) {
           it.s = extract(sc, { cx: it.cx, cy: it.cy, rx: it.hw, ry: it.hh }, { feather: 3, matte: 'diff', lo: 14, hi: 42, dilate: 3 });
           it.p = i * 1.9;
-          if (it.f) it.fl = { f: it.f, glow: o.glow == null ? .12 : o.glow, seed: i * 3.1, s: flameSprite(sc.orig, it.f) };
+          if (it.f) it.fl = { f: it.f, glow: o.glow == null ? .12 : o.glow, seed: i * 3.1, sp: o.sp, s: flameSprite(sc.orig, it.f) };
         });
       },
       draw: function (c, t) {
         o.items.forEach(function (it) {
-          var ph = t * 1.2 + it.p, k = it.k || 1;
+          var ph = t * 1.2 * (o.sp || 1) + it.p, k = it.k || 1;
           var dx = o.ax * k * Math.sin(ph * .7), dy = o.ay * k * Math.sin(ph * 1.1 + 1), r = o.rot * Math.sin(ph * .9 + 2);
           if (o.rings) {
             c.save(); c.globalCompositeOperation = 'screen'; c.lineWidth = 1.5;
@@ -282,6 +283,176 @@
         c.fillStyle = g; c.beginPath(); c.arc(o.cx, y, R, 0, TAU); c.fill();
         c.globalCompositeOperation = 'source-over'; c.drawImage(o.s.cv, o.s.x, o.s.y + dy);
         c.globalCompositeOperation = 'lighter'; c.globalAlpha = .1 * p; c.drawImage(o.s.cv, o.s.x, o.s.y + dy);
+      }
+    };
+  }
+
+  /* lay the sky from around a lifted moon over its spot, so none of its glow stays: the middle colour of the sky
+     just above it blends into that just below it, faded out at the edge */
+  function skyPatch(sc, o) {
+    var R = Math.round(o.r + o.halo + 60), up = [], down = [], i, an, px;
+    for (i = 0; i < 48; i++) {
+      an = i / 48 * TAU;
+      px = sc.bctx.getImageData(clamp(Math.round(o.cx + Math.cos(an) * (R + 25)), 0, W - 1), clamp(Math.round(o.cy + Math.sin(an) * (R + 25)), 0, H - 1), 1, 1).data;
+      (Math.sin(an) < 0 ? up : down).push([px[0], px[1], px[2]]);
+    }
+    var mid = function (list) {
+      return [0, 1, 2].map(function (ch) { var v = list.map(function (p) { return p[ch]; }).sort(function (p, q) { return p - q; }); return v[v.length >> 1]; }).join(',');
+    };
+    var D = R * 2, tmp = canvas(D, D), x = tmp.getContext('2d'), lin = x.createLinearGradient(0, 0, 0, D);
+    lin.addColorStop(0, 'rgb(' + mid(up) + ')'); lin.addColorStop(1, 'rgb(' + mid(down) + ')');
+    x.fillStyle = lin; x.fillRect(0, 0, D, D);
+    x.globalCompositeOperation = 'destination-in';
+    var m = x.createRadialGradient(R, R, 0, R, R, R); m.addColorStop(0, '#000'); m.addColorStop(.72, 'rgba(0,0,0,.95)'); m.addColorStop(1, 'rgba(0,0,0,0)');
+    x.fillStyle = m; x.fillRect(0, 0, D, D);
+    sc.bctx.drawImage(tmp, o.cx - R, o.cy - R);
+  }
+
+  /* the lit part of a moon of radius r, its lit side facing +x: k is its phase (-1 new, 0 half, 1 full) */
+  function litShape(x, r, k) {
+    x.beginPath();
+    x.arc(0, 0, r, -Math.PI / 2, Math.PI / 2);
+    x.ellipse(0, 0, Math.max(.01, r * Math.abs(k)), r, 0, Math.PI / 2, Math.PI * 1.5, k < 0);
+  }
+  /* mask of that lit part, drawn on a canvas around the moon's centre (mx, my). With o.soft the shadow's
+     edge fades over a band, as on the real moon: thin layers from phase k - soft to k + soft add up */
+  function litMask(cv, mx, my, o, k) {
+    var x = cv.getContext('2d'), n = o.soft ? 12 : 1, i, kk;
+    x.setTransform(1, 0, 0, 1, 0, 0); x.globalCompositeOperation = 'source-over'; x.clearRect(0, 0, cv.width, cv.height);
+    x.translate(mx, my); x.rotate(o.ang * Math.PI / 180);
+    x.filter = 'blur(1.2px)'; x.fillStyle = 'rgba(255,255,255,' + 1 / n + ')';
+    if (n > 1) x.globalCompositeOperation = 'lighter';
+    for (i = 0; i < n; i++) {
+      kk = n > 1 ? k - o.soft + 2 * o.soft * i / (n - 1) : k;
+      if (kk > -1) { litShape(x, o.r, Math.min(1, kk)); x.fill(); }
+    }
+    x.filter = 'none'; x.setTransform(1, 0, 0, 1, 0, 0); x.globalCompositeOperation = 'source-in';
+    return x;
+  }
+  function moonGlow(c, o, a) {
+    var R = o.r * 1.9, g = c.createRadialGradient(o.cx, o.cy, o.r * .6, o.cx, o.cy, R), col = o.glowRgb || '200,215,255';
+    g.addColorStop(0, 'rgba(' + col + ',' + a + ')'); g.addColorStop(.45, 'rgba(' + col + ',' + a * .35 + ')'); g.addColorStop(1, 'rgba(' + col + ',0)');
+    c.globalCompositeOperation = 'screen'; c.fillStyle = g; c.beginPath(); c.arc(o.cx, o.cy, R, 0, TAU); c.fill();
+    c.globalCompositeOperation = 'source-over';
+  }
+
+  /* seconds since the effect was first drawn while moving (the first still frame is drawn at 0) */
+  function since(o, t) { if (o.t0 == null && t > 0) o.t0 = t; return o.t0 == null ? 0 : t - o.t0; }
+
+  /* full moon: once, the painted crescent slowly grows round along its own tilt; then it drifts a little, as the moon
+     seems to walk along with you, and its light breathes. ang is the direction its lit side faces, k0 its phase in the
+     picture; warm: a golden moon */
+  function moonPhase(o) {
+    var D = 11, S = Math.ceil(o.r * 2 + 8), M = S / 2;
+    var col = o.warm ? ['#fffaf2', '#f4e6cc', '#dcc29a', '175,140,100'] : ['#fbfcff', '#e6ebf7', '#c4cde3', '160,170,200'];
+    return {
+      early: true,
+      prep: function (sc) {
+        o.s = extract(sc, { cx: o.cx, cy: o.cy, rx: o.r + (o.halo || 10) }, { feather: 3, dilate: 4 });
+        if (o.sky) skyPatch(sc, o); else if (o.halo) soften(sc, o.cx, o.cy, Math.round((o.r + o.halo) * 1.15), 16, .7);
+        var tex = o.tex = canvas(S, S), x = tex.getContext('2d');
+        var g = x.createRadialGradient(M - o.r * .25, M - o.r * .3, o.r * .1, M, M, o.r);
+        g.addColorStop(0, col[0]); g.addColorStop(.7, col[1]); g.addColorStop(1, col[2]);
+        x.fillStyle = g; x.beginPath(); x.arc(M, M, o.r, 0, TAU); x.fill();
+        var seas = o.warm ? [[-.3, -.25, .42, .3], [.15, -.35, .3, .25], [.3, .1, .32, .28], [-.05, .35, .3, .2], [-.45, .2, .22, .22], [.45, -.1, .18, .2]]
+          : [[-.25, -.15, .45, .18], [.2, .3, .35, .18], [.35, -.3, .25, .18]];
+        seas.forEach(function (m) {          /* the darker seas */
+          var mg = x.createRadialGradient(M + m[0] * o.r, M + m[1] * o.r, 0, M + m[0] * o.r, M + m[1] * o.r, m[2] * o.r);
+          mg.addColorStop(0, 'rgba(' + col[3] + ',' + m[3] + ')'); mg.addColorStop(.6, 'rgba(' + col[3] + ',' + m[3] * .6 + ')'); mg.addColorStop(1, 'rgba(' + col[3] + ',0)');
+          x.fillStyle = mg; x.fillRect(0, 0, S, S);
+        });
+        if (o.warm) {          /* small craters: a shaded pit with a lit rim */
+          for (var n = 0; n < 45; n++) {
+            var ra = Math.sqrt(Math.random()) * o.r * .92, an = Math.random() * TAU, cx = M + Math.cos(an) * ra, cy = M + Math.sin(an) * ra, cs = 1 + Math.random() * Math.random() * o.r * .09;
+            x.fillStyle = 'rgba(150,120,85,' + (.07 + Math.random() * .1) + ')'; x.beginPath(); x.arc(cx, cy, cs, 0, TAU); x.fill();
+            x.fillStyle = 'rgba(255,252,240,.14)'; x.beginPath(); x.arc(cx + cs * .3, cy + cs * .3, cs * .75, 0, TAU); x.fill();
+          }
+          x.globalCompositeOperation = 'destination-in'; x.fillStyle = '#000'; x.beginPath(); x.arc(M, M, o.r, 0, TAU); x.fill(); x.globalCompositeOperation = 'source-over';
+        }
+        o.lit = canvas(S, S);
+      },
+      draw: function (c, t) {
+        var e = since(o, t), grow = ease(clamp(e / D)), own = 1 - clamp(grow / .12), sf = 1 + (o.soft || 0);
+        var k = o.k0 + (sf - o.k0) * grow, f = clamp((e - D * .8) / 5), w = (e - D * .8) * .45;          /* the drift eases in */
+        var dx = f * 7 * Math.sin(w), dy = f * 3 * Math.sin(w * .7 + 1), shine = f * (.5 + .5 * Math.sin(w * 1.3 - Math.PI / 2));
+        litMask(o.lit, M, M, o, k).drawImage(o.tex, 0, 0);          /* fully round only at the end */
+        c.translate(dx, dy);
+        moonGlow(c, o, (.32 * clamp((k + 1) / 2) + .14 * shine) * (1 - own));
+        if (own > 0) { c.globalAlpha = own; c.drawImage(o.s.cv, o.s.x, o.s.y); }
+        if (own < 1) {
+          c.globalAlpha = 1 - own; c.drawImage(o.lit, o.cx - M, o.cy - M);
+          if (shine) { c.globalCompositeOperation = 'lighter'; c.globalAlpha = .1 * shine; c.drawImage(o.lit, o.cx - M, o.cy - M); }
+        }
+      }
+    };
+  }
+
+  /* new moon: once, the painted crescent slowly thins along its own tilt until it is gone */
+  function moonWane(o) {
+    var D = 12;
+    return {
+      early: true,
+      prep: function (sc) {
+        o.s = extract(sc, { cx: o.cx, cy: o.cy, rx: o.r + (o.halo || 10) }, { feather: 6, dilate: 4 });
+        o.lit = canvas(o.s.w, o.s.h);
+        if (o.sky) skyPatch(sc, o);
+      },
+      draw: function (c, t) {
+        var gone = ease(clamp(since(o, t) / D));
+        if (gone >= 1) return;
+        var k = o.k0 + (-1 - o.k0) * gone, fade = clamp((1 - gone) * 4);
+        var whole = 1 - clamp(gone * 6);          /* its halo goes first, then the crescent thins */
+        litMask(o.lit, o.cx - o.s.x, o.cy - o.s.y, o, k).drawImage(o.s.cv, 0, 0);
+        moonGlow(c, o, .12 * fade * (1 - whole) * (1 - gone));
+        if (whole > 0) { c.globalAlpha = whole; c.drawImage(o.s.cv, o.s.x, o.s.y); }
+        if (whole < 1) { c.globalAlpha = fade * (1 - whole); c.drawImage(o.lit, o.s.x, o.s.y); }
+      }
+    };
+  }
+
+  /* faint stars twinkle in the dark sky; with o.rise they grow a little brighter over that many seconds, as the moon goes */
+  function stars(o) {
+    return {
+      prep: function (sc) {
+        var b = o.box, d = sc.bctx.getImageData(b.x, b.y, b.w, b.h).data, lum = function (x, y) { var i = ((y - b.y) * b.w + (x - b.x)) * 4; return .3 * d[i] + .59 * d[i + 1] + .11 * d[i + 2]; };
+        o.items = [];
+        for (var n = 0; n < 20000 && o.items.length < o.n; n++) {
+          var x = b.x + 3 + Math.random() * (b.w - 6) | 0, y = b.y + 3 + Math.random() * (b.h - 6) | 0;
+          if (lum(x, y) > o.dark || lum(x - 3, y) > o.dark || lum(x + 3, y) > o.dark || lum(x, y - 3) > o.dark || lum(x, y + 3) > o.dark) continue;
+          if (o.avoid && Math.hypot(x - o.avoid.cx, y - o.avoid.cy) < o.avoid.r) continue;
+          o.items.push({ x: x, y: y, s: .8 + Math.random() * 1.4, p: Math.random() * TAU, k: .6 + Math.random() * 1.2 });
+        }
+      },
+      draw: function (c, t) {
+        var more = o.rise ? ease(clamp(since(o, t) / o.rise)) : 0;
+        c.globalCompositeOperation = 'lighter';
+        o.items.forEach(function (st) {
+          var a = (.3 + .5 * (.5 + .5 * Math.sin(t * st.k * 1.6 + st.p))) * (1 + more), R = st.s * (3.2 + 1.6 * more);
+          var g = c.createRadialGradient(st.x, st.y, 0, st.x, st.y, R);
+          g.addColorStop(0, 'rgba(245,248,255,' + Math.min(1, a) + ')'); g.addColorStop(.3, 'rgba(215,225,255,' + Math.min(1, a) * .45 + ')'); g.addColorStop(1, 'rgba(210,220,255,0)');
+          c.fillStyle = g; c.fillRect(st.x - R, st.y - R, R * 2, R * 2);
+        });
+      }
+    };
+  }
+
+  /* rising smoke sways gently: rows of the picture slide sideways, more the higher they are; the box's edges are feathered */
+  function smoke(o) {
+    return {
+      prep: function () {
+        var b = o.box, m = o.mask = canvas(b.w, b.h), x = m.getContext('2d'), e = 14;
+        x.fillStyle = '#fff'; x.filter = 'blur(' + e / 2 + 'px)'; x.fillRect(e, e, b.w - 2 * e, b.h - e); x.filter = 'none';
+        o.tmp = canvas(b.w, b.h);
+      },
+      draw: function (c, t, sc) {
+        var b = o.box, x = o.tmp.getContext('2d'), sp = o.sp || 1.1;
+        x.globalCompositeOperation = 'source-over'; x.clearRect(0, 0, b.w, b.h);
+        for (var y = 0; y < b.h; y++) {
+          var up = Math.pow(1 - y / b.h, 1.3), off = o.amp * up * (Math.sin(t * sp + y * .035) * .75 + Math.sin(t * sp * 1.7 - y * .06 + 2) * .25);
+          x.drawImage(sc.base, b.x, b.y + y, b.w, 1, off, y, b.w, 1);
+        }
+        x.globalCompositeOperation = 'destination-in'; x.drawImage(o.mask, 0, 0);
+        c.drawImage(o.tmp, b.x, b.y);
       }
     };
   }
@@ -503,17 +674,32 @@
         flame({ cx: 1060, top: 366, bot: 470, hw: 11 })
       ];
     }),
+    'purnima-hero-1800x700': wide(function () {
+      return [
+        moonPhase({ cx: 1018, cy: 134, r: 119, ang: 26, k0: -.5, warm: true, soft: .22, halo: 24, sky: true, glowRgb: '255,240,210' }),
+        wave([0, 533, 870, 533, 870, 585, 845, 600, 600, 700, 0, 700], { thr: 150, sp: 3, amp: 4 }),
+        bells({ amp: 5, sp: 2, items: [
+          { px: 1661, py: 128, poly: [1655, 128, 1667, 128, 1670, 168, 1691, 212, 1691, 223, 1676, 231, 1660, 233, 1635, 223, 1635, 212, 1652, 168] },
+          { px: 1687, py: 150, k: 1.25, poly: [1684, 150, 1691, 150, 1692, 223, 1703, 247, 1692, 251, 1691, 261, 1683, 261, 1682, 251, 1669, 247, 1680, 223] }
+        ] }),
+        leaves({ x: 0, y: 0, w: 330, h: 140 }), leaves({ x: 1580, y: 0, w: 220, h: 95 }),
+        flame({ cx: 1062, top: 368, bot: 470, hw: 11 })
+      ];
+    }),
     'amavasya-hero-1800x700-animation-ready-4f0d5e14': wide(function () {
       return [
-        wave([0, 428, 990, 428, 990, 465, 930, 470, 900, 525, 860, 545, 670, 570, 545, 604, 543, 700, 0, 700], { thr: 120 }),
+        moonWane({ cx: 1131, cy: 74, r: 60, ang: 38, k0: -.7, halo: 34, sky: true }),
+        smoke({ box: { x: 1078, y: 160, w: 105, h: 195 }, amp: 4.5 }),
+        stars({ n: 40, dark: 40, box: { x: 560, y: 10, w: 960, h: 300 }, avoid: { cx: 1131, cy: 74, r: 95 }, rise: 12 }),
+        wave([0, 428, 990, 428, 990, 465, 930, 470, 900, 525, 860, 545, 670, 570, 545, 604, 543, 700, 0, 700], { thr: 120, sp: 3.7, amp: 4.8 }),
         leaves({ x: 0, y: 0, w: 940, h: 240 }), leaves({ x: 1420, y: 0, w: 300, h: 90 }),
-        floaters({ ax: 5, ay: 2.5, rot: .02, glow: .16, items: [
+        floaters({ ax: 6, ay: 3, rot: .025, glow: .16, sp: 1.6, items: [
           { cx: 166, cy: 534, hw: 64, hh: 33, by: 545.5, k: 1.2, f: { cx: 165, top: 508, bot: 540, hw: 8 } },
           { cx: 281, cy: 491, hw: 38, hh: 20, by: 498, k: .8, f: { cx: 280, top: 476, bot: 496, hw: 5 } },
           { cx: 643, cy: 509, hw: 46, hh: 25, by: 517.75, f: { cx: 644, top: 491, bot: 515, hw: 6 } },
           { cx: 787, cy: 490, hw: 46, hh: 25, by: 498.75, f: { cx: 787, top: 471, bot: 494, hw: 6 } }
         ] }),
-        flame({ cx: 1102, top: 345, bot: 435, hw: 11 })
+        flame({ cx: 1102, top: 345, bot: 435, hw: 11 }, { sp: 1.35 })
       ];
     }),
     'pradosh-vrat-hero-1800x700-dc9f9716': wide(function () {

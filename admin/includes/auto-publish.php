@@ -181,6 +181,18 @@ function vps_auto_publish_patch(string $id): ?callable
             return $d;
         };
     }
+    if ($id === 'purnima-banner-20261218') {
+        /* Purnima: the owner's new banner (its moon grows full, see js/vrat-anim.js) */
+        return static function (array $d): array {
+            foreach ($d['vratPages']['items'] ?? [] as $i => $item) {
+                if (is_array($item) && ($item['slug'] ?? '') === 'purnima') {
+                    $d['vratPages']['items'][$i]['heroImage'] = 'assets/images/vrat/purnima-hero-1800x700.webp';
+                    $d['vratPages']['items'][$i]['heroImageAlt'] = 'Moon over the river with a kalash, diya, lotus and a temple';
+                }
+            }
+            return $d;
+        };
+    }
     if ($id === 'hanuman-chalisa-doha-20261217') {
         /* Hanuman Chalisa Path: the two "॥ दोहा ॥" labels taken out, at the owner's request */
         return static fn (array $d): array => vps_jaap_text_from_defaults($d, 'hanuman-chalisa-path', ['jaapMantra']);
